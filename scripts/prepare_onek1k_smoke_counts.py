@@ -12,6 +12,8 @@ import pandas as pd
 
 
 def prepare_counts(source_path: Path, manifest_path: Path) -> AnnData:
+    # The manifest defines the cells and their order in the source matrix.
+    # Sort the row positions before indexing the HDF5 file.
     obs = pd.read_csv(
         manifest_path,
         dtype={"barcode": str, "donor_id": str, "pool_number": str},
@@ -23,6 +25,7 @@ def prepare_counts(source_path: Path, manifest_path: Path) -> AnnData:
     if not obs["barcode"].is_unique:
         raise ValueError("The selected cell barcodes must be unique.")
 
+    # Confirm the row positions and barcodes before extracting counts from the read-only source.
     with h5py.File(source_path, "r") as source:
         source_x = SparseDataset(source["X"])
         if rows[-1] >= source_x.shape[0]:
@@ -33,8 +36,10 @@ def prepare_counts(source_path: Path, manifest_path: Path) -> AnnData:
         # Backed CSR slicing reads the selected expression rows from disk.
         counts = source_x[rows, :].tocsr()
         expected_totals = source["obs/nCount_RNA"][rows]
+        # The var index is the Ensembl ID. scGPT also needs the corresponding feature name.
         var = read_elem(source["var"])[["feature_name"]].copy()
 
+    # Check for whole counts and confirm that each row sum agrees with the source cell metadata.
     values = counts.data
     if not np.all(np.isfinite(values) & (values >= 0) & (values == np.floor(values))):
         raise ValueError("Selected expression entries must be finite, nonnegative whole counts.")
@@ -44,6 +49,7 @@ def prepare_counts(source_path: Path, manifest_path: Path) -> AnnData:
     if not var.index.is_unique or var["feature_name"].isna().any():
         raise ValueError("Expected unique Ensembl IDs and a feature name for each gene.")
 
+    # Package one shared count input for both methods, with barcodes as the obs index.
     obs["nCount_RNA"] = expected_totals
     obs = obs.set_index("barcode", drop=False)
     return AnnData(
@@ -55,6 +61,7 @@ def prepare_counts(source_path: Path, manifest_path: Path) -> AnnData:
 
 
 def main() -> None:
+    # Specify the full count file, the split manifest, and the smaller derived H5AD.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--h5ad", type=Path, default=Path("data/raw/eQTLAutoimmune.h5ad"))
     parser.add_argument("--manifest", type=Path, default=Path("data/splits/onek1k_smoke_test.csv"))
@@ -64,11 +71,13 @@ def main() -> None:
     if args.output.exists() or args.output.is_symlink():
         raise FileExistsError(f"{args.output} already exists. Choose a new --output path.")
 
+    # Save the sparse matrix and metadata in a new compressed file.
     adata = prepare_counts(args.h5ad, args.manifest)
     adata.strings_to_categoricals()
     with h5py.File(args.output, "x") as output:
         write_elem(output, "/", adata, dataset_kwargs={"compression": "gzip"})
 
+    # Report the matrix dimensions and count checks before any model preprocessing.
     print(f"Saved {adata.n_obs:,} cells x {adata.n_vars:,} features to {args.output}")
     print(f"CSR expression matrix with {adata.X.nnz:,} stored entries")
     print("All selected row totals match source nCount_RNA.")
