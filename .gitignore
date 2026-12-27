@@ -1,0 +1,14 @@
+/.vscode/
+/data/
+/models/
+/develop.sh
+
+# Keep the directory layout while excluding dataset and checkpoint contents.
+!/data/
+!/models/
+/data/**
+/models/**
+!/data/**/
+!/models/**/
+!/data/**/.gitkeep
+!/models/**/.gitkeep
