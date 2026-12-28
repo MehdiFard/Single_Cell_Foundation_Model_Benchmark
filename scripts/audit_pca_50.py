@@ -12,10 +12,10 @@ from run_cell_type_classification import LABEL, make_classifier, score, tune_cla
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--direct", type=Path, default=Path("data/processed/onek1k_smoke_pca.h5ad"))
-    parser.add_argument("--nested", type=Path, default=Path("data/processed/onek1k_smoke_pca512.h5ad"))
+    parser.add_argument("--direct", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_pca.h5ad"))
+    parser.add_argument("--nested", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_pca512.h5ad"))
     parser.add_argument(
-        "--output", type=Path, default=Path("results/metrics/onek1k_smoke_pca50_audit.csv")
+        "--output", type=Path, default=Path("results/metrics/smoke_test/onek1k_smoke_pca50_audit.csv")
     )
     args = parser.parse_args()
     if args.output.exists() or args.output.is_symlink():

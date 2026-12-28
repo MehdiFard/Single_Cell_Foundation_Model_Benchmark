@@ -19,7 +19,7 @@ def main() -> None:
     # Set the inputs and inference settings. The sequence budget includes the cell-summary token.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--h5ad", type=Path, default=Path("data/processed/onek1k_smoke_counts.h5ad")
+        "--h5ad", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_counts.h5ad")
     )
     parser.add_argument("--model-dir", type=Path, default=Path("models/scGPT_CP"))
     parser.add_argument("--output", type=Path)
@@ -35,7 +35,7 @@ def main() -> None:
         parser.error("--batch-size must be positive and --max-length must be at least 2.")
     if args.limit is not None and (args.limit < 1 or args.output is None):
         parser.error("--limit must be positive and requires an explicit --output path.")
-    output = args.output or Path("data/processed/onek1k_smoke_scgpt.h5ad")
+    output = args.output or Path("data/processed/smoke_test/onek1k_smoke_scgpt.h5ad")
     if output.exists() or output.is_symlink():
         raise FileExistsError(f"{output} already exists. Choose a new --output path.")
 

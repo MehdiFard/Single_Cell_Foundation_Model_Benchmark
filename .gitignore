@@ -3,6 +3,7 @@
 /models/
 /develop.sh
 
+
 # Keep the directory layout while excluding dataset and checkpoint contents.
 !/data/
 !/models/
@@ -12,3 +13,9 @@
 !/models/**/
 !/data/**/.gitkeep
 !/models/**/.gitkeep
+
+# Keep the log directory available for SLURM output.
+/logs/*
+!/logs/.gitkeep
+
+__pycache__/

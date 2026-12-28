@@ -48,13 +48,15 @@ CELL_TYPE_COLORS = {
 }
 
 
-def plot_scree(pca: ad.AnnData) -> plt.Figure:
+def plot_scree(
+    pca: ad.AnnData, *, study: str = "OneK1K smoke test", marks: tuple[int, ...] = (50, 512)
+) -> plt.Figure:
     # Explained-variance ratios come from the training fit and use its total gene variance.
     variance = pca.var["explained_variance_ratio"].to_numpy()
     components = np.arange(1, len(variance) + 1)
     cumulative = variance.cumsum()
     figure, (scree, total) = plt.subplots(1, 2, figsize=(11.6, 4.5), layout="constrained")
-    figure.suptitle("OneK1K smoke test · PCA variance in training cells", fontsize=14, weight="bold")
+    figure.suptitle(f"{study} · PCA variance in training cells", fontsize=14, weight="bold")
 
     # A log scale makes the contribution of later PCs visible next to the large early components.
     scree.plot(components, variance, color="#285F8F", lw=1.7)
@@ -68,15 +70,15 @@ def plot_scree(pca: ad.AnnData) -> plt.Figure:
     total.yaxis.set_major_formatter(PercentFormatter(1))
 
     # Mark the two dimensions used by the classification diagnostic.
-    for n_pcs in (50, 512):
+    for n_pcs in marks:
         value = cumulative[n_pcs - 1]
         scree.axvline(n_pcs, lw=1, color="#A4AEB8", linestyle="--")
         total.axvline(n_pcs, lw=1, color="#A4AEB8", linestyle="--")
         total.scatter(n_pcs, value, s=35, color="#B34D28", zorder=3)
-        offset = (9, -15) if n_pcs == 50 else (-11, -17)
+        offset = (9, -15) if n_pcs < max(marks) else (-11, -17)
         total.annotate(
             f"{n_pcs} PCs · {value:.1%}", (n_pcs, value), offset,
-            textcoords="offset points", ha="left" if n_pcs == 50 else "right", color="#8C391E",
+            textcoords="offset points", ha="left" if n_pcs < max(marks) else "right", color="#8C391E",
         )
         print(f"First {n_pcs} PCs explain {value:.2%} of training variance.")
     for axis in (scree, total):
@@ -87,12 +89,21 @@ def plot_scree(pca: ad.AnnData) -> plt.Figure:
 
 
 def plot_umaps(
-    representations: tuple[tuple[str, np.ndarray], ...], obs: pd.DataFrame
+    representations: tuple[tuple[str, np.ndarray], ...],
+    obs: pd.DataFrame,
+    *,
+    study: str = "OneK1K smoke test",
+    train_limit: int | None = None,
+    point_size: float = 13,
 ) -> plt.Figure:
     from umap import UMAP
 
     train = obs["split"].eq("train").to_numpy()
     test = obs["split"].eq("test").to_numpy()
+    train_rows = np.flatnonzero(train)
+    if train_limit is not None and train_limit < len(train_rows):
+        # Use one fixed training-cell sample for all visualization layouts.
+        train_rows = np.sort(np.random.default_rng(SEED).choice(train_rows, train_limit, replace=False))
     labels = obs.loc[test, "cell_type_2"].to_numpy()
     cell_types, cell_counts = np.unique(labels, return_counts=True)
     draw_order = cell_types[np.argsort(-cell_counts, kind="stable")]
@@ -110,7 +121,7 @@ def plot_umaps(
     legend_axis.set_axis_off()
     axes = [figure.add_subplot(grid[0, column]) for column in range(panels)]
     figure.suptitle(
-        f"OneK1K smoke test · UMAPs of {test.sum():,} held-out cells",
+        f"{study} · UMAPs of {test.sum():,} held-out cells",
         fontsize=15, weight="bold", color=INK,
     )
 
@@ -121,7 +132,7 @@ def plot_umaps(
             n_neighbors=30, min_dist=0.3, metric="euclidean",
             random_state=SEED, transform_seed=SEED, n_jobs=1,
         )
-        reducer.fit(matrix[train])
+        reducer.fit(matrix[train_rows])
         test_coordinates = reducer.transform(matrix[test])
         if test_coordinates.shape != (test.sum(), 2) or not np.isfinite(test_coordinates).all():
             raise RuntimeError(f"Unexpected test coordinates for {name}.")
@@ -130,7 +141,7 @@ def plot_umaps(
         for cell_type in draw_order:
             axis.scatter(
                 *test_coordinates[labels == cell_type].T,
-                label=cell_type, color=colors[cell_type], s=13, alpha=0.9,
+                label=cell_type, color=colors[cell_type], s=point_size, alpha=0.9,
                 edgecolors="white", linewidths=0.25,
             )
         # Square limits preserve each layout's aspect ratio and leave space at the edges.
@@ -156,7 +167,9 @@ def plot_umaps(
     return figure
 
 
-def plot_classifier_scores(pca_scores: pd.DataFrame, checkpoint_scores: pd.DataFrame) -> plt.Figure:
+def plot_classifier_scores(
+    pca_scores: pd.DataFrame, checkpoint_scores: pd.DataFrame, *, study: str = "OneK1K smoke test"
+) -> plt.Figure:
     # PCA varies with the number of PCs. Each checkpoint has one score and is drawn as a reference.
     pca_test = pca_scores.loc[pca_scores["split"].eq("test")].sort_values("n_pcs")
     pc_counts = pca_test["n_pcs"].to_numpy()
@@ -169,7 +182,7 @@ def plot_classifier_scores(pca_scores: pd.DataFrame, checkpoint_scores: pd.DataF
     axes = (figure.add_subplot(grid[0, 0]), figure.add_subplot(grid[0, 1]))
     legend_axis = figure.add_subplot(grid[1, :])
     figure.suptitle(
-        "OneK1K smoke test · held-out classification by representation",
+        f"{study} · held-out classification by representation",
         fontsize=15, weight="bold", color=INK,
     )
     for axis, column, title in zip(axes, ("macro_f1", "accuracy"), ("Macro-F1", "Accuracy")):
@@ -234,23 +247,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--figure", choices=FIGURES, default="scree")
     parser.add_argument(
-        "--pca", type=Path, default=Path("data/processed/onek1k_smoke_pca512.h5ad")
+        "--pca", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_pca512.h5ad")
     )
     parser.add_argument(
-        "--scgpt-cp", type=Path, default=Path("data/processed/onek1k_smoke_scgpt.h5ad")
+        "--scgpt-cp", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_scgpt.h5ad")
     )
     parser.add_argument(
         "--whole-human", type=Path,
-        default=Path("data/processed/onek1k_smoke_scgpt_whole_human.h5ad"),
+        default=Path("data/processed/smoke_test/onek1k_smoke_scgpt_whole_human.h5ad"),
     )
     parser.add_argument(
-        "--pca-scores", type=Path, default=Path("results/metrics/onek1k_smoke_pca_sweep.csv")
+        "--pca-scores", type=Path, default=Path("results/metrics/smoke_test/onek1k_smoke_pca_sweep.csv")
     )
     parser.add_argument(
         "--checkpoint-scores", type=Path,
-        default=Path("results/metrics/onek1k_smoke_checkpoint_comparison.csv"),
+        default=Path("results/metrics/smoke_test/onek1k_smoke_checkpoint_comparison.csv"),
     )
-    parser.add_argument("--output-dir", type=Path, default=Path("results/figures"))
+    parser.add_argument("--output-dir", type=Path, default=Path("results/figures/smoke_test"))
     args = parser.parse_args()
 
     path = args.output_dir / FIGURES[args.figure]

@@ -10,6 +10,8 @@ import h5py
 import numpy as np
 import pandas as pd
 
+from make_onek1k_smoke_split import read_selected_rows
+
 
 def prepare_counts(source_path: Path, manifest_path: Path) -> AnnData:
     # The manifest defines the cells and their order in the source matrix.
@@ -30,12 +32,12 @@ def prepare_counts(source_path: Path, manifest_path: Path) -> AnnData:
         source_x = SparseDataset(source["X"])
         if rows[-1] >= source_x.shape[0]:
             raise ValueError("The manifest contains a row outside the count matrix.")
-        if not np.array_equal(source["obs/barcode"].asstr()[rows], obs["barcode"]):
+        if not np.array_equal(read_selected_rows(source["obs/barcode"].asstr(), rows), obs["barcode"]):
             raise ValueError("Manifest barcodes do not match the indicated OneK1K rows.")
 
         # Backed CSR slicing reads the selected expression rows from disk.
         counts = source_x[rows, :].tocsr()
-        expected_totals = source["obs/nCount_RNA"][rows]
+        expected_totals = read_selected_rows(source["obs/nCount_RNA"], rows)
         # The var index is the Ensembl ID. scGPT also needs the corresponding feature name.
         var = read_elem(source["var"])[["feature_name"]].copy()
 
@@ -65,7 +67,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--h5ad", type=Path, default=Path("data/raw/eQTLAutoimmune.h5ad"))
     parser.add_argument("--manifest", type=Path, default=Path("data/splits/onek1k_smoke_test.csv"))
-    parser.add_argument("--output", type=Path, default=Path("data/processed/onek1k_smoke_counts.h5ad"))
+    parser.add_argument("--output", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_counts.h5ad"))
     args = parser.parse_args()
 
     if args.output.exists() or args.output.is_symlink():

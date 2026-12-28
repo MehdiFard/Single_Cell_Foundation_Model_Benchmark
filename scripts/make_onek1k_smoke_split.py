@@ -11,27 +11,32 @@ import pandas as pd
 # One CSV row is one cell. Donor IDs define the split and cell_type_2 supplies the label.
 OBS_COLUMNS = ["barcode", "donor_id", "pool_number"]
 LABEL = "cell_type_2"
-CELLS_PER_DONOR = 500
-SPLIT_SLOTS = ["train"] * 5 + ["validation"] * 2 + ["test"] * 2
+SPLITS = ("train", "validation", "test")
 
 
-def select_cells(metadata: pd.DataFrame, seed: int) -> tuple[pd.DataFrame, int]:
+def select_cells(
+    metadata: pd.DataFrame,
+    seed: int,
+    split_donors: tuple[int, int, int] = (5, 2, 2),
+    cells_per_donor: int = 500,
+) -> tuple[pd.DataFrame, int]:
     # Keep the original CSV row index so it still addresses the corresponding X row.
     # Keep labeled cells and find donors with enough cells to meet the per-donor cap.
     labeled = metadata.loc[~metadata[LABEL].isin(["", "None"])]
     donors = labeled.groupby("donor_id").indices
     eligible = sorted(donor for donor, positions in donors.items()
-                      if len(positions) >= CELLS_PER_DONOR)
-    if len(eligible) < len(SPLIT_SLOTS):
-        raise ValueError("Too few donors with at least 500 labeled cells.")
+                      if len(positions) >= cells_per_donor)
+    split_slots = [split for split, count in zip(SPLITS, split_donors) for _ in range(count)]
+    if len(eligible) < len(split_slots):
+        raise ValueError(f"Too few donors with at least {cells_per_donor} labeled cells.")
 
     # Draw donors without replacement and sample the same number of cells from each.
     rng = random.Random(seed)
     expected_classes = labeled[LABEL].nunique()
     for draw in range(1, 101):
         selected = []
-        for donor, split in zip(rng.sample(eligible, len(SPLIT_SLOTS)), SPLIT_SLOTS):
-            positions = rng.sample(donors[donor].tolist(), CELLS_PER_DONOR)
+        for donor, split in zip(rng.sample(eligible, len(split_slots)), split_slots):
+            positions = rng.sample(donors[donor].tolist(), cells_per_donor)
             selected.append(labeled.iloc[positions].assign(split=split))
         # Accept the first draw that exercises every label in each smoke-test split.
         cells = pd.concat(selected).sort_index()
@@ -39,6 +44,11 @@ def select_cells(metadata: pd.DataFrame, seed: int) -> tuple[pd.DataFrame, int]:
             return cells, draw
 
     raise ValueError("No draw included every cell type in each split after 100 attempts.")
+
+
+def read_selected_rows(column, rows):
+    # h5py point selection slows down for long index lists. Load only the metadata column then.
+    return column[:][rows] if len(rows) > 10_000 else column[rows]
 
 
 def verify_matrix_rows(h5ad: Path, metadata_size: int, cells: pd.DataFrame) -> tuple[int, int]:
@@ -54,12 +64,12 @@ def verify_matrix_rows(h5ad: Path, metadata_size: int, cells: pd.DataFrame) -> t
         for column in OBS_COLUMNS:
             field = source["obs"][column]
             if isinstance(field, h5py.Group):
-                codes = field["codes"][rows]
+                codes = read_selected_rows(field["codes"], rows)
                 if (codes < 0).any():
                     raise ValueError(f"Selected rows contain missing {column} values in the H5AD.")
                 values = field["categories"].asstr()[:][codes]
             else:
-                values = field.asstr()[rows]
+                values = read_selected_rows(field.asstr(), rows)
             if not (values == cells[column].to_numpy()).all():
                 raise ValueError(f"Selected {column} values disagree between the H5AD and metadata.")
 
@@ -73,7 +83,15 @@ def main() -> None:
     parser.add_argument("--h5ad", type=Path, default=Path("data/raw/eQTLAutoimmune.h5ad"))
     parser.add_argument("--output", type=Path, default=Path("data/splits/onek1k_smoke_test.csv"))
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument(
+        "--split-donors", type=int, nargs=3, metavar=("TRAIN", "VALIDATION", "TEST"),
+        default=(5, 2, 2),
+    )
+    parser.add_argument("--cells-per-donor", type=int, default=500)
+    parser.add_argument("--exclude-manifest", type=Path)
     args = parser.parse_args()
+    if min(args.split_donors) < 1 or args.cells_per_donor < 1:
+        parser.error("Donor and cell counts must be positive.")
 
     if args.output.exists() or args.output.is_symlink():
         raise FileExistsError(f"{args.output} already exists. Choose a new --output path.")
@@ -81,7 +99,13 @@ def main() -> None:
     # Read the identifiers as strings and keep the literal None label for filtering.
     columns = [*OBS_COLUMNS, LABEL]
     metadata = pd.read_csv(args.metadata, usecols=columns, dtype=str, keep_default_na=False)
-    cells, draw = select_cells(metadata, args.seed)
+    eligible_metadata = metadata
+    if args.exclude_manifest:
+        excluded = pd.read_csv(args.exclude_manifest, usecols=["donor_id"], dtype=str)
+        eligible_metadata = metadata.loc[~metadata["donor_id"].isin(excluded["donor_id"])]
+    cells, draw = select_cells(
+        eligible_metadata, args.seed, tuple(args.split_donors), args.cells_per_donor
+    )
     shape = verify_matrix_rows(args.h5ad, len(metadata), cells)
 
     # Exclusive creation also protects the manifest if two runs try the same path.

@@ -12,7 +12,7 @@ def main() -> None:
     # Use the same count file and checkpoint directory as the inference script.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--h5ad", type=Path, default=Path("data/processed/onek1k_smoke_counts.h5ad")
+        "--h5ad", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_counts.h5ad")
     )
     parser.add_argument("--model-dir", type=Path, default=Path("models/scGPT_CP"))
     args = parser.parse_args()

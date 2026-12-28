@@ -65,13 +65,13 @@ def tune_classifier(
 def main() -> None:
     # Read both representations and reserve new paths for scores and held-out predictions.
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pca", type=Path, default=Path("data/processed/onek1k_smoke_pca.h5ad"))
-    parser.add_argument("--scgpt", type=Path, default=Path("data/processed/onek1k_smoke_scgpt.h5ad"))
-    parser.add_argument("--metrics-dir", type=Path, default=Path("results/metrics"))
+    parser.add_argument("--pca", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_pca.h5ad"))
+    parser.add_argument("--scgpt", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_scgpt.h5ad"))
+    parser.add_argument("--metrics-dir", type=Path, default=Path("results/metrics/smoke_test"))
     parser.add_argument(
         "--predictions",
         type=Path,
-        default=Path("data/processed/onek1k_smoke_test_predictions.csv"),
+        default=Path("data/processed/smoke_test/onek1k_smoke_test_predictions.csv"),
     )
     args = parser.parse_args()
 

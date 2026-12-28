@@ -12,13 +12,13 @@ from run_cell_type_classification import LABEL, score, tune_classifier
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cp", type=Path, default=Path("data/processed/onek1k_smoke_scgpt.h5ad"))
+    parser.add_argument("--cp", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_scgpt.h5ad"))
     parser.add_argument(
         "--whole-human", type=Path,
-        default=Path("data/processed/onek1k_smoke_scgpt_whole_human.h5ad"),
+        default=Path("data/processed/smoke_test/onek1k_smoke_scgpt_whole_human.h5ad"),
     )
     parser.add_argument(
-        "--output", type=Path, default=Path("results/metrics/onek1k_smoke_checkpoint_comparison.csv")
+        "--output", type=Path, default=Path("results/metrics/smoke_test/onek1k_smoke_checkpoint_comparison.csv")
     )
     args = parser.parse_args()
     if args.output.exists() or args.output.is_symlink():

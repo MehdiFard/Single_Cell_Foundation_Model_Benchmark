@@ -86,20 +86,27 @@ def plot_f1(
     return figure
 
 
-def plot_confusion(matrices: dict[str, np.ndarray], classes: list[str], class_labels: list[str]) -> plt.Figure:
+def plot_confusion(
+    matrices: dict[str, np.ndarray],
+    classes: list[str],
+    class_labels: list[str],
+    *,
+    study: str = "OneK1K smoke test",
+    colors: dict[str, str] | None = None,
+) -> plt.Figure:
     # Divide each row by its true class size, so common and rare classes use the same scale.
     figure, axes = plt.subplots(
-        1, 2, figsize=(13.3, 7.0), sharey=True, layout="constrained"
+        1, len(matrices), figsize=(6.65 * len(matrices), 7.0), sharey=True, layout="constrained"
     )
     figure.suptitle(
-        "OneK1K smoke test · held-out confusion matrices\n"
+        f"{study} · held-out confusion matrices\n"
         "Color shows percentage within the true class. Numbers show cell counts.",
         fontsize=13,
     )
     for axis, (name, counts) in zip(axes, matrices.items()):
         fractions = counts / counts.sum(axis=1, keepdims=True)
         image = axis.imshow(fractions, cmap="Blues", vmin=0, vmax=1, interpolation="nearest")
-        axis.set_title(name, color=MODELS[name], weight="bold")
+        axis.set_title(name, color=(colors or MODELS)[name], weight="bold")
         axis.set_xticks(range(len(classes)), classes, rotation=55, ha="right", fontsize=8)
         axis.set_yticks(range(len(classes)), class_labels, fontsize=8)
         axis.set_xlabel("Predicted cell type")
@@ -122,13 +129,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--per-class", type=Path,
-        default=Path("results/metrics/onek1k_smoke_classifier_per_class.csv"),
+        default=Path("results/metrics/smoke_test/onek1k_smoke_classifier_per_class.csv"),
     )
     parser.add_argument(
-        "--predictions", type=Path, default=Path("data/processed/onek1k_smoke_test_predictions.csv")
+        "--predictions", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_test_predictions.csv")
     )
     parser.add_argument("--figure", choices=FIGURE_FILES, default="f1", help="Figure to generate.")
-    parser.add_argument("--output-dir", type=Path, default=Path("results/figures"))
+    parser.add_argument("--output-dir", type=Path, default=Path("results/figures/smoke_test"))
     args = parser.parse_args()
 
     path = args.output_dir / FIGURE_FILES[args.figure]

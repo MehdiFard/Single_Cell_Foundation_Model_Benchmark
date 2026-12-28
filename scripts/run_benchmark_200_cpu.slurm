@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=onek1k-200-cpu
+#SBATCH --account=gdml
+#SBATCH --partition=cpu-gdml
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+#SBATCH --time=01:00:00
+#SBATCH --output=logs/onek1k-200-cpu-%j.log
+#SBATCH --open-mode=append
+
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:?Submit from the project root.}"
+
+data_dir=data/processed/benchmark_200_donors
+export OPENBLAS_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS="$OPENBLAS_NUM_THREADS"
+export NUMBA_NUM_THREADS=1
+
+# Each SLURM invocation runs one CPU stage using the same saved donor manifest.
+case "${1:-}" in
+    counts)
+        task=(scripts/prepare_onek1k_smoke_counts.py
+              --manifest data/splits/onek1k_benchmark_200_donors.csv
+              --output "$data_dir/counts.h5ad")
+        ;;
+    pca)
+        task=(scripts/run_pca_baseline.py --h5ad "$data_dir/counts.h5ad"
+              --svd-solver full --n-components 512 --output "$data_dir/pca.h5ad")
+        ;;
+    evaluate)
+        task=(scripts/evaluate_benchmark_200.py)
+        ;;
+    plots|umap)
+        task=(scripts/plot_benchmark_200.py --stage "$1")
+        ;;
+    *)
+        printf 'Usage: sbatch scripts/run_benchmark_200_cpu.slurm {counts|pca|evaluate|plots|umap}\n' >&2
+        exit 2
+        ;;
+esac
+
+srun --cpu-bind=cores conda run --no-capture-output -n scfm-benchmark python -u "${task[@]}"

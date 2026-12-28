@@ -16,10 +16,10 @@ PCA_DIMENSIONS = (25, 50, 100, 256, 512)
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--pca", type=Path, default=Path("data/processed/onek1k_smoke_pca512_full.h5ad")
+        "--pca", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_pca512_full.h5ad")
     )
     parser.add_argument(
-        "--output", type=Path, default=Path("results/metrics/onek1k_smoke_pca_sweep.csv")
+        "--output", type=Path, default=Path("results/metrics/smoke_test/onek1k_smoke_pca_sweep.csv")
     )
     args = parser.parse_args()
 
