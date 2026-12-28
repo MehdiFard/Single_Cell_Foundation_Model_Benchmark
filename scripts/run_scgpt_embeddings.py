@@ -54,7 +54,10 @@ def main() -> None:
     if counts.n_obs == 0 or not counts.obs_names.is_unique:
         raise ValueError("Expected a nonempty input with one unique barcode per cell.")
 
-    print(f"Embedding {counts.n_obs:,} cells on {device_name} with scGPT {scgpt_version}")
+    print(
+        f"Embedding {counts.n_obs:,} cells on {device_name} with {args.model_dir.name} "
+        f"(scgpt package {scgpt_version})"
+    )
     print(f"Batch size {args.batch_size}; max sequence length {args.max_length}; seed {args.seed}")
 
     # The model receives the count matrix and gene names. obs_to_save copies
@@ -90,6 +93,7 @@ def main() -> None:
     result.uns["scgpt_inference"] = {
         "input": str(args.h5ad),
         "model_dir": str(args.model_dir),
+        "checkpoint": args.model_dir.name,
         "device": args.device,
         "device_name": device_name,
         "scgpt_version": scgpt_version,

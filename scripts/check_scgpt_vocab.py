@@ -1,4 +1,4 @@
-"""Measure how much of the OneK1K input maps to the scGPT checkpoint vocabulary."""
+"""Measure how much of the OneK1K input maps to the scGPT_CP checkpoint vocabulary."""
 
 import argparse
 import json
