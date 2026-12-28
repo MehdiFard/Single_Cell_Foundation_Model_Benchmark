@@ -1,4 +1,4 @@
-"""Download and verify the official scGPT_CP checkpoint for zero-shot embedding."""
+"""Download and verify an official scGPT checkpoint for zero-shot embedding."""
 
 import argparse
 from hashlib import sha256
@@ -29,6 +29,29 @@ FILES = {
         207_861_754,
         "ad0252a1971e0cd619b7116dbab3177432236c4537225d54280a2aa7e5fe402a",
     ),
+}
+# Official whole-human release.
+# https://drive.google.com/drive/folders/1oWh_-ZRdhtoGQ2Fw24HP41FgLoomVo-y
+WHOLE_HUMAN_FILES = {
+    "args.json": (
+        "1hh2zGKyWAx3DyovD30GStZ3QlzmSqdk1",
+        1_300,
+        "c18e075e018140cb8b2d9029387b9de26607a5ce6a8ccabd6ead70cd76b95d60",
+    ),
+    "vocab.json": (
+        "1H3E_MJ-Dl36AQV6jLbna2EdvgPaqvqcC",
+        1_317_639,
+        "acca93d114ca62c3f0f50debbd23e8c87f0714f4737764454f6b2b13f2e8580f",
+    ),
+    "best_model.pt": (
+        "14AebJfGOUF047Eg40hk57HCtrb0fyDTm",
+        205_385_258,
+        "6cb5d451ab5c4b33eb673adbe4fddc61d2389df1b89b7651a9fe2e557572b922",
+    ),
+}
+CHECKPOINTS = {
+    "cp": (Path("models/scGPT_CP"), FILES),
+    "whole-human": (Path("models/scGPT_whole_human"), WHOLE_HUMAN_FILES),
 }
 CHUNK_SIZE = 1_048_576
 
@@ -75,13 +98,16 @@ def download_file(path: Path, file_id: str, size: int, checksum: str) -> None:
 def main() -> None:
     # Use the same folder that the embedding script expects by default.
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model-dir", type=Path, default=Path("models/scGPT_CP"))
+    parser.add_argument("--checkpoint", choices=CHECKPOINTS, default="cp")
+    parser.add_argument("--model-dir", type=Path)
     args = parser.parse_args()
+    default_dir, files = CHECKPOINTS[args.checkpoint]
+    model_dir = args.model_dir or default_dir
 
     # Check existing files and fetch the missing ones, so this step can be rerun.
-    args.model_dir.mkdir(parents=True, exist_ok=True)
-    for name, (file_id, size, checksum) in FILES.items():
-        path = args.model_dir / name
+    model_dir.mkdir(parents=True, exist_ok=True)
+    for name, (file_id, size, checksum) in files.items():
+        path = model_dir / name
         if path.exists() or path.is_symlink():
             verify_file(path, size, checksum)
             print(f"Verified existing {path}")

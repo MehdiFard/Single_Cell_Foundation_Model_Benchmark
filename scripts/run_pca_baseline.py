@@ -29,6 +29,7 @@ def main() -> None:
     )
     parser.add_argument("--n-hvg", type=int, default=2000)
     parser.add_argument("--n-components", type=int, default=50)
+    parser.add_argument("--svd-solver", choices=("randomized", "full"), default="randomized")
     parser.add_argument("--seed", type=int, default=2026)
     args = parser.parse_args()
 
@@ -69,7 +70,7 @@ def main() -> None:
         expression = expression.toarray()
     # Fit the gene means and axes on training cells. Project every cell onto those same axes.
     # The seed controls the randomized solver used to find the top components.
-    pca = PCA(n_components=args.n_components, svd_solver="randomized", random_state=args.seed)
+    pca = PCA(n_components=args.n_components, svd_solver=args.svd_solver, random_state=args.seed)
     pca.fit(expression[train])
     scores = pca.transform(expression)
     if not np.isfinite(scores).all():

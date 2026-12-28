@@ -28,13 +28,30 @@ python scripts/plot_smoke_classification.py
 
 ## PCA dimension check
 
-We compare the first 50 and all 512 components of one training-only PCA fit on the smoke-test split. The [scree plot](results/figures/onek1k_smoke_pca_scree.png) shows how much training variance the extra PCs retain. The [classifier scores](results/metrics/onek1k_smoke_pca_dimensions.csv) show how the two PC counts affect prediction. The [UMAPs](results/figures/onek1k_smoke_representation_umap.png) display test cells projected into layouts fitted on training donors.
+The [50-PC audit](results/metrics/onek1k_smoke_pca50_audit.csv) compares the directly fitted randomized 50 PCs with the first 50 of a randomized 512-PC fit. The [scree plot](results/figures/onek1k_smoke_pca_scree.png) and [initial classifier scores](results/metrics/onek1k_smoke_pca_dimensions.csv) record that exploratory run. The [PC-count sweep](results/metrics/onek1k_smoke_pca_sweep.csv) uses 25, 50, 100, 256, and 512 PCs from a single full-SVD fit on training donors.
 
 ```bash
 python scripts/run_pca_baseline.py --n-components 512 --output data/processed/onek1k_smoke_pca512.h5ad
+python scripts/audit_pca_50.py
+python scripts/run_pca_baseline.py --svd-solver full --n-components 512 --output data/processed/onek1k_smoke_pca512_full.h5ad
 python scripts/evaluate_pca_dimensions.py
-python scripts/plot_smoke_representations.py --figure scree
-python scripts/plot_smoke_representations.py --figure umap
+```
+
+## Checkpoint comparison
+
+Both checkpoints produce 512-dimensional embeddings for the same counts and donor split. The [score comparison](results/figures/onek1k_smoke_pca_checkpoint_comparison.png) includes both checkpoints and all five PCA sizes. The [checkpoint UMAPs](results/figures/onek1k_smoke_checkpoint_umap.png) project the same test cells into layouts fitted on training donors.
+
+```bash
+python scripts/stage_scgpt_checkpoint.py --checkpoint whole-human
+sbatch scripts/run_scgpt_smoke.slurm --model-dir models/scGPT_whole_human --output data/processed/onek1k_smoke_scgpt_whole_human.h5ad
+```
+
+After the GPU job completes, run the classifier and plot the scores and UMAPs.
+
+```bash
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=1 python scripts/evaluate_smoke_checkpoints.py
+python scripts/plot_smoke_representations.py --figure comparison
+python scripts/plot_smoke_representations.py --figure checkpoint-umap
 ```
 
 Datasets and checkpoint files are stored locally and ignored by Git. Project code is available under the [MIT License](LICENSE).

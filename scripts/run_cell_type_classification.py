@@ -16,6 +16,13 @@ SPLITS = ("train", "validation", "test")
 LABEL = "cell_type_2"
 
 
+def make_classifier(c_value: float) -> LogisticRegression:
+    return LogisticRegression(
+        C=c_value, solver="lbfgs", multi_class="multinomial",
+        class_weight="balanced", max_iter=2000,
+    )
+
+
 def score(y_true: np.ndarray, y_pred: np.ndarray, classes: np.ndarray) -> dict[str, float]:
     # Macro-F1 gives every cell type equal weight. Balanced accuracy averages recall.
     return {
@@ -42,10 +49,7 @@ def tune_classifier(
     # C controls inverse regularization strength. Balanced class weights give rarer
     # training labels more influence in the multinomial logistic loss.
     for c_value in C_VALUES:
-        model = LogisticRegression(
-            C=c_value, solver="lbfgs", multi_class="multinomial",
-            class_weight="balanced", max_iter=2000,
-        )
+        model = make_classifier(c_value)
         model.fit(train_x, labels[train])
         models.append(model)
         metrics = score(labels[validation], model.predict(val_x), classes)

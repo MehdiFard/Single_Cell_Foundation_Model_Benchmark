@@ -1,4 +1,4 @@
-"""Plot the training PCA spectrum or held-out UMAPs for the OneK1K smoke test."""
+"""Plot PCA variance, held-out UMAPs, or classifier scores for the OneK1K smoke test."""
 
 import argparse
 from pathlib import Path
@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import MaxNLocator, NullLocator, PercentFormatter, StrMethodFormatter
 import numpy as np
 import pandas as pd
 
@@ -17,9 +17,35 @@ import pandas as pd
 FIGURES = {
     "scree": "onek1k_smoke_pca_scree.png",
     "umap": "onek1k_smoke_representation_umap.png",
+    "checkpoint-umap": "onek1k_smoke_checkpoint_umap.png",
+    "comparison": "onek1k_smoke_pca_checkpoint_comparison.png",
 }
 SEED = 2026
-COLORS = (0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 1, 5, 9, 13, 17, 19, 3, 7, 11, 15)
+INK = "#233548"
+MUTED = "#596D7E"
+GRID = "#DCE5EB"
+PANEL = "#F8FAFC"
+PCA_COLOR = "#285F8F"
+CHECKPOINT_STYLES = {
+    "scGPT whole-human": ("#287B6D", (0, (6, 3))),
+    "scGPT_CP": ("#B34D28", (0, (2, 2))),
+}
+CELL_TYPE_COLORS = {
+    "B_IN": "#365DA8",
+    "B_MEM": "#E39126",
+    "CD4_ET": "#237C55",
+    "CD4_NC": "#C34859",
+    "CD4_Sox4": "#7851AC",
+    "CD8_ET": "#A06044",
+    "CD8_NC": "#CF72AB",
+    "CD8_S100B": "#616E82",
+    "DC": "#A08C1C",
+    "Mono_C": "#0B8D9D",
+    "Mono_NC": "#6BADD1",
+    "NK": "#7DA948",
+    "NK_R": "#A78CC9",
+    "Plasma": "#EA9991",
+}
 
 
 def plot_scree(pca: ad.AnnData) -> plt.Figure:
@@ -60,30 +86,35 @@ def plot_scree(pca: ad.AnnData) -> plt.Figure:
     return figure
 
 
-def plot_umaps(pca: ad.AnnData, scgpt_cp: ad.AnnData) -> plt.Figure:
+def plot_umaps(
+    representations: tuple[tuple[str, np.ndarray], ...], obs: pd.DataFrame
+) -> plt.Figure:
     from umap import UMAP
 
-    pd.testing.assert_frame_equal(pca.obs, scgpt_cp.obs, check_categorical=False)
-    train = pca.obs["split"].eq("train").to_numpy()
-    test = pca.obs["split"].eq("test").to_numpy()
-    labels = pca.obs.loc[test, "cell_type_2"].to_numpy()
-    cell_types = sorted(np.unique(labels))
-    palette = plt.get_cmap("tab20").colors
+    train = obs["split"].eq("train").to_numpy()
+    test = obs["split"].eq("test").to_numpy()
+    labels = obs.loc[test, "cell_type_2"].to_numpy()
+    cell_types, cell_counts = np.unique(labels, return_counts=True)
+    draw_order = cell_types[np.argsort(-cell_counts, kind="stable")]
+    fallback_colors = plt.get_cmap("tab20").colors
+    colors = {
+        name: CELL_TYPE_COLORS.get(name, fallback_colors[index % len(fallback_colors)])
+        for index, name in enumerate(cell_types)
+    }
 
-    # The upper row holds one shared label legend. Test labels are used only to color points.
-    figure = plt.figure(figsize=(13.6, 5.3), layout="constrained")
-    grid = figure.add_gridspec(2, 3, height_ratios=(0.18, 1))
-    legend_axis = figure.add_subplot(grid[0, :])
+    # The bottom row holds one shared legend. Test labels are used only to color points.
+    panels = len(representations)
+    figure = plt.figure(figsize=(4.55 * panels + 0.15, 5.4), layout="constrained")
+    grid = figure.add_gridspec(2, panels, height_ratios=(1, 0.18))
+    legend_axis = figure.add_subplot(grid[1, :])
     legend_axis.set_axis_off()
-    axes = [figure.add_subplot(grid[1, column]) for column in range(3)]
-    figure.suptitle("OneK1K smoke test · UMAPs of held-out cells", fontsize=14, weight="bold")
+    axes = [figure.add_subplot(grid[0, column]) for column in range(panels)]
+    figure.suptitle(
+        f"OneK1K smoke test · UMAPs of {test.sum():,} held-out cells",
+        fontsize=15, weight="bold", color=INK,
+    )
 
     # Fit separate layouts on training donors and transform the same test cells in each layout.
-    representations = (
-        ("PCA · 50 PCs", pca.X[:, :50]),
-        ("PCA · 512 PCs", pca.X[:, :512]),
-        ("scGPT_CP · 512 dimensions", scgpt_cp.X),
-    )
     for axis, (name, matrix) in zip(axes, representations):
         print(f"Fitting UMAP on training cells for {name}.", flush=True)
         reducer = UMAP(
@@ -95,19 +126,107 @@ def plot_umaps(pca: ad.AnnData, scgpt_cp: ad.AnnData) -> plt.Figure:
         if test_coordinates.shape != (test.sum(), 2) or not np.isfinite(test_coordinates).all():
             raise RuntimeError(f"Unexpected test coordinates for {name}.")
 
-        for i, cell_type in enumerate(cell_types):
+        # Draw rarer labels last so their points remain visible in crowded regions.
+        for cell_type in draw_order:
             axis.scatter(
                 *test_coordinates[labels == cell_type].T,
-                label=cell_type, color=palette[COLORS[i]], s=11, alpha=0.85, linewidths=0,
+                label=cell_type, color=colors[cell_type], s=13, alpha=0.9,
+                edgecolors="white", linewidths=0.25,
             )
-        axis.set_title(name, loc="left", fontsize=11)
-        axis.set_aspect("equal", adjustable="datalim")
+        # Square limits preserve each layout's aspect ratio and leave space at the edges.
+        center = (test_coordinates.min(axis=0) + test_coordinates.max(axis=0)) / 2
+        radius = max(0.5, np.ptp(test_coordinates, axis=0).max() * 0.55)
+        axis.set_xlim(center[0] - radius, center[0] + radius)
+        axis.set_ylim(center[1] - radius, center[1] + radius)
+        axis.set_title(name, loc="left", fontsize=11, color=INK, weight="bold", pad=9)
+        axis.set_facecolor(PANEL)
+        axis.set_aspect("equal", adjustable="box")
         axis.set(xticks=[], yticks=[])
         for spine in axis.spines.values():
-            spine.set_edgecolor("#C9D3DB")
+            spine.set_edgecolor(GRID)
 
     handles, names = axes[0].get_legend_handles_labels()
-    legend_axis.legend(handles, names, loc="center", ncols=7, frameon=False, fontsize=8, markerscale=1.35)
+    by_type = dict(zip(names, handles))
+    legend_axis.legend(
+        [by_type[cell_type] for cell_type in cell_types], cell_types,
+        loc="center", ncols=min(7, len(cell_types)), frameon=False,
+        fontsize=8.5, markerscale=1.5, handletextpad=0.3, columnspacing=1.4,
+        labelcolor=INK,
+    )
+    return figure
+
+
+def plot_classifier_scores(pca_scores: pd.DataFrame, checkpoint_scores: pd.DataFrame) -> plt.Figure:
+    # PCA varies with the number of PCs. Each checkpoint has one score and is drawn as a reference.
+    pca_test = pca_scores.loc[pca_scores["split"].eq("test")].sort_values("n_pcs")
+    pc_counts = pca_test["n_pcs"].to_numpy()
+    checkpoint_test = checkpoint_scores.loc[checkpoint_scores["split"].eq("test")]
+    checkpoint_test = checkpoint_test.set_index("representation").loc[list(CHECKPOINT_STYLES)]
+
+    figure = plt.figure(figsize=(11.1, 5.0), layout="constrained")
+    figure.get_layout_engine().set(w_pad=0.09, h_pad=0.075)
+    grid = figure.add_gridspec(2, 2, height_ratios=(1, 0.12))
+    axes = (figure.add_subplot(grid[0, 0]), figure.add_subplot(grid[0, 1]))
+    legend_axis = figure.add_subplot(grid[1, :])
+    figure.suptitle(
+        "OneK1K smoke test · held-out classification by representation",
+        fontsize=15, weight="bold", color=INK,
+    )
+    for axis, column, title in zip(axes, ("macro_f1", "accuracy"), ("Macro-F1", "Accuracy")):
+        scores = pca_test[column].to_numpy()
+        references = checkpoint_test[column]
+        value_format = ".4f" if column == "macro_f1" else ".1%"
+        axis.set_facecolor(PANEL)
+        axis.plot(
+            pc_counts, scores, label="PCA sweep", color=PCA_COLOR, lw=2.4,
+            marker="o", markersize=6.5, markeredgecolor="white", markeredgewidth=0.9, zorder=3,
+        )
+        for name, (color, pattern) in CHECKPOINT_STYLES.items():
+            axis.axhline(references[name], label=name, color=color, ls=pattern, lw=1.8)
+        # Label the lower reference below its line and the upper one above its line.
+        for side, (name, value) in zip((-1, 1), references.sort_values(kind="stable").items()):
+            axis.annotate(
+                format(value, value_format), (1, value), (-7, side * 6),
+                xycoords=("axes fraction", "data"), textcoords="offset points",
+                ha="right", va="bottom" if side > 0 else "top",
+                fontsize=9, color=CHECKPOINT_STYLES[name][0], weight="bold", zorder=5,
+                bbox={"facecolor": PANEL, "edgecolor": "none", "pad": 1},
+            )
+        for count, value in zip(pc_counts, scores):
+            axis.annotate(
+                format(value, value_format), (count, value), (0, 9), textcoords="offset points",
+                ha="center", fontsize=9, color=PCA_COLOR, zorder=4,
+                bbox={"facecolor": PANEL, "edgecolor": "none", "pad": 1},
+            )
+        scores_with_references = np.r_[scores, references.to_numpy()]
+        span = max(np.ptp(scores_with_references), 0.01)
+        axis.set_ylim(
+            max(0, scores_with_references.min() - span * 0.18),
+            min(1.04, scores_with_references.max() + span * 0.27),
+        )
+        axis.set_xscale("log", base=2)
+        # Leave room at the right edge for the checkpoint labels.
+        axis.set_xlim(pc_counts[0] / 1.25, pc_counts[-1] * 1.7)
+        axis.set_xticks(pc_counts, [str(count) for count in pc_counts])
+        axis.xaxis.set_minor_locator(NullLocator())
+        axis.yaxis.set_major_locator(MaxNLocator(nbins=5))
+        axis.set_title(title, loc="left", fontsize=12, color=INK, weight="bold", pad=8)
+        axis.set_xlabel("Number of PCs (log scale)", color=MUTED)
+        axis.grid(axis="y", color=GRID)
+        axis.set_axisbelow(True)
+        axis.spines[["top", "right"]].set_visible(False)
+        axis.spines[["bottom", "left"]].set_color(GRID)
+        axis.tick_params(colors=MUTED, length=0)
+    axes[0].yaxis.set_major_formatter(StrMethodFormatter("{x:.2f}"))
+    axes[1].yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+
+    # One key applies to both metrics and distinguishes the solid sweep from checkpoint references.
+    legend_axis.set_axis_off()
+    handles, names = axes[0].get_legend_handles_labels()
+    legend_axis.legend(
+        handles, names, loc="center", ncols=3, frameon=False,
+        labelcolor=INK, fontsize=10, handlelength=3.0, columnspacing=2.0,
+    )
     return figure
 
 
@@ -120,6 +239,17 @@ def main() -> None:
     parser.add_argument(
         "--scgpt-cp", type=Path, default=Path("data/processed/onek1k_smoke_scgpt.h5ad")
     )
+    parser.add_argument(
+        "--whole-human", type=Path,
+        default=Path("data/processed/onek1k_smoke_scgpt_whole_human.h5ad"),
+    )
+    parser.add_argument(
+        "--pca-scores", type=Path, default=Path("results/metrics/onek1k_smoke_pca_sweep.csv")
+    )
+    parser.add_argument(
+        "--checkpoint-scores", type=Path,
+        default=Path("results/metrics/onek1k_smoke_checkpoint_comparison.csv"),
+    )
     parser.add_argument("--output-dir", type=Path, default=Path("results/figures"))
     args = parser.parse_args()
 
@@ -127,10 +257,29 @@ def main() -> None:
     if path.exists() or path.is_symlink():
         raise FileExistsError(f"{path} already exists. Choose a new --output-dir.")
 
-    pca = ad.read_h5ad(args.pca)
-    if pca.n_vars < 512:
-        raise ValueError("The PCA file must contain at least 512 components.")
-    figure = plot_scree(pca) if args.figure == "scree" else plot_umaps(pca, ad.read_h5ad(args.scgpt_cp))
+    if args.figure == "comparison":
+        figure = plot_classifier_scores(pd.read_csv(args.pca_scores), pd.read_csv(args.checkpoint_scores))
+    elif args.figure == "checkpoint-umap":
+        cp, whole = ad.read_h5ad(args.scgpt_cp), ad.read_h5ad(args.whole_human)
+        pd.testing.assert_frame_equal(cp.obs, whole.obs, check_categorical=False)
+        figure = plot_umaps(
+            (("scGPT whole-human · 512 dimensions", whole.X), ("scGPT_CP · 512 dimensions", cp.X)),
+            cp.obs,
+        )
+    else:
+        pca = ad.read_h5ad(args.pca)
+        if pca.n_vars < 512:
+            raise ValueError("The PCA file must contain at least 512 components.")
+        if args.figure == "scree":
+            figure = plot_scree(pca)
+        else:
+            cp = ad.read_h5ad(args.scgpt_cp)
+            pd.testing.assert_frame_equal(pca.obs, cp.obs, check_categorical=False)
+            figure = plot_umaps(
+                (("PCA · 50 PCs", pca.X[:, :50]), ("PCA · 512 PCs", pca.X[:, :512]),
+                 ("scGPT_CP · 512 dimensions", cp.X)),
+                pca.obs,
+            )
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as stream:

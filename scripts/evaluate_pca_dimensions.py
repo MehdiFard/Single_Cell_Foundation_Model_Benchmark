@@ -1,4 +1,4 @@
-"""Compare 50 and 512 PCs using prefixes of the same training-only PCA fit."""
+"""Compare several PC counts using prefixes of the same training-only PCA fit."""
 
 import argparse
 from pathlib import Path
@@ -10,23 +10,23 @@ import pandas as pd
 from run_cell_type_classification import LABEL, score, tune_classifier
 
 
-PCA_DIMENSIONS = (50, 512)
+PCA_DIMENSIONS = (25, 50, 100, 256, 512)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--pca", type=Path, default=Path("data/processed/onek1k_smoke_pca512.h5ad")
+        "--pca", type=Path, default=Path("data/processed/onek1k_smoke_pca512_full.h5ad")
     )
     parser.add_argument(
-        "--output", type=Path, default=Path("results/metrics/onek1k_smoke_pca_dimensions.csv")
+        "--output", type=Path, default=Path("results/metrics/onek1k_smoke_pca_sweep.csv")
     )
     args = parser.parse_args()
 
     if args.output.exists() or args.output.is_symlink():
         raise FileExistsError(f"{args.output} already exists. Choose a new --output path.")
 
-    # Use nested prefixes to isolate the effect of adding PCs without changing the first 50 axes.
+    # Use nested prefixes to isolate the effect of adding PCs while sharing the early axes.
     pca = ad.read_h5ad(args.pca)
     if pca.n_vars < max(PCA_DIMENSIONS):
         raise ValueError("The PCA file must contain at least 512 components.")
