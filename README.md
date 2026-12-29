@@ -4,10 +4,28 @@ This project compares PCA with frozen embeddings from **scGPT whole-human** and 
 
 ## 200-donor benchmark
 
-The final benchmark contains 50,000 labeled cells, with 250 cells per donor. The train, validation, and test splits contain 100, 50, and 50 donors, respectively. Donors from the smoke test are excluded. The five candidate PCA sizes are 25, 50, 100, 256, and 512, all from one full-SVD fit on training donors. Validation macro-F1 selects the PCA size and regularization. Both checkpoints produce 512-dimensional embeddings. The UMAP figures project all test cells into layouts fitted on the same seeded sample of 8,000 training cells.
+The 200-donor benchmark contains 50,000 labeled cells, with 250 cells per donor. The train, validation, and test splits contain 100, 50, and 50 donors, respectively. Donors from the smoke test are excluded. The five candidate PCA sizes are 25, 50, 100, 256, and 512, all from one full-SVD fit on training donors. Validation macro-F1 selects the PCA size and regularization. Both checkpoints produce 512-dimensional embeddings. The UMAP figures project all test cells into layouts fitted on the same seeded sample of 8,000 training cells.
 
 - [Benchmark scores](results/metrics/benchmark_200_donors/classifier_scores.csv), [per-class scores](results/metrics/benchmark_200_donors/per_class_scores.csv), and [paired test-donor bootstrap intervals](results/metrics/benchmark_200_donors/paired_macro_f1.csv)
-- [Scree plot](results/figures/benchmark_200_donors/pca_scree.png), [PCA sweep and checkpoint comparison](results/figures/benchmark_200_donors/pca_checkpoint_comparison.png), [per-class F1](results/figures/benchmark_200_donors/per_class_f1.png), [confusion matrices](results/figures/benchmark_200_donors/confusion_matrices.png), and [UMAPs](results/figures/benchmark_200_donors/representation_umaps.png)
+- [PCA sweep and checkpoint comparison](results/figures/benchmark_200_donors/pca_checkpoint_comparison.png), [per-class F1](results/figures/benchmark_200_donors/per_class_f1.png), [confusion matrices](results/figures/benchmark_200_donors/confusion_matrices.png), and [UMAPs](results/figures/benchmark_200_donors/representation_umaps.png)
+
+### PCA variance audit
+
+PCA centers the log-normalized values for 2,000 training-selected genes. Gene variances retain their original scales. The 512 retained components explain 98.64% of the total variance across those 2,000 input columns. The 100 genes with the largest variances account for 65.7% of that total, and the median selected gene is detected in 9 of 25,000 training cells. Scaling the same genes to unit variance lowers the 512-PC share to 43.08%. The original benchmark classifications use the centered-only PCA. [Audit script](scripts/audit_pca_variance.py) · [Revised scree plots](results/figures/benchmark_200_donors/pca_variance_audit.png) · [Variance by PC](results/metrics/benchmark_200_donors/pca_variance_audit.csv)
+
+### HVG detection and scaling sensitivity
+
+The original benchmark ranks genes with Scanpy's Seurat dispersion method on library-normalized, log-transformed training counts. The ranking applies no minimum detection count. In the original set, 1,296 of the 2,000 genes are detected in fewer than 25 training cells and 282 are detected in one cell. The 1,296 genes contribute 0.73% of the centered input variance. [Top 100 variance contributors](results/metrics/benchmark_200_donors/hvg_top_100_by_variance.csv) · [All 2,000 selected genes](results/metrics/benchmark_200_donors/hvg_variance_ranking.csv)
+
+The sensitivity comparison holds the donor split and 512-PC dimension fixed. A is the original PCA. B adds training-gene scaling to the original gene set. C and D rerank eligible training genes after applying a 0.1% or 1% detection cutoff, then fit centered or centered-and-scaled PCA, respectively. Every new classifier uses the original regularization grid and selects its regularization by validation macro-F1. [Configuration scores](results/metrics/benchmark_200_donors/pca_hvg_sensitivity/configuration_scores.csv) · [Per-class scores](results/metrics/benchmark_200_donors/pca_hvg_sensitivity/per_class_scores.csv)
+
+Validation macro-F1 selected centered PCA with the 1% cutoff. It reached 0.8196 test macro-F1, compared with 0.8026 for A. The centered 0.1% cutoff reached 0.8195 on the same test donors. Gene scaling lowered both validation and test macro-F1 in each matched comparison.
+
+### Training-donor learning curve
+
+Five seeded donor orders define nested training subsets of 10, 25, and 50 donors. Each draw refits the variable gene set, the 512-PC decomposition, and the three classifiers. The curve uses the original PCA configuration A. All fits reuse the original validation and test donors and the existing scGPT embeddings. The 100-donor endpoint comes from the full benchmark. The shading shows one standard deviation across the five training draws. [Learning curve](results/figures/benchmark_200_donors/donor_learning_curve.png) · [Summary scores](results/metrics/benchmark_200_donors/learning_curve/summary.csv)
+
+The filtered learning curve uses the same five donor orders. It applies the 1% detection threshold within each training subset, then refits HVG selection, centered PCA, and the classifier. The minimum detection counts are 25, 63, and 125 for the 10-, 25-, and 50-donor subsets. The 100-donor PCA result comes from the 1% sensitivity fit. Both scGPT curves reuse their original scores. [Filtered learning curve](results/figures/benchmark_200_donors/donor_learning_curve_hvg_1pct.png) · [Filtered curve scores](results/metrics/benchmark_200_donors/learning_curve_hvg_1pct/summary.csv)
 
 ### Reproduce the benchmark
 
@@ -42,8 +60,85 @@ sbatch --dependency=afterok:"$evaluation" scripts/run_benchmark_200_cpu.slurm pl
 sbatch --dependency=afterok:"$evaluation" scripts/run_benchmark_200_cpu.slurm umap
 ```
 
+Run the variance audit from the project root after PCA finishes.
+
+```bash
+python scripts/audit_pca_variance.py \
+    --counts data/processed/benchmark_200_donors/counts.h5ad \
+    --pca data/processed/benchmark_200_donors/pca.h5ad \
+    --study 'OneK1K 200-donor benchmark' \
+    --figure results/figures/benchmark_200_donors/pca_variance_audit.png \
+    --metrics results/metrics/benchmark_200_donors/pca_variance_audit.csv
+```
+
+After the full benchmark evaluation finishes, submit the five learning-curve draws. Run the summary command once all five finish.
+
+```bash
+sbatch --array=0-4%3 --job-name=onek1k-learning-curve \
+    --output=logs/onek1k-learning-curve-%A_%a.log \
+    scripts/run_benchmark_200_cpu.slurm learning-curve
+python scripts/run_donor_learning_curve.py --summarize
+```
+
+Run the HVG audit and submit the PCA sensitivity fits after the full benchmark evaluation. Summarize once all three array tasks finish.
+
+```bash
+python scripts/audit_hvg_selection.py
+sbatch --array=0-2 --job-name=onek1k-hvg-sensitivity \
+    --output=logs/onek1k-hvg-sensitivity-%A_%a.log \
+    scripts/run_benchmark_200_cpu.slurm hvg-sensitivity
+python scripts/run_pca_hvg_sensitivity.py --summarize
+```
+
+After the original learning curve and the PCA sensitivity summary are available, run the filtered PCA fits. Summarize once all five tasks finish.
+
+```bash
+sbatch --array=0-4%3 --job-name=onek1k-curve-hvg1 \
+    --output=logs/onek1k-curve-hvg1-%A_%a.log \
+    scripts/run_benchmark_200_cpu.slurm learning-curve --filter-hvgs
+python scripts/run_donor_learning_curve.py --summarize --filter-hvgs
+```
+
+## Backed processing pilot
+
+The pilot processes the same 50,000 benchmark cells at 10,000 and 25,000 rows per chunk. The backed PCA fit aggregates training-gene detections, dispersion moments, and one covariance matrix before projecting cells in chunks. The scGPT_CP pilot passes each backed row slice to the existing scGPT pipeline. Each slice has a recorded row range and seed. The assembler checks complete, disjoint barcode coverage and writes a single H5AD in input order.
+
+The CPU pilot compares both backed runs with full SVD on the pilot dataset. The GPU pilot starts after the CPU pilot and runs its shards on one GPU. [Historical measurements](results/metrics/onek1k_full/resource_baseline_50k.csv) · [Pilot measurements](results/metrics/onek1k_full/resource_profile_50k_pilot.csv)
+
+The 10,000-row PCA run took 21 seconds and peaked at 1.34 GiB host RSS, compared with 17 seconds and 2.30 GiB for the full-SVD reference. Both backed fits selected the same genes and explained 71.27% of training variance. For scGPT_CP, the 25,000-row run took 119 seconds across two serial steps and peaked at 5.18 GiB host RSS. The historical eager run took 110 seconds and peaked at 8.80 GiB. Both pilot shard layouts assembled into one 50,000 × 512 H5AD with complete, ordered barcode coverage. The reported GPU processing times exclude assembly.
+
+```bash
+pca_pilot=$(sbatch --parsable scripts/run_onek1k_backed_pilot.slurm pca)
+sbatch --dependency=afterok:"$pca_pilot" --partition=gpu-gdml --gres=gpu:1 \
+    scripts/run_onek1k_backed_pilot.slurm scgpt
+```
+
+## Full OneK1K cohort
+
+The full run uses all **1,213,834 labeled cells from 981 donors**. The fixed split has 491 training donors (608,137 cells), 245 validation donors (295,571 cells), and 245 test donors (310,126 cells). All donors from the exploratory runs were assigned to training. Each split contains all 14 cell types. [Cell-type coverage by split](results/metrics/onek1k_full/split_coverage.csv)
+
+The count stage reads the source CSR matrix in contiguous blocks and writes a split-annotated backed H5AD. PCA applies the 1% training-cell detection cutoff before selecting 2,000 Seurat-style HVGs. A global centered training covariance defines the 512 axes. Fitting and projection run in separate processes and use 10,000 row blocks. A single GPU processes 25,000-cell scGPT shards serially. The assemble stage checks complete barcode coverage and writes one aligned H5AD per checkpoint.
+
+The full benchmark compares the two frozen checkpoints and filtered 512-PC PCA using class-balanced logistic regression. The secondary PCA sweep uses prefixes of the same fit. Validation macro-F1 selects classifier regularization. The test set supports per-class F1, confusion matrices, and paired donor-bootstrap intervals. UMAP layouts use the same sample of 8,000 training cells and display the same 12,500 test cells for each representation. The learning curve uses five draws at 10, 25, 50, and 100 training donors, with the full 491-donor benchmark as its endpoint.
+
+On the 245 test donors, filtered 512-PC PCA reached **0.8415 macro-F1**, scGPT whole-human reached **0.8183**, and scGPT_CP reached **0.8102**. The paired 95% donor-bootstrap interval for PCA's macro-F1 lead over whole-human was 0.0212 to 0.0251. [Full test scores](results/metrics/onek1k_full/classifier_scores.csv) · [Per-class F1](results/metrics/onek1k_full/per_class_scores.csv) · [Paired intervals](results/metrics/onek1k_full/paired_macro_f1.csv)
+
+Filtered PCA led whole-human in all five draws at each of the four smaller budgets. At 10 donors, average macro-F1 was 0.8136 for PCA, 0.8015 for whole-human, and 0.7957 for scGPT_CP. [Full learning curve](results/figures/onek1k_full/donor_learning_curve.png) · [Learning-curve scores](results/metrics/onek1k_full/learning_curve/summary.csv)
+
+The [SLURM stage runner](scripts/run_onek1k_full.slurm) provides count preparation, PCA, frozen embeddings, shard assembly, classification, plots, the serial learning-curve array, and reporting. The GPU stages use `gpu-gdml` with one GPU and a serial dependency. The CP assembly and probe can run during whole-human inference, with CPU analysis stages scheduled serially. [Jobs](results/metrics/onek1k_full/submitted_jobs.csv) · [Retries](results/metrics/onek1k_full/job_retries.csv) · [Inference runtime and memory](results/metrics/onek1k_full/inference_profile_full.csv) · [PCA variance](results/metrics/onek1k_full/pca_variance.csv) · [Full report](results/metrics/onek1k_full/run_report.md)
+
+### Donor-level performance and efficiency
+
+Each donor's macro-F1 averages over the cell types observed in that donor. Accuracy is the fraction of the donor's cells classified correctly. There are 245 paired donor differences per metric and checkpoint. The 2,000 bootstrap draws use the same sampled donor multiplicities for all three methods. The bootstrap table reports both the mean across equally weighted donors and the score computed from their pooled confusion counts. Positive differences favor PCA. [Paired differences figure](results/figures/onek1k_full/donor_paired_differences.png) · [Bootstrap estimates and intervals](results/metrics/onek1k_full/paired_donor_bootstrap.csv)
+
+The efficiency table includes PCA fit and projection time or scGPT embedding and shard assembly time. It gives 512-dimensional probe timing separately. Storage includes the final H5AD, any retained shards, and the separate fitted PCA parameters or staged checkpoint files. The shared count H5AD is 4.61 GiB. A 512-dimensional probe also uses about 3.45 GiB of temporary feature-cache disk space. [Efficiency measurements](results/metrics/onek1k_full/efficiency_by_representation.csv)
+
+Run `python scripts/analyze_onek1k_donors.py` after the full benchmark. It reads the saved predictions, donor split, and local SLURM logs. The donor-level scores and paired differences are written under `data/processed/onek1k_full/donor_analysis/`.
+
 ## Smoke test archive
 
 The nine-donor smoke test contains 4,500 cells. Its original scripts are preserved in [scripts/smoke_test](scripts/smoke_test). Its [figures](results/figures/smoke_test) and [metrics](results/metrics/smoke_test) are separate from the final benchmark. Its local processed files are in `data/processed/smoke_test/`. Pass explicit input and output paths to the archived scripts when using the new folder layout.
+
+The smoke-test variance audit uses the saved 512-PC randomized fit and its 2,500 training cells. [Revised smoke-test scree plots](results/figures/smoke_test/pca_variance_audit.png) · [Smoke-test variance by PC](results/metrics/smoke_test/pca_variance_audit.csv)
 
 Datasets and checkpoint files are stored locally and ignored by Git. Project code is available under the [MIT License](LICENSE).

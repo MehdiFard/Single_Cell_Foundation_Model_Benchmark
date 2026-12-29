@@ -1,0 +1,3 @@
+configuration,min_detected_cells,scale_genes,eligible_genes,original_hvgs_retained,median_hvg_detection_cells,variance_explained,C,validation_macro_f1,macro_f1,balanced_accuracy,accuracy
+C,25,False,14985,704,202.0,0.8662255562667269,0.01,0.81382130327368,0.8194503822876728,0.878718339794058,0.82912
+D,25,True,14985,704,202.0,0.4250323531450704,0.01,0.7997840861761486,0.790474183917717,0.8382078552104321,0.82936

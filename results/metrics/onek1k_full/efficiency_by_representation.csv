@@ -1,0 +1,4 @@
+representation,cells,dimensions,representation_wall_seconds,compute_job_wall_seconds,assembly_wall_seconds,inference_seconds,representation_peak_host_rss_gib,representation_compute_cpus,gpu_count,gpu_used,peak_gpu_mib,probe_512_seconds,probe_512_peak_python_rss_gib,final_h5ad_gib,retained_shards_gib,separate_parameters_gib,total_representation_storage_gib
+PCA,1213834,512,299.0,299.0,0,,10.560203552246094,4,0,None (CPU),,282.388,6.736358642578125,2.2982124239206314,0.0,0.0076689328998327255,2.305881356820464
+scGPT whole-human,1213834,512,3138.0,2943.0,195,2445.608,5.462169647216797,4,1,NVIDIA A100-SXM4-80GB,1388.0,2186.184,4.605419158935547,2.293630436062813,2.2549684401601553,0.19250828493386507,4.741107161156833
+scGPT_CP,1213834,512,3136.0,2941.0,195,2442.869,5.44439697265625,4,1,NVIDIA A100-SXM4-80GB,1388.0,2042.126,4.605411529541016,2.291206955909729,2.2544639483094215,0.19481489062309265,4.740485794842243

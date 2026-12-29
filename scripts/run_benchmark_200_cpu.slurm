@@ -36,8 +36,18 @@ case "${1:-}" in
     plots|umap)
         task=(scripts/plot_benchmark_200.py --stage "$1")
         ;;
+    learning-curve)
+        # Each array task fits one nested sequence of training-donor subsets.
+        task=(scripts/run_donor_learning_curve.py --replicate "${SLURM_ARRAY_TASK_ID:?Submit as --array=0-4.}" "${@:2}")
+        ;;
+    hvg-sensitivity)
+        # Fit the centered and scaled versions of each filtered gene set in the same task.
+        minimums=(0 25 250)
+        task_id="${SLURM_ARRAY_TASK_ID:?Submit as --array=0-2.}"
+        task=(scripts/run_pca_hvg_sensitivity.py --min-detected-cells "${minimums[task_id]}")
+        ;;
     *)
-        printf 'Usage: sbatch scripts/run_benchmark_200_cpu.slurm {counts|pca|evaluate|plots|umap}\n' >&2
+        printf 'Usage: sbatch scripts/run_benchmark_200_cpu.slurm {counts|pca|evaluate|plots|umap|learning-curve|hvg-sensitivity}\n' >&2
         exit 2
         ;;
 esac

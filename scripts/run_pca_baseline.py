@@ -18,6 +18,56 @@ TARGET_SUM = 10_000
 HVG_FLAVOR = "seurat"
 
 
+def select_hvgs(training: ad.AnnData, n_hvg: int, eligible: np.ndarray | None = None) -> np.ndarray:
+    # Rank dispersion using training cells and, when specified, only eligible genes.
+    candidates = training if eligible is None else training[:, eligible].copy()
+    sc.pp.highly_variable_genes(candidates, flavor=HVG_FLAVOR, n_top_genes=n_hvg)
+    ranked = candidates.var["highly_variable"].to_numpy()
+    if eligible is None:
+        return ranked
+    selected = np.zeros(training.n_vars, dtype=bool)
+    selected[eligible] = ranked
+    return selected
+
+
+def project_pca(
+    counts: ad.AnnData, train: np.ndarray, selected: np.ndarray, n_components: int,
+    svd_solver: str, seed: int, *, scale_genes: bool = False,
+) -> tuple[PCA, np.ndarray]:
+    if int(selected.sum()) < n_components:
+        raise ValueError(f"Only {selected.sum()} variable genes were found for {n_components} PCs.")
+
+    # Optionally divide each gene by its training standard deviation. PCA fits the centering.
+    expression = counts.X[:, selected]
+    if issparse(expression):
+        expression = expression.toarray()
+    if scale_genes:
+        gene_sd = expression[train].std(axis=0, ddof=1, dtype=np.float64)
+        if np.any(~np.isfinite(gene_sd) | (gene_sd <= 0)):
+            raise ValueError("Unit-variance PCA requires nonconstant training genes.")
+        np.divide(expression, gene_sd, out=expression)
+    pca = PCA(n_components=n_components, svd_solver=svd_solver, random_state=seed)
+    pca.fit(expression[train])
+    scores = pca.transform(expression)
+    if not np.isfinite(scores).all():
+        raise RuntimeError("PCA returned a non-finite score.")
+    return pca, scores
+
+
+def fit_pca(
+    counts: ad.AnnData, train: np.ndarray, n_hvg: int, n_components: int, svd_solver: str, seed: int,
+    *, min_detected_cells: int = 0,
+) -> tuple[PCA, np.ndarray, np.ndarray]:
+    training = counts[train].copy()
+    eligible = None
+    if min_detected_cells:
+        detections = np.asarray((training.X > 0).sum(axis=0)).ravel()
+        eligible = detections >= min_detected_cells
+    selected = select_hvgs(training, n_hvg, eligible)
+    pca, scores = project_pca(counts, train, selected, n_components, svd_solver, seed)
+    return pca, selected, scores
+
+
 def main() -> None:
     # Read the count H5AD and set the baseline dimensions. Defaults are 2,000 genes and 50 PCs.
     parser = argparse.ArgumentParser(description=__doc__)
@@ -55,26 +105,8 @@ def main() -> None:
     # log1p means log(1 + x). It compresses large counts and keeps zeros at zero.
     sc.pp.log1p(counts)
 
-    # Learn the gene set using train cells and reuse the same columns in every split.
-    # The Seurat method ranks variation relative to genes with similar mean expression.
-    training = counts[train].copy()
-    sc.pp.highly_variable_genes(training, flavor=HVG_FLAVOR, n_top_genes=args.n_hvg)
-    selected = training.var["highly_variable"].to_numpy()
+    pca, selected, scores = fit_pca(counts, train, args.n_hvg, args.n_components, args.svd_solver, args.seed)
     n_hvg = int(selected.sum())
-    if n_hvg < args.n_components:
-        raise ValueError(f"Only {n_hvg} variable genes were found for {args.n_components} PCs.")
-
-    # Convert to a dense matrix after reducing the gene set to keep memory use small.
-    expression = counts.X[:, selected]
-    if issparse(expression):
-        expression = expression.toarray()
-    # Fit the gene means and axes on training cells. Project every cell onto those same axes.
-    # The seed controls the randomized solver used to find the top components.
-    pca = PCA(n_components=args.n_components, svd_solver=args.svd_solver, random_state=args.seed)
-    pca.fit(expression[train])
-    scores = pca.transform(expression)
-    if not np.isfinite(scores).all():
-        raise RuntimeError("PCA returned a non-finite score.")
 
     # Output X holds cell-by-PC scores. Store each PC's training variance in var.
     components = pd.DataFrame(

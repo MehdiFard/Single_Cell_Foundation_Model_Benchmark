@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MaxNLocator, NullLocator, PercentFormatter, StrMethodFormatter
+from matplotlib.ticker import FuncFormatter, MaxNLocator, NullLocator, PercentFormatter, StrMethodFormatter
 import numpy as np
 import pandas as pd
 
@@ -49,20 +49,29 @@ CELL_TYPE_COLORS = {
 
 
 def plot_scree(
-    pca: ad.AnnData, *, study: str = "OneK1K smoke test", marks: tuple[int, ...] = (50, 512)
+    pca: ad.AnnData, *, study: str = "OneK1K smoke test", marks: tuple[int, ...] = (50, 512),
+    linear_head: int = 0,
 ) -> plt.Figure:
     # Explained-variance ratios come from the training fit and use its total gene variance.
     variance = pca.var["explained_variance_ratio"].to_numpy()
     components = np.arange(1, len(variance) + 1)
     cumulative = variance.cumsum()
-    figure, (scree, total) = plt.subplots(1, 2, figsize=(11.6, 4.5), layout="constrained")
+    panel_count = 3 if linear_head else 2
+    figure, axes = plt.subplots(1, panel_count, figsize=(14.3 if linear_head else 11.6, 4.5), layout="constrained")
+    scree, total = axes[-2:]
     figure.suptitle(f"{study} · PCA variance in training cells", fontsize=14, weight="bold")
+    if linear_head:
+        first = slice(0, linear_head)
+        axes[0].plot(components[first], variance[first], color=PCA_COLOR, lw=1.5, marker="o", ms=2.6)
+        axes[0].set(title=f"First {linear_head} PCs", xlabel="Principal component",
+                    ylabel="Training variance per PC", ylim=(0, None))
+        axes[0].yaxis.set_major_formatter(PercentFormatter(1))
 
     # A log scale makes the contribution of later PCs visible next to the large early components.
     scree.plot(components, variance, color="#285F8F", lw=1.7)
     scree.set(yscale="log", xlabel="Principal component", ylabel="Training variance per PC")
     scree.set_title("Scree plot", loc="left")
-    scree.yaxis.set_major_formatter(PercentFormatter(1, decimals=None))
+    scree.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{100 * value:g}%"))
 
     total.plot(components, cumulative, color="#285F8F", lw=1.9)
     total.set(xlabel="Number of PCs retained", ylabel="Cumulative training variance", ylim=(0, 1.04))
@@ -81,7 +90,7 @@ def plot_scree(
             textcoords="offset points", ha="left" if n_pcs < max(marks) else "right", color="#8C391E",
         )
         print(f"First {n_pcs} PCs explain {value:.2%} of training variance.")
-    for axis in (scree, total):
+    for axis in axes:
         axis.spines[["top", "right"]].set_visible(False)
         axis.grid(axis="y", color="#E4E9ED")
         axis.set_axisbelow(True)
@@ -231,7 +240,7 @@ def plot_classifier_scores(
         axis.spines[["bottom", "left"]].set_color(GRID)
         axis.tick_params(colors=MUTED, length=0)
     axes[0].yaxis.set_major_formatter(StrMethodFormatter("{x:.2f}"))
-    axes[1].yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    axes[1].yaxis.set_major_formatter(PercentFormatter(1, decimals=1))
 
     # One key applies to both metrics and distinguishes the solid sweep from checkpoint references.
     legend_axis.set_axis_off()

@@ -32,10 +32,11 @@ def save(figure: plt.Figure, path: Path) -> None:
     print(f"Saved {path}", flush=True)
 
 
-def plot_class_f1(f1: pd.DataFrame, cell_labels: list[str], display_names: dict[str, str]) -> plt.Figure:
+def plot_class_f1(f1: pd.DataFrame, cell_labels: list[str], display_names: dict[str, str],
+                  study: str = STUDY) -> plt.Figure:
     # Each row compares the three classifiers on the same held-out cells of one true class.
     figure, axis = plt.subplots(figsize=(9, 7.2), layout="constrained")
-    figure.suptitle(f"{STUDY} · F1 on held-out donors", fontsize=15, color=INK, weight="bold")
+    figure.suptitle(f"{study} · F1 on held-out donors", fontsize=15, color=INK, weight="bold")
     positions = np.arange(len(f1))
     axis.hlines(positions, f1.min(axis=1), f1.max(axis=1), color="#A4B2BD", lw=1.3)
     for (name, color), marker in zip(COLORS.items(), ("o", "D", "s")):
@@ -53,6 +54,17 @@ def plot_class_f1(f1: pd.DataFrame, cell_labels: list[str], display_names: dict[
     return figure
 
 
+def pick_rows(matrix, selected: np.ndarray, dimensions: int) -> np.ndarray:
+    # HDF5 serves contiguous slabs, and only the sampled rows remain in the plot arrays.
+    result = np.empty((len(selected), dimensions), dtype=np.float32)
+    for start in range(0, matrix.shape[0], 10000):
+        stop = min(start + 10000, matrix.shape[0])
+        lo, hi = np.searchsorted(selected, (start, stop))
+        if lo < hi:
+            result[lo:hi] = matrix[start:stop, :dimensions][selected[lo:hi] - start]
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("plots", "umap"), default="plots")
@@ -60,25 +72,36 @@ def main() -> None:
     parser.add_argument("--metrics-dir", type=Path, default=Path("results/metrics/benchmark_200_donors"))
     parser.add_argument("--output-dir", type=Path, default=Path("results/figures/benchmark_200_donors"))
     parser.add_argument("--umap-fit-cells", type=int, default=8000)
+    parser.add_argument("--umap-test-cells", type=int)
+    parser.add_argument("--scree-linear-head", type=int, default=50)
+    parser.add_argument("--study", default=STUDY)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     scores = pd.read_csv(args.metrics_dir / "classifier_scores.csv")
     selected_pcs = int(scores.loc[scores["selected_pca"], "dimensions"].unique().item())
     display_names = {"PCA": f"PCA · {selected_pcs} PCs", WHOLE: WHOLE, CP: CP}
-    pca = ad.read_h5ad(args.data_dir / "pca.h5ad")
+    pca = ad.read_h5ad(args.data_dir / "pca.h5ad", backed="r")
 
     if args.stage == "umap":
-        # Only the plot layouts are fit on fewer training cells. The classifiers use all 25,000.
-        cp = ad.read_h5ad(args.data_dir / "cp.h5ad")
-        whole = ad.read_h5ad(args.data_dir / "whole-human.h5ad")
-        for checkpoint in (cp, whole):
-            pd.testing.assert_frame_equal(pca.obs, checkpoint.obs, check_categorical=False)
-        figure = plot_umaps(
-            ((display_names["PCA"], pca.X[:, :selected_pcs]), (WHOLE, whole.X), (CP, cp.X)),
-            pca.obs, study=STUDY, train_limit=args.umap_fit_cells, point_size=5,
-        )
+        train = np.flatnonzero(pca.obs.split.eq("train"))
+        test = np.flatnonzero(pca.obs.split.eq("test"))
+        rng = np.random.default_rng(2026)
+        train = rng.choice(train, min(args.umap_fit_cells, len(train)), replace=False)
+        if args.umap_test_cells is not None and args.umap_test_cells < len(test):
+            test = rng.choice(test, args.umap_test_cells, replace=False)
+        sample = np.sort(np.concatenate((train, test)))
+        panels = [(display_names["PCA"], pick_rows(pca.X, sample, selected_pcs))]
+        for name, filename in ((WHOLE, "whole-human.h5ad"), (CP, "cp.h5ad")):
+            checkpoint = ad.read_h5ad(args.data_dir / filename, backed="r")
+            try:
+                pd.testing.assert_frame_equal(pca.obs, checkpoint.obs, check_categorical=False)
+                panels.append((name, pick_rows(checkpoint.X, sample, checkpoint.n_vars)))
+            finally:
+                checkpoint.file.close()
+        figure = plot_umaps(tuple(panels), pca.obs.iloc[sample], study=args.study, point_size=5)
         save(figure, args.output_dir / "representation_umaps.png")
+        pca.file.close()
         return
 
     # Use a consistent class order for both the F1 figure and the row-normalized confusion matrices.
@@ -100,19 +123,21 @@ def main() -> None:
     pca_scores = scores.loc[scores.representation.eq("PCA")].copy()
     pca_scores["n_pcs"] = pca_scores["n_pcs"].astype(int)
     score_figure = plot_classifier_scores(
-        pca_scores, scores.loc[~scores.representation.eq("PCA")], study=STUDY
+        pca_scores, scores.loc[~scores.representation.eq("PCA")], study=args.study
     )
     save(score_figure, args.output_dir / "pca_checkpoint_comparison.png")
-    save(plot_class_f1(f1, cell_labels, display_names), args.output_dir / "per_class_f1.png")
+    save(plot_class_f1(f1, cell_labels, display_names, args.study), args.output_dir / "per_class_f1.png")
     save(
         plot_confusion(
-            matrices, classes, cell_labels, study=STUDY,
+            matrices, classes, cell_labels, study=args.study,
             colors={display_names[name]: color for name, color in COLORS.items()},
         ),
         args.output_dir / "confusion_matrices.png",
     )
-    save(plot_scree(pca, study=STUDY, marks=tuple(sorted({selected_pcs, 512}))),
+    save(plot_scree(pca, study=args.study, marks=tuple(sorted({selected_pcs, 512})),
+                    linear_head=args.scree_linear_head),
          args.output_dir / "pca_scree.png")
+    pca.file.close()
 
 
 if __name__ == "__main__":

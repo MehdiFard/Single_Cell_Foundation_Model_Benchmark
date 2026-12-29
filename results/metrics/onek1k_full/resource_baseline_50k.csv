@@ -1,0 +1,8 @@
+stage,slurm_job_id,cohort_cells,allocated_cpus,job_elapsed_seconds,inference_seconds,max_rss_slurm_kib,max_gpumem_slurm_mib,scope
+count_preparation,8730254,50000,2,41,,1229800,,Extracted and wrote sparse counts
+pca_original,8730255,50000,8,22,,2272472,,512 PC fit and projection using the original HVGs
+pca_centered_and_scaled_1pct,8730439_2,50000,8,33,,3207592,,Two 512 PC fits and classifier sweeps
+scgpt_cp,8730256,50000,4,110,97.7,9232628,1164,A100-SXM4-80GB
+scgpt_whole_human,8730257,50000,4,110,97.7,9227188,1164,A100-SXM4-80GB
+classification_original,8730258,50000,8,187,,2825800,,Five PCA sizes and two scGPT checkpoints
+umap,8730260,50000,4,237,,2675852,,"Three panels, 8000 fit cells and 12500 projected cells each"

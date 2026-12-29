@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from resource import RUSAGE_SELF, getrusage
 from time import perf_counter
 
 import anndata as ad
@@ -28,6 +29,8 @@ def main() -> None:
     parser.add_argument("--max-length", type=int, default=1200)
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--limit", type=int, help="Embed only the first N cells for a quick check.")
+    parser.add_argument("--row-start", type=int, help="First row of a backed input slice, inclusive.")
+    parser.add_argument("--row-stop", type=int, help="Last row of a backed input slice, exclusive.")
     args = parser.parse_args()
 
     # Keep short checks in a separate output and protect any existing embedding file.
@@ -35,6 +38,12 @@ def main() -> None:
         parser.error("--batch-size must be positive and --max-length must be at least 2.")
     if args.limit is not None and (args.limit < 1 or args.output is None):
         parser.error("--limit must be positive and requires an explicit --output path.")
+    slice_input = args.row_start is not None or args.row_stop is not None
+    if slice_input and (
+        args.row_start is None or args.row_stop is None or args.row_start < 0
+        or args.row_stop <= args.row_start or args.limit is not None or args.output is None
+    ):
+        parser.error("Supply --row-start, --row-stop and --output together, with 0 <= start < stop.")
     output = args.output or Path("data/processed/smoke_test/onek1k_smoke_scgpt.h5ad")
     if output.exists() or output.is_symlink():
         raise FileExistsError(f"{output} already exists. Choose a new --output path.")
@@ -47,10 +56,23 @@ def main() -> None:
     config = json.loads((args.model_dir / "args.json").read_text(encoding="utf-8"))
     embedding_size = config["embsize"]
 
-    # Load sparse counts. A short CPU check uses only the requested first few cell rows.
-    counts = ad.read_h5ad(args.h5ad)
-    if args.limit is not None:
-        counts = counts[:args.limit].copy()
+    # Copy only the requested CSR rows into RAM before scGPT densifies its vocabulary-matched input.
+    start_read = perf_counter()
+    if slice_input or args.limit is not None:
+        source = ad.read_h5ad(args.h5ad, backed="r")
+        try:
+            row_start = args.row_start if slice_input else 0
+            row_stop = args.row_stop if slice_input else min(args.limit, source.n_obs)
+            if row_stop > source.n_obs:
+                raise ValueError(f"Requested row {row_stop} from an input with {source.n_obs} rows.")
+            rows = slice(row_start, row_stop)
+            counts = ad.AnnData(X=source.X[rows], obs=source.obs.iloc[rows].copy(), var=source.var.copy())
+        finally:
+            source.file.close()
+    else:
+        counts = ad.read_h5ad(args.h5ad)
+        row_start, row_stop = 0, counts.n_obs
+    read_seconds = perf_counter() - start_read
     if counts.n_obs == 0 or not counts.obs_names.is_unique:
         raise ValueError("Expected a nonempty input with one unique barcode per cell.")
 
@@ -65,6 +87,8 @@ def main() -> None:
     # scGPT matches genes, bins expression, and embeds the cell-summary token with frozen weights.
     # The seed controls gene sampling for cells that exceed the token budget.
     set_seed(args.seed)
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
     start = perf_counter()
     result = embed_data(
         counts,
@@ -101,14 +125,21 @@ def main() -> None:
         "batch_size": args.batch_size,
         "max_length": args.max_length,
         "seed": args.seed,
+        "row_start": row_start,
+        "row_stop": row_stop,
         "elapsed_seconds": elapsed,
     }
     # Write a separate compressed H5AD with the original cell metadata.
     result.strings_to_categoricals()
+    start_write = perf_counter()
     with h5py.File(output, "x") as stream:
         write_elem(stream, "/", result, dataset_kwargs={"compression": "gzip"})
+    write_seconds = perf_counter() - start_write
 
     print(f"Saved {result.n_obs:,} x {result.n_vars} embeddings to {output} in {elapsed:.1f}s of inference.")
+    gpu_mib = torch.cuda.max_memory_allocated(device) / 2**20 if device.type == "cuda" else 0
+    print(f"PROFILE scgpt rows={result.n_obs} read_s={read_seconds:.3f} compute_s={elapsed:.3f} "
+          f"write_s={write_seconds:.3f} rss_kib={getrusage(RUSAGE_SELF).ru_maxrss} gpu_alloc_mib={gpu_mib:.1f}")
 
 
 if __name__ == "__main__":
