@@ -1,0 +1,781 @@
+run,level,representation,dimensions,draw,training_donors,training_cells,C,logged_validation_macro_f1,iterations,seconds,log,validation_macro_f1,converged,selected,converged_by_iteration_limit
+full,AIFI_L1,PCA,25,0,64,1095584,0.01,0.84557,97,23.7,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,25,0,64,1095584,0.1,0.85352,55,14.4,hiha-probe-pca-8734464.log,0.8535216701794108,True,True,True
+full,AIFI_L1,PCA,25,0,64,1095584,1.0,0.85352,0,0.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,25,0,64,1095584,10.0,0.85352,0,0.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,25,0,64,1095584,100.0,0.85352,0,0.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,50,0,64,1095584,0.01,0.85619,139,44.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,50,0,64,1095584,0.1,0.86754,43,13.7,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,50,0,64,1095584,1.0,0.86836,21,7.0,hiha-probe-pca-8734464.log,0.8683572940348536,True,True,True
+full,AIFI_L1,PCA,50,0,64,1095584,10.0,0.86836,0,0.7,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,50,0,64,1095584,100.0,0.86836,0,0.7,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,100,0,64,1095584,0.01,0.87519,109,37.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,100,0,64,1095584,0.1,0.88514,22,8.4,hiha-probe-pca-8734464.log,0.885138603360079,True,True,True
+full,AIFI_L1,PCA,100,0,64,1095584,1.0,0.88514,0,0.7,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,100,0,64,1095584,10.0,0.88514,0,0.7,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,100,0,64,1095584,100.0,0.88184,9,4.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,256,0,64,1095584,0.01,0.90499,88,45.5,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,256,0,64,1095584,0.1,0.91139,21,11.0,hiha-probe-pca-8734464.log,0.9113866381108454,True,True,True
+full,AIFI_L1,PCA,256,0,64,1095584,1.0,0.91055,14,8.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,256,0,64,1095584,10.0,0.91055,0,1.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,256,0,64,1095584,100.0,0.91055,0,1.0,hiha-probe-pca-8734464.log,,,False,True
+learning,AIFI_L1,PCA,512,1,10,174141,0.01,0.94265,36,5.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,1,10,174141,0.1,0.95102,12,2.0,hiha-learning-8735242.log,0.9510169495926604,True,True,True
+learning,AIFI_L1,PCA,512,1,10,174141,1.0,0.94433,8,1.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,1,10,174141,10.0,0.94433,0,0.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,1,10,174141,100.0,0.94433,0,0.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,10,174141,0.01,0.90596,73,10.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,10,174141,0.1,0.90997,44,6.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,10,174141,1.0,0.91704,46,6.8,hiha-learning-8735242.log,0.9170383210415768,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,1,10,174141,10.0,0.91704,0,0.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,10,174141,100.0,0.91704,0,0.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,10,174141,0.01,0.9051,61,8.9,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,10,174141,0.1,0.9237,56,8.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,10,174141,1.0,0.92367,1,0.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,10,174141,10.0,0.92973,56,8.1,hiha-learning-8735242.log,0.9297345315709986,True,True,True
+learning,AIFI_L1,scGPT_CP,512,1,10,174141,100.0,0.92973,0,0.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,2,10,165071,0.01,0.94868,37,5.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,2,10,165071,0.1,0.95267,12,2.0,hiha-learning-8735897.log,0.9526696339957744,True,True,True
+learning,AIFI_L1,PCA,512,2,10,165071,1.0,0.94646,9,1.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,2,10,165071,10.0,0.94646,0,0.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,2,10,165071,100.0,0.94646,0,0.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,10,165071,0.01,0.90616,183,25.1,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,10,165071,0.1,0.91552,50,7.2,hiha-learning-8735897.log,0.91551616606722,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,2,10,165071,1.0,0.91492,4,1.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,10,165071,10.0,0.91492,0,0.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,10,165071,100.0,0.91492,0,0.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,10,165071,0.01,0.91213,175,22.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,10,165071,0.1,0.92292,53,7.2,hiha-learning-8735897.log,0.9229229979315574,True,True,True
+learning,AIFI_L1,scGPT_CP,512,2,10,165071,1.0,0.92292,0,0.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,10,165071,10.0,0.92292,0,0.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,10,165071,100.0,0.92292,0,0.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,3,10,174995,0.01,0.93798,41,6.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,3,10,174995,0.1,0.94308,12,2.1,hiha-learning-8737212.log,0.9430837193333124,True,True,True
+learning,AIFI_L1,PCA,512,3,10,174995,1.0,0.92774,12,2.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,3,10,174995,10.0,0.92774,0,0.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,3,10,174995,100.0,0.92774,0,0.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,10,174995,0.01,0.91624,153,21.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,10,174995,0.1,0.93684,78,11.5,hiha-learning-8737212.log,0.9368377381274688,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,3,10,174995,1.0,0.93684,0,0.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,10,174995,10.0,0.93684,0,0.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,10,174995,100.0,0.93684,0,0.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,10,174995,0.01,0.90934,212,29.4,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,10,174995,0.1,0.9254,55,8.2,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,10,174995,1.0,0.93603,59,8.7,hiha-learning-8737212.log,0.9360339145796204,True,True,True
+learning,AIFI_L1,scGPT_CP,512,3,10,174995,10.0,0.93603,0,0.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,10,174995,100.0,0.93603,0,0.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,4,10,163664,0.01,0.94952,35,6.4,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,4,10,163664,0.1,0.95637,10,2.3,hiha-learning-8737294.log,0.9563734047886496,True,True,True
+learning,AIFI_L1,PCA,512,4,10,163664,1.0,0.95174,10,2.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,4,10,163664,10.0,0.95174,0,0.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,4,10,163664,100.0,0.95174,0,0.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,10,163664,0.01,0.91267,94,16.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,10,163664,0.1,0.92761,41,7.0,hiha-learning-8737294.log,0.9276098352518782,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,4,10,163664,1.0,0.92761,0,0.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,10,163664,10.0,0.92761,0,0.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,10,163664,100.0,0.92761,0,0.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,10,163664,0.01,0.91492,127,21.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,10,163664,0.1,0.92582,31,5.7,hiha-learning-8737294.log,0.9258189110417192,True,True,True
+learning,AIFI_L1,scGPT_CP,512,4,10,163664,1.0,0.92582,0,0.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,10,163664,10.0,0.92582,0,0.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,10,163664,100.0,0.92582,0,0.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,5,10,170753,0.01,0.94314,40,5.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,5,10,170753,0.1,0.94564,13,2.2,hiha-learning-8734535.log,0.945642818185484,True,True,True
+learning,AIFI_L1,PCA,512,5,10,170753,1.0,0.9363,11,2.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,5,10,170753,10.0,0.93698,1,0.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,5,10,170753,100.0,0.93698,0,0.5,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,10,170753,0.01,0.90058,188,25.6,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,10,170753,0.1,0.91307,64,9.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,10,170753,1.0,0.92447,59,8.6,hiha-learning-8734535.log,0.924467590858801,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,5,10,170753,10.0,0.92447,0,0.5,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,10,170753,100.0,0.92447,0,0.5,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,10,170753,0.01,0.90999,229,31.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,10,170753,0.1,0.91786,57,8.2,hiha-learning-8734535.log,0.9178562974494064,True,True,True
+learning,AIFI_L1,scGPT_CP,512,5,10,170753,1.0,0.91784,4,1.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,10,170753,10.0,0.91784,0,0.5,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,10,170753,100.0,0.91784,0,0.5,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,1,25,424386,0.01,0.94223,40,14.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,1,25,424386,0.1,0.94783,13,4.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,1,25,424386,1.0,0.94813,1,1.7,hiha-learning-8735242.log,0.9481264199183675,True,True,True
+learning,AIFI_L1,PCA,512,1,25,424386,10.0,0.94813,0,0.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,1,25,424386,100.0,0.94813,0,0.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,25,424386,0.01,0.90907,121,43.2,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,25,424386,0.1,0.90907,0,0.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,25,424386,1.0,0.93479,86,32.1,hiha-learning-8735242.log,0.9347945913143072,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,1,25,424386,10.0,0.93479,0,0.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,25,424386,100.0,0.93479,0,0.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,25,424386,0.01,0.91535,93,32.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,25,424386,0.1,0.9271,47,18.0,hiha-learning-8735242.log,0.9270995905471688,True,True,True
+learning,AIFI_L1,scGPT_CP,512,1,25,424386,1.0,0.9271,0,0.9,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,25,424386,10.0,0.9271,0,0.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,25,424386,100.0,0.9271,0,0.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,2,25,420205,0.01,0.93695,33,10.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,2,25,420205,0.1,0.9419,14,5.3,hiha-learning-8735897.log,0.9419015911041624,True,True,True
+learning,AIFI_L1,PCA,512,2,25,420205,1.0,0.93582,13,5.2,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,2,25,420205,10.0,0.93582,0,0.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,2,25,420205,100.0,0.93582,0,0.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,25,420205,0.01,0.89648,120,39.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,25,420205,0.1,0.91824,55,20.2,hiha-learning-8735897.log,0.9182363800291424,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,2,25,420205,1.0,0.91824,0,0.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,25,420205,10.0,0.91824,0,0.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,25,420205,100.0,0.91824,0,0.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,25,420205,0.01,0.90463,118,40.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,25,420205,0.1,0.91983,59,20.3,hiha-learning-8735897.log,0.9198258706597362,True,True,True
+learning,AIFI_L1,scGPT_CP,512,2,25,420205,1.0,0.91983,0,0.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,25,420205,10.0,0.91983,0,0.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,25,420205,100.0,0.91983,0,0.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,3,25,428871,0.01,0.94034,39,13.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,3,25,428871,0.1,0.94709,14,5.4,hiha-learning-8737212.log,0.9470861283723582,True,True,True
+learning,AIFI_L1,PCA,512,3,25,428871,1.0,0.94709,0,0.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,3,25,428871,10.0,0.94709,0,0.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,3,25,428871,100.0,0.94709,0,0.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,25,428871,0.01,0.89973,109,37.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,25,428871,0.1,0.9142,44,15.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,25,428871,1.0,0.91513,11,4.9,hiha-learning-8737212.log,0.9151346436317342,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,3,25,428871,10.0,0.91513,0,0.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,25,428871,100.0,0.91513,0,0.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,25,428871,0.01,0.90509,104,37.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,25,428871,0.1,0.90509,0,0.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,25,428871,1.0,0.92707,99,35.9,hiha-learning-8737212.log,0.9270671800350286,True,True,True
+learning,AIFI_L1,scGPT_CP,512,3,25,428871,10.0,0.92707,0,0.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,25,428871,100.0,0.92707,0,0.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,4,25,425061,0.01,0.94114,37,16.2,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,4,25,425061,0.1,0.94468,11,5.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,4,25,425061,1.0,0.93991,7,4.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,4,25,425061,10.0,0.94617,5,3.3,hiha-learning-8737294.log,0.946165660848532,True,True,True
+learning,AIFI_L1,PCA,512,4,25,425061,100.0,0.94617,0,1.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,25,425061,0.01,0.90911,125,58.4,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,25,425061,0.1,0.91902,63,28.4,hiha-learning-8737294.log,0.9190160410404272,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,4,25,425061,1.0,0.91902,0,1.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,25,425061,10.0,0.91902,0,0.9,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,25,425061,100.0,0.91902,0,1.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,25,425061,0.01,0.90753,122,54.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,25,425061,0.1,0.91516,52,23.5,hiha-learning-8737294.log,0.9151612550508176,True,True,True
+learning,AIFI_L1,scGPT_CP,512,4,25,425061,1.0,0.91516,0,1.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,25,425061,10.0,0.91516,0,1.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,25,425061,100.0,0.91516,0,1.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,5,25,429571,0.01,0.93627,45,15.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,5,25,429571,0.1,0.9413,13,4.8,hiha-learning-8734535.log,0.9413020186864384,True,True,True
+learning,AIFI_L1,PCA,512,5,25,429571,1.0,0.9413,0,0.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,5,25,429571,10.0,0.93688,12,4.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,5,25,429571,100.0,0.93688,0,0.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,25,429571,0.01,0.89865,143,52.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,25,429571,0.1,0.91123,72,27.6,hiha-learning-8734535.log,0.9112299913168166,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,5,25,429571,1.0,0.91123,0,0.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,25,429571,10.0,0.91123,0,0.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,25,429571,100.0,0.91123,0,0.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,25,429571,0.01,0.90667,117,41.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,25,429571,0.1,0.92135,68,25.3,hiha-learning-8734535.log,0.9213458055066848,True,True,True
+learning,AIFI_L1,scGPT_CP,512,5,25,429571,1.0,0.92135,0,0.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,25,429571,10.0,0.92135,0,0.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,25,429571,100.0,0.92135,0,0.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,1,50,866431,0.01,0.93466,41,31.4,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,1,50,866431,0.1,0.93768,18,15.1,hiha-learning-8735242.log,0.9376754700134852,True,True,True
+learning,AIFI_L1,PCA,512,1,50,866431,1.0,0.93768,0,1.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,1,50,866431,10.0,0.93768,0,1.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,1,50,866431,100.0,0.93768,0,1.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,50,866431,0.01,0.89704,146,105.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,50,866431,0.1,0.90804,70,51.1,hiha-learning-8735242.log,0.9080448338627576,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,1,50,866431,1.0,0.90804,0,1.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,50,866431,10.0,0.90804,0,1.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,1,50,866431,100.0,0.90804,0,1.4,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,50,866431,0.01,0.90688,135,95.2,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,50,866431,0.1,0.91501,77,54.8,hiha-learning-8735242.log,0.9150128610328252,True,True,True
+learning,AIFI_L1,scGPT_CP,512,1,50,866431,1.0,0.91501,0,1.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,50,866431,10.0,0.91501,0,1.4,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,1,50,866431,100.0,0.91501,0,1.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L1,PCA,512,2,50,855465,0.01,0.93201,47,32.2,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,2,50,855465,0.1,0.93716,15,11.9,hiha-learning-8735897.log,0.9371620498184338,True,True,True
+learning,AIFI_L1,PCA,512,2,50,855465,1.0,0.93716,0,1.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,2,50,855465,10.0,0.93716,0,1.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,2,50,855465,100.0,0.93716,0,1.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,50,855465,0.01,0.89822,144,98.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,50,855465,0.1,0.91413,69,51.5,hiha-learning-8735897.log,0.9141275285437136,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,2,50,855465,1.0,0.91413,0,1.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,50,855465,10.0,0.91413,0,1.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,2,50,855465,100.0,0.91413,0,1.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,50,855465,0.01,0.90614,141,98.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,50,855465,0.1,0.91863,85,57.5,hiha-learning-8735897.log,0.918634070853108,True,True,True
+learning,AIFI_L1,scGPT_CP,512,2,50,855465,1.0,0.91806,6,5.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,50,855465,10.0,0.91806,0,1.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,2,50,855465,100.0,0.91806,0,1.4,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L1,PCA,512,3,50,853800,0.01,0.92884,38,34.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,3,50,853800,0.1,0.93146,16,15.7,hiha-learning-8737212.log,0.9314597827876726,True,True,True
+learning,AIFI_L1,PCA,512,3,50,853800,1.0,0.93146,0,1.6,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,3,50,853800,10.0,0.93146,0,1.6,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,3,50,853800,100.0,0.93146,0,1.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,50,853800,0.01,0.89702,151,134.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,50,853800,0.1,0.90927,80,72.6,hiha-learning-8737212.log,0.9092657411043992,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,3,50,853800,1.0,0.90927,0,1.6,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,50,853800,10.0,0.90927,0,1.6,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,3,50,853800,100.0,0.90927,0,1.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,50,853800,0.01,0.90387,156,134.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,50,853800,0.1,0.91552,78,69.9,hiha-learning-8737212.log,0.915519722673564,True,True,True
+learning,AIFI_L1,scGPT_CP,512,3,50,853800,1.0,0.91552,0,1.6,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,50,853800,10.0,0.91552,0,1.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,3,50,853800,100.0,0.91552,0,1.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L1,PCA,512,4,50,852948,0.01,0.92869,53,48.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,4,50,852948,0.1,0.93212,14,14.6,hiha-learning-8737294.log,0.9321170722126068,True,True,True
+learning,AIFI_L1,PCA,512,4,50,852948,1.0,0.93212,0,1.4,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,4,50,852948,10.0,0.93212,0,1.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,4,50,852948,100.0,0.93212,0,1.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,50,852948,0.01,0.89466,140,123.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,50,852948,0.1,0.90746,92,80.9,hiha-learning-8737294.log,0.9074614534332676,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,4,50,852948,1.0,0.90746,0,1.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,50,852948,10.0,0.90746,0,1.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,4,50,852948,100.0,0.90746,0,1.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,50,852948,0.01,0.89994,142,126.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,50,852948,0.1,0.9109,83,73.2,hiha-learning-8737294.log,0.9109033586018908,True,True,True
+learning,AIFI_L1,scGPT_CP,512,4,50,852948,1.0,0.9109,0,1.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,50,852948,10.0,0.9109,0,1.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,4,50,852948,100.0,0.9109,0,1.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L1,PCA,512,5,50,852206,0.01,0.92763,46,31.6,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,5,50,852206,0.1,0.93325,16,12.8,hiha-learning-8734535.log,0.9332498007490152,True,True,True
+learning,AIFI_L1,PCA,512,5,50,852206,1.0,0.93325,0,1.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,5,50,852206,10.0,0.93325,0,1.4,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,PCA,512,5,50,852206,100.0,0.93325,0,1.4,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,50,852206,0.01,0.9017,148,105.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,50,852206,0.1,0.9017,0,1.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,50,852206,1.0,0.91588,107,74.4,hiha-learning-8734535.log,0.9158819918386852,True,True,True
+learning,AIFI_L1,scGPT whole-human,512,5,50,852206,10.0,0.91588,0,1.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT whole-human,512,5,50,852206,100.0,0.91588,0,1.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,50,852206,0.01,0.8995,156,110.6,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,50,852206,0.1,0.91006,95,67.6,hiha-learning-8734535.log,0.9100557574632492,True,True,True
+learning,AIFI_L1,scGPT_CP,512,5,50,852206,1.0,0.91006,0,1.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,50,852206,10.0,0.91006,0,1.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L1,scGPT_CP,512,5,50,852206,100.0,0.91006,0,1.3,hiha-learning-8734535.log,,,False,True
+full,AIFI_L1,PCA,512,0,64,1095584,0.01,0.93052,51,45.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,512,0,64,1095584,0.1,0.93221,19,18.2,hiha-probe-pca-8734464.log,0.9322090348445368,True,True,True
+full,AIFI_L1,PCA,512,0,64,1095584,1.0,0.93221,0,1.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,512,0,64,1095584,10.0,0.93221,0,1.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,PCA,512,0,64,1095584,100.0,0.93221,0,1.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L1,scGPT whole-human,512,0,64,1095584,0.01,0.89881,175,158.6,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L1,scGPT whole-human,512,0,64,1095584,0.1,0.91293,71,65.7,hiha-probe-whole-8734468.log,0.9129347619885528,True,True,True
+full,AIFI_L1,scGPT whole-human,512,0,64,1095584,1.0,0.91293,0,1.6,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L1,scGPT whole-human,512,0,64,1095584,10.0,0.91293,0,1.5,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L1,scGPT whole-human,512,0,64,1095584,100.0,0.91293,0,1.5,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L1,scGPT_CP,512,0,64,1095584,0.01,0.90151,170,151.2,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L1,scGPT_CP,512,0,64,1095584,0.1,0.911,95,86.9,hiha-probe-cp-8734466.log,0.9109975065939964,True,True,True
+full,AIFI_L1,scGPT_CP,512,0,64,1095584,1.0,0.911,0,1.5,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L1,scGPT_CP,512,0,64,1095584,10.0,0.911,0,1.5,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L1,scGPT_CP,512,0,64,1095584,100.0,0.911,0,1.5,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L2,PCA,25,0,64,1095584,0.01,0.73543,192,103.7,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,25,0,64,1095584,0.1,0.73778,144,77.7,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,25,0,64,1095584,1.0,0.73866,198,108.4,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,25,0,64,1095584,10.0,0.73881,27,15.8,hiha-probe-pca-8734464.log,0.738812221398085,True,True,True
+full,AIFI_L2,PCA,25,0,64,1095584,100.0,0.73881,0,1.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,50,0,64,1095584,0.01,0.77742,162,95.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,50,0,64,1095584,0.1,0.77941,128,77.2,hiha-probe-pca-8734464.log,0.7794071434204293,True,True,True
+full,AIFI_L2,PCA,50,0,64,1095584,1.0,0.77911,88,52.1,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,50,0,64,1095584,10.0,0.77911,0,1.1,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,50,0,64,1095584,100.0,0.77911,0,1.1,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,100,0,64,1095584,0.01,0.7954,140,88.2,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,100,0,64,1095584,0.1,0.79797,107,70.0,hiha-probe-pca-8734464.log,0.797972761822823,True,True,True
+full,AIFI_L2,PCA,100,0,64,1095584,1.0,0.79797,0,1.1,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,100,0,64,1095584,10.0,0.79797,0,1.1,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,100,0,64,1095584,100.0,0.79797,0,1.1,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,256,0,64,1095584,0.01,0.81722,73,58.4,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,256,0,64,1095584,0.1,0.81808,78,64.5,hiha-probe-pca-8734464.log,0.8180775696316182,True,True,True
+full,AIFI_L2,PCA,256,0,64,1095584,1.0,0.81808,0,1.4,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,256,0,64,1095584,10.0,0.81808,0,1.4,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,256,0,64,1095584,100.0,0.81808,0,1.4,hiha-probe-pca-8734464.log,,,False,True
+learning,AIFI_L2,PCA,512,1,10,174141,0.01,0.85644,65,15.8,hiha-learning-8735242.log,0.8564386715578699,True,True,True
+learning,AIFI_L2,PCA,512,1,10,174141,0.1,0.85487,43,10.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,1,10,174141,1.0,0.85059,45,11.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,1,10,174141,10.0,0.85059,0,0.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,1,10,174141,100.0,0.85059,0,0.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,10,174141,0.01,0.7926,243,61.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,10,174141,0.1,0.80619,339,84.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,10,174141,1.0,0.81281,545,133.1,hiha-learning-8735242.log,0.8128126345832678,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,1,10,174141,10.0,0.81281,0,0.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,10,174141,100.0,0.81281,0,0.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,10,174141,0.01,0.77637,222,54.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,10,174141,0.1,0.79229,352,84.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,10,174141,1.0,0.7977,433,102.5,hiha-learning-8735242.log,0.7977024947836887,True,True,True
+learning,AIFI_L2,scGPT_CP,512,1,10,174141,10.0,0.7977,0,0.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,10,174141,100.0,0.7977,0,0.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,2,10,165071,0.01,0.85752,57,12.8,hiha-learning-8735897.log,0.8575169768193596,True,True,True
+learning,AIFI_L2,PCA,512,2,10,165071,0.1,0.85729,49,12.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,2,10,165071,1.0,0.853,47,11.4,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,2,10,165071,10.0,0.853,0,0.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,2,10,165071,100.0,0.853,0,0.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,10,165071,0.01,0.78448,264,64.1,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,10,165071,0.1,0.80149,348,82.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,10,165071,1.0,0.81235,530,131.1,hiha-learning-8735897.log,0.8123489556786305,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,2,10,165071,10.0,0.81235,0,0.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,10,165071,100.0,0.81235,0,0.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,10,165071,0.01,0.7713,474,115.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,10,165071,0.1,0.7864,352,85.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,10,165071,1.0,0.79579,595,148.2,hiha-learning-8735897.log,0.7957853630662972,True,True,True
+learning,AIFI_L2,scGPT_CP,512,2,10,165071,10.0,0.79579,0,0.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,10,165071,100.0,0.79579,0,0.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,3,10,174995,0.01,0.8534,58,13.8,hiha-learning-8737212.log,0.8534011863330877,True,True,True
+learning,AIFI_L2,PCA,512,3,10,174995,0.1,0.85229,42,10.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,3,10,174995,1.0,0.84838,65,16.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,3,10,174995,10.0,0.84838,0,0.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,3,10,174995,100.0,0.84838,0,0.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,10,174995,0.01,0.79227,233,54.4,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,10,174995,0.1,0.80831,351,87.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,10,174995,1.0,0.81704,521,131.1,hiha-learning-8737212.log,0.817043261795188,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,3,10,174995,10.0,0.81704,0,0.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,10,174995,100.0,0.81704,0,0.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,10,174995,0.01,0.77391,270,68.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,10,174995,0.1,0.7904,340,85.2,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,10,174995,1.0,0.79635,553,139.4,hiha-learning-8737212.log,0.7963527976246785,True,True,True
+learning,AIFI_L2,scGPT_CP,512,3,10,174995,10.0,0.79635,0,0.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,10,174995,100.0,0.79635,0,0.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,4,10,163664,0.01,0.86026,55,14.7,hiha-learning-8737294.log,0.8602648106874713,True,True,True
+learning,AIFI_L2,PCA,512,4,10,163664,0.1,0.85895,35,10.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,4,10,163664,1.0,0.85289,50,13.9,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,4,10,163664,10.0,0.85289,0,0.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,4,10,163664,100.0,0.85289,0,0.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,10,163664,0.01,0.79304,219,59.4,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,10,163664,0.1,0.8101,293,79.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,10,163664,1.0,0.81947,599,161.6,hiha-learning-8737294.log,0.8194746143851526,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,4,10,163664,10.0,0.81947,0,0.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,10,163664,100.0,0.81947,0,0.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,10,163664,0.01,0.77734,440,125.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,10,163664,0.1,0.79521,312,89.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,10,163664,1.0,0.8043,508,141.1,hiha-learning-8737294.log,0.8043035304032812,True,True,True
+learning,AIFI_L2,scGPT_CP,512,4,10,163664,10.0,0.8043,0,0.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,10,163664,100.0,0.8043,0,0.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,5,10,170753,0.01,0.85567,53,13.3,hiha-learning-8734535.log,0.8556674337026254,True,True,True
+learning,AIFI_L2,PCA,512,5,10,170753,0.1,0.8537,40,10.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,5,10,170753,1.0,0.84989,65,15.9,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,5,10,170753,10.0,0.84989,0,0.6,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,5,10,170753,100.0,0.84989,0,0.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,10,170753,0.01,0.79224,276,65.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,10,170753,0.1,0.80523,399,92.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,10,170753,1.0,0.81322,575,137.8,hiha-learning-8734535.log,0.8132154340592629,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,5,10,170753,10.0,0.81322,0,0.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,10,170753,100.0,0.81322,0,0.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,10,170753,0.01,0.77403,509,124.2,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,10,170753,0.1,0.78554,330,79.2,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,10,170753,1.0,0.7942,626,152.6,hiha-learning-8734535.log,0.7941966477197567,True,True,True
+learning,AIFI_L2,scGPT_CP,512,5,10,170753,10.0,0.7942,0,0.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,10,170753,100.0,0.7942,0,0.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,1,25,424386,0.01,0.84919,64,33.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,1,25,424386,0.1,0.84972,38,21.6,hiha-learning-8735242.log,0.8497223801888486,True,True,True
+learning,AIFI_L2,PCA,512,1,25,424386,1.0,0.84645,41,23.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,1,25,424386,10.0,0.84793,12,7.9,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,1,25,424386,100.0,0.84793,0,1.1,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,25,424386,0.01,0.79912,321,172.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,25,424386,0.1,0.81104,459,245.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,25,424386,1.0,0.81504,488,254.3,hiha-learning-8735242.log,0.8150393447447489,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,1,25,424386,10.0,0.81504,0,1.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,25,424386,100.0,0.81504,0,1.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,25,424386,0.01,0.78505,317,167.2,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,25,424386,0.1,0.79533,474,248.4,hiha-learning-8735242.log,0.7953333851307459,True,True,True
+learning,AIFI_L2,scGPT_CP,512,1,25,424386,1.0,0.79533,0,1.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,25,424386,10.0,0.79533,0,1.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,25,424386,100.0,0.79533,0,1.1,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,2,25,420205,0.01,0.8466,57,29.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,2,25,420205,0.1,0.84721,46,25.8,hiha-learning-8735897.log,0.8472057194609952,True,True,True
+learning,AIFI_L2,PCA,512,2,25,420205,1.0,0.84409,34,18.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,2,25,420205,10.0,0.84495,15,9.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,2,25,420205,100.0,0.84495,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,25,420205,0.01,0.79509,310,159.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,25,420205,0.1,0.80656,472,247.4,hiha-learning-8735897.log,0.8065550669396189,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,2,25,420205,1.0,0.80656,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,25,420205,10.0,0.80656,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,25,420205,100.0,0.80656,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,25,420205,0.01,0.78236,322,171.4,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,25,420205,0.1,0.79287,421,220.0,hiha-learning-8735897.log,0.7928719265083156,True,True,True
+learning,AIFI_L2,scGPT_CP,512,2,25,420205,1.0,0.79287,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,25,420205,10.0,0.79287,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,25,420205,100.0,0.79287,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,3,25,428871,0.01,0.84818,59,33.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,3,25,428871,0.1,0.84891,51,28.9,hiha-learning-8737212.log,0.8489089521179594,True,True,True
+learning,AIFI_L2,PCA,512,3,25,428871,1.0,0.84651,34,20.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,3,25,428871,10.0,0.84651,0,1.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,3,25,428871,100.0,0.84651,0,1.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,25,428871,0.01,0.79922,316,171.1,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,25,428871,0.1,0.80951,434,227.8,hiha-learning-8737212.log,0.8095122110629719,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,3,25,428871,1.0,0.80945,9,6.2,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,25,428871,10.0,0.80945,0,1.1,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,25,428871,100.0,0.80945,0,1.1,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,25,428871,0.01,0.78164,313,169.4,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,25,428871,0.1,0.79214,458,264.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,25,428871,1.0,0.79593,570,357.9,hiha-learning-8737212.log,0.7959326632049092,True,True,True
+learning,AIFI_L2,scGPT_CP,512,3,25,428871,10.0,0.79593,0,1.2,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,25,428871,100.0,0.79593,0,1.2,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,4,25,425061,0.01,0.84937,63,41.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,4,25,425061,0.1,0.85048,76,48.7,hiha-learning-8737294.log,0.8504775836501426,True,True,True
+learning,AIFI_L2,PCA,512,4,25,425061,1.0,0.84785,21,14.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,4,25,425061,10.0,0.84785,0,1.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,4,25,425061,100.0,0.84785,0,1.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,25,425061,0.01,0.79645,318,208.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,25,425061,0.1,0.80814,423,272.5,hiha-learning-8737294.log,0.808141322647711,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,4,25,425061,1.0,0.80797,6,5.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,25,425061,10.0,0.80797,0,1.2,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,25,425061,100.0,0.80797,0,1.2,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,25,425061,0.01,0.77608,313,202.9,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,25,425061,0.1,0.78704,452,296.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,25,425061,1.0,0.79108,593,388.3,hiha-learning-8737294.log,0.7910822095508714,True,True,True
+learning,AIFI_L2,scGPT_CP,512,4,25,425061,10.0,0.79108,0,1.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,25,425061,100.0,0.79108,0,1.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,5,25,429571,0.01,0.84763,53,27.6,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,5,25,429571,0.1,0.8488,55,28.5,hiha-learning-8734535.log,0.8487977566259862,True,True,True
+learning,AIFI_L2,PCA,512,5,25,429571,1.0,0.84632,61,32.4,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,5,25,429571,10.0,0.84632,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,5,25,429571,100.0,0.84632,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,25,429571,0.01,0.79239,326,173.4,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,25,429571,0.1,0.80493,437,235.6,hiha-learning-8734535.log,0.8049306603245194,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,5,25,429571,1.0,0.80493,0,1.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,25,429571,10.0,0.80493,0,1.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,25,429571,100.0,0.80493,0,1.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,25,429571,0.01,0.7776,329,180.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,25,429571,0.1,0.78806,459,250.6,hiha-learning-8734535.log,0.7880596445519713,True,True,True
+learning,AIFI_L2,scGPT_CP,512,5,25,429571,1.0,0.78806,0,1.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,25,429571,10.0,0.78806,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,25,429571,100.0,0.78806,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,1,50,866431,0.01,0.84251,91,89.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,1,50,866431,0.1,0.84272,41,44.8,hiha-learning-8735242.log,0.8427200758105364,True,True,True
+learning,AIFI_L2,PCA,512,1,50,866431,1.0,0.84272,0,1.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,1,50,866431,10.0,0.84272,0,1.9,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,1,50,866431,100.0,0.84272,0,1.9,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,50,866431,0.01,0.79799,393,407.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,50,866431,0.1,0.80816,521,548.7,hiha-learning-8735242.log,0.808157755458093,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,1,50,866431,1.0,0.80816,0,1.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,50,866431,10.0,0.80816,0,2.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,1,50,866431,100.0,0.80816,0,1.9,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,50,866431,0.01,0.78313,398,415.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,50,866431,0.1,0.79023,526,548.1,hiha-learning-8735242.log,0.7902335804786242,True,True,True
+learning,AIFI_L2,scGPT_CP,512,1,50,866431,1.0,0.79023,0,1.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,50,866431,10.0,0.79023,0,2.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,1,50,866431,100.0,0.79023,0,1.9,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L2,PCA,512,2,50,855465,0.01,0.8425,71,73.9,hiha-learning-8735897.log,0.84250194229932,True,True,True
+learning,AIFI_L2,PCA,512,2,50,855465,0.1,0.84148,29,32.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,2,50,855465,1.0,0.84148,0,1.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,2,50,855465,10.0,0.84148,0,1.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,2,50,855465,100.0,0.84148,0,1.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,50,855465,0.01,0.79829,388,390.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,50,855465,0.1,0.80744,505,515.0,hiha-learning-8735897.log,0.8074425805368415,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,2,50,855465,1.0,0.80744,0,1.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,50,855465,10.0,0.80744,0,1.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,2,50,855465,100.0,0.80744,0,1.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,50,855465,0.01,0.78531,420,435.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,50,855465,0.1,0.79129,477,494.1,hiha-learning-8735897.log,0.7912912606325812,True,True,True
+learning,AIFI_L2,scGPT_CP,512,2,50,855465,1.0,0.79103,4,6.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,50,855465,10.0,0.79103,0,1.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,2,50,855465,100.0,0.79103,0,1.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L2,PCA,512,3,50,853800,0.01,0.84122,83,105.0,hiha-learning-8737212.log,0.8412196331731381,True,True,True
+learning,AIFI_L2,PCA,512,3,50,853800,0.1,0.84038,31,42.9,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,3,50,853800,1.0,0.84038,0,2.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,3,50,853800,10.0,0.84038,0,2.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,3,50,853800,100.0,0.84038,0,2.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,50,853800,0.01,0.79868,393,496.2,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,50,853800,0.1,0.80757,551,685.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,50,853800,1.0,0.80761,10,16.8,hiha-learning-8737212.log,0.807614476158722,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,3,50,853800,10.0,0.80761,0,2.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,3,50,853800,100.0,0.80761,0,2.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,50,853800,0.01,0.78267,410,508.4,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,50,853800,0.1,0.79142,500,577.9,hiha-learning-8737212.log,0.7914173983739213,True,True,True
+learning,AIFI_L2,scGPT_CP,512,3,50,853800,1.0,0.79142,0,1.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,50,853800,10.0,0.79142,0,1.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,3,50,853800,100.0,0.79142,0,1.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L2,PCA,512,4,50,852948,0.01,0.83908,78,97.1,hiha-learning-8737294.log,0.8390763746287355,True,True,True
+learning,AIFI_L2,PCA,512,4,50,852948,0.1,0.83864,45,57.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,4,50,852948,1.0,0.83847,3,7.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,4,50,852948,10.0,0.83847,0,2.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,4,50,852948,100.0,0.83847,0,1.9,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,50,852948,0.01,0.79844,397,494.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,50,852948,0.1,0.8065,517,639.0,hiha-learning-8737294.log,0.8065030294167151,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,4,50,852948,1.0,0.8065,0,2.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,50,852948,10.0,0.8065,0,2.2,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,4,50,852948,100.0,0.8065,0,2.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,50,852948,0.01,0.78143,390,486.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,50,852948,0.1,0.79006,487,616.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,50,852948,1.0,0.79047,472,605.9,hiha-learning-8737294.log,0.7904706460447328,True,True,True
+learning,AIFI_L2,scGPT_CP,512,4,50,852948,10.0,0.79047,0,2.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,4,50,852948,100.0,0.79047,0,2.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L2,PCA,512,5,50,852206,0.01,0.84014,72,74.2,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,5,50,852206,0.1,0.84119,52,53.0,hiha-learning-8734535.log,0.8411860314429013,True,True,True
+learning,AIFI_L2,PCA,512,5,50,852206,1.0,0.84119,0,1.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,5,50,852206,10.0,0.84119,0,1.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,PCA,512,5,50,852206,100.0,0.84119,0,1.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,50,852206,0.01,0.79867,407,400.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,50,852206,0.1,0.8078,451,453.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,50,852206,1.0,0.80796,6,8.8,hiha-learning-8734535.log,0.807959654893751,True,True,True
+learning,AIFI_L2,scGPT whole-human,512,5,50,852206,10.0,0.80796,0,1.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT whole-human,512,5,50,852206,100.0,0.80796,0,1.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,50,852206,0.01,0.78249,415,431.9,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,50,852206,0.1,0.79115,480,494.5,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,50,852206,1.0,0.79316,464,489.4,hiha-learning-8734535.log,0.7931616725979618,True,True,True
+learning,AIFI_L2,scGPT_CP,512,5,50,852206,10.0,0.79316,0,1.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L2,scGPT_CP,512,5,50,852206,100.0,0.79316,0,1.8,hiha-learning-8734535.log,,,False,True
+full,AIFI_L2,PCA,512,0,64,1095584,0.01,0.83932,66,84.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,512,0,64,1095584,0.1,0.8395,53,73.7,hiha-probe-pca-8734464.log,0.8395017095969557,True,True,True
+full,AIFI_L2,PCA,512,0,64,1095584,1.0,0.83912,7,11.5,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,512,0,64,1095584,10.0,0.83913,6,10.3,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,PCA,512,0,64,1095584,100.0,0.83913,0,2.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L2,scGPT whole-human,512,0,64,1095584,0.01,0.79986,420,533.6,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L2,scGPT whole-human,512,0,64,1095584,0.1,0.80863,570,731.5,hiha-probe-whole-8734468.log,0.8086295226711132,True,True,True
+full,AIFI_L2,scGPT whole-human,512,0,64,1095584,1.0,0.80863,0,2.0,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L2,scGPT whole-human,512,0,64,1095584,10.0,0.80863,0,2.1,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L2,scGPT whole-human,512,0,64,1095584,100.0,0.80863,0,2.1,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L2,scGPT_CP,512,0,64,1095584,0.01,0.78415,426,557.2,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L2,scGPT_CP,512,0,64,1095584,0.1,0.79191,506,653.3,hiha-probe-cp-8734466.log,0.7919130077412236,True,True,True
+full,AIFI_L2,scGPT_CP,512,0,64,1095584,1.0,0.79191,0,2.0,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L2,scGPT_CP,512,0,64,1095584,10.0,0.79191,0,2.0,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L2,scGPT_CP,512,0,64,1095584,100.0,0.79191,0,2.0,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L3,PCA,25,0,64,1095584,0.01,0.52637,138,148.1,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,25,0,64,1095584,0.1,0.53515,176,191.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,25,0,64,1095584,1.0,0.53672,167,178.8,hiha-probe-pca-8734464.log,0.5367160137617409,True,True,True
+full,AIFI_L3,PCA,25,0,64,1095584,10.0,0.53672,0,1.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,25,0,64,1095584,100.0,0.53672,0,1.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,50,0,64,1095584,0.01,0.5803,112,130.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,50,0,64,1095584,0.1,0.58794,178,209.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,50,0,64,1095584,1.0,0.58939,158,188.2,hiha-probe-pca-8734464.log,0.5893857961150027,True,True,True
+full,AIFI_L3,PCA,50,0,64,1095584,10.0,0.58939,0,1.7,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,50,0,64,1095584,100.0,0.58939,0,1.8,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,100,0,64,1095584,0.01,0.60729,121,156.6,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,100,0,64,1095584,0.1,0.6107,174,227.2,hiha-probe-pca-8734464.log,0.6106979637129372,True,True,True
+full,AIFI_L3,PCA,100,0,64,1095584,1.0,0.6107,0,1.9,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,100,0,64,1095584,10.0,0.6107,0,2.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,100,0,64,1095584,100.0,0.6107,0,2.0,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,256,0,64,1095584,0.01,0.63498,91,150.9,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,256,0,64,1095584,0.1,0.63567,95,163.6,hiha-probe-pca-8734464.log,0.635671279021243,True,True,True
+full,AIFI_L3,PCA,256,0,64,1095584,1.0,0.63561,106,170.4,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,256,0,64,1095584,10.0,0.63561,0,2.3,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,256,0,64,1095584,100.0,0.63561,0,2.5,hiha-probe-pca-8734464.log,,,False,True
+learning,AIFI_L3,PCA,512,1,10,174141,0.01,0.64129,69,29.2,hiha-learning-8735242.log,0.6412867523811355,True,True,True
+learning,AIFI_L3,PCA,512,1,10,174141,0.1,0.6368,99,43.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,1,10,174141,1.0,0.62516,68,30.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,1,10,174141,10.0,0.62516,0,1.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,1,10,174141,100.0,0.62516,0,1.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,10,174141,0.01,0.57882,277,114.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,10,174141,0.1,0.5915,460,190.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,10,174141,1.0,0.59417,762,313.7,hiha-learning-8735242.log,0.5941730437070147,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,1,10,174141,10.0,0.58263,860,355.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,10,174141,100.0,0.58263,0,1.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,10,174141,0.01,0.54451,237,98.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,10,174141,0.1,0.56439,433,178.8,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,10,174141,1.0,0.56503,646,270.3,hiha-learning-8735242.log,0.565032542679396,True,True,True
+learning,AIFI_L3,scGPT_CP,512,1,10,174141,10.0,0.56083,559,233.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,10,174141,100.0,0.56083,0,1.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,2,10,165071,0.01,0.64844,83,33.0,hiha-learning-8735897.log,0.6484350815277822,True,True,True
+learning,AIFI_L3,PCA,512,2,10,165071,0.1,0.64333,60,24.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,2,10,165071,1.0,0.63509,121,48.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,2,10,165071,10.0,0.63509,0,0.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,2,10,165071,100.0,0.63509,0,0.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,10,165071,0.01,0.56526,283,113.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,10,165071,0.1,0.58159,490,189.2,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,10,165071,1.0,0.58643,839,327.5,hiha-learning-8735897.log,0.5864292976938378,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,2,10,165071,10.0,0.57744,831,326.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,10,165071,100.0,0.57744,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,10,165071,0.01,0.53498,501,197.1,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,10,165071,0.1,0.55517,389,153.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,10,165071,1.0,0.56114,685,272.8,hiha-learning-8735897.log,0.5611418441703531,True,True,True
+learning,AIFI_L3,scGPT_CP,512,2,10,165071,10.0,0.56114,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,10,165071,100.0,0.56114,0,1.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,3,10,174995,0.01,0.64087,69,29.2,hiha-learning-8737212.log,0.6408669253998844,True,True,True
+learning,AIFI_L3,PCA,512,3,10,174995,0.1,0.63681,74,31.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,3,10,174995,1.0,0.62525,66,28.1,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,3,10,174995,10.0,0.62525,0,1.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,3,10,174995,100.0,0.62525,0,1.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,10,174995,0.01,0.56797,268,111.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,10,174995,0.1,0.58309,457,187.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,10,174995,1.0,0.58756,739,310.8,hiha-learning-8737212.log,0.587563603530202,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,3,10,174995,10.0,0.58306,799,333.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,10,174995,100.0,0.58306,0,1.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,10,174995,0.01,0.54199,316,129.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,10,174995,0.1,0.56048,420,170.9,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,10,174995,1.0,0.56502,673,278.9,hiha-learning-8737212.log,0.5650223010866922,True,True,True
+learning,AIFI_L3,scGPT_CP,512,3,10,174995,10.0,0.56502,0,1.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,10,174995,100.0,0.56502,0,1.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,4,10,163664,0.01,0.64333,75,36.4,hiha-learning-8737294.log,0.6433322029019457,True,True,True
+learning,AIFI_L3,PCA,512,4,10,163664,0.1,0.64072,67,35.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,4,10,163664,1.0,0.63058,73,36.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,4,10,163664,10.0,0.63058,0,1.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,4,10,163664,100.0,0.63058,0,1.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,10,163664,0.01,0.57393,234,110.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,10,163664,0.1,0.58865,435,203.2,hiha-learning-8737294.log,0.5886502969635242,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,4,10,163664,1.0,0.58865,0,1.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,10,163664,10.0,0.58392,1342,628.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,10,163664,100.0,0.58392,0,1.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,10,163664,0.01,0.54366,223,103.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,10,163664,0.1,0.56245,356,170.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,10,163664,1.0,0.56567,512,250.7,hiha-learning-8737294.log,0.5656749891967828,True,True,True
+learning,AIFI_L3,scGPT_CP,512,4,10,163664,10.0,0.56536,13,8.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,10,163664,100.0,0.56536,0,1.2,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,5,10,170753,0.01,0.63736,70,31.1,hiha-learning-8734535.log,0.637359086083184,True,True,True
+learning,AIFI_L3,PCA,512,5,10,170753,0.1,0.63017,99,42.2,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,5,10,170753,1.0,0.61753,72,32.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,5,10,170753,10.0,0.61753,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,5,10,170753,100.0,0.61753,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,10,170753,0.01,0.56365,275,110.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,10,170753,0.1,0.57883,452,186.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,10,170753,1.0,0.58088,804,335.4,hiha-learning-8734535.log,0.5808802731042797,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,5,10,170753,10.0,0.58088,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,10,170753,100.0,0.58088,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,10,170753,0.01,0.53638,501,203.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,10,170753,0.1,0.55277,434,176.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,10,170753,1.0,0.55729,691,288.1,hiha-learning-8734535.log,0.5572883116743135,True,True,True
+learning,AIFI_L3,scGPT_CP,512,5,10,170753,10.0,0.55729,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,10,170753,100.0,0.55729,0,1.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,1,25,424386,0.01,0.65501,107,103.2,hiha-learning-8735242.log,0.6550109621273813,True,True,True
+learning,AIFI_L3,PCA,512,1,25,424386,0.1,0.65326,78,77.2,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,1,25,424386,1.0,0.64947,88,85.3,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,1,25,424386,10.0,0.64947,0,1.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,1,25,424386,100.0,0.64947,0,1.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,25,424386,0.01,0.59226,399,375.4,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,25,424386,0.1,0.60226,593,553.1,hiha-learning-8735242.log,0.6022570510355492,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,1,25,424386,1.0,0.60226,0,1.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,25,424386,10.0,0.59761,1610,1505.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,25,424386,100.0,0.59761,0,1.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,25,424386,0.01,0.56316,328,299.4,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,25,424386,0.1,0.57605,531,501.5,hiha-learning-8735242.log,0.5760496191410501,True,True,True
+learning,AIFI_L3,scGPT_CP,512,1,25,424386,1.0,0.57605,0,1.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,25,424386,10.0,0.57125,1326,1232.7,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,25,424386,100.0,0.57125,0,1.6,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,2,25,420205,0.01,0.6507,100,95.1,hiha-learning-8735897.log,0.6506980829029164,True,True,True
+learning,AIFI_L3,PCA,512,2,25,420205,0.1,0.64855,62,60.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,2,25,420205,1.0,0.64426,141,134.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,2,25,420205,10.0,0.64426,0,1.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,2,25,420205,100.0,0.64426,0,1.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,25,420205,0.01,0.58333,366,336.1,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,25,420205,0.1,0.59416,638,599.7,hiha-learning-8735897.log,0.5941644176534246,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,2,25,420205,1.0,0.59416,0,1.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,25,420205,10.0,0.59416,0,1.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,25,420205,100.0,0.59416,0,1.7,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,25,420205,0.01,0.55563,346,314.5,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,25,420205,0.1,0.56976,584,535.9,hiha-learning-8735897.log,0.569758191177888,True,True,True
+learning,AIFI_L3,scGPT_CP,512,2,25,420205,1.0,0.56976,0,1.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,25,420205,10.0,0.56976,0,1.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,25,420205,100.0,0.56976,0,1.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,3,25,428871,0.01,0.64815,103,116.0,hiha-learning-8737212.log,0.6481524479293539,True,True,True
+learning,AIFI_L3,PCA,512,3,25,428871,0.1,0.64502,69,82.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,3,25,428871,1.0,0.64166,65,77.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,3,25,428871,10.0,0.64166,0,1.9,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,3,25,428871,100.0,0.64166,0,1.9,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,25,428871,0.01,0.58158,377,423.9,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,25,428871,0.1,0.59173,537,628.9,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,25,428871,1.0,0.59193,957,1037.1,hiha-learning-8737212.log,0.5919304526041455,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,3,25,428871,10.0,0.59193,0,1.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,25,428871,100.0,0.59193,0,1.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,25,428871,0.01,0.55642,334,377.9,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,25,428871,0.1,0.5689,500,569.5,hiha-learning-8737212.log,0.5688973617710761,True,True,True
+learning,AIFI_L3,scGPT_CP,512,3,25,428871,1.0,0.5689,0,1.6,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,25,428871,10.0,0.56594,1137,1319.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,25,428871,100.0,0.56594,0,1.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,4,25,425061,0.01,0.6517,105,128.8,hiha-learning-8737294.log,0.6517023884598918,True,True,True
+learning,AIFI_L3,PCA,512,4,25,425061,0.1,0.64988,98,116.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,4,25,425061,1.0,0.64718,112,140.5,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,4,25,425061,10.0,0.64718,0,1.9,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,4,25,425061,100.0,0.64718,0,2.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,25,425061,0.01,0.58155,371,355.4,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,25,425061,0.1,0.5931,601,686.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,25,425061,1.0,0.59486,1033,1226.8,hiha-learning-8737294.log,0.5948604324358513,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,4,25,425061,10.0,0.59486,0,2.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,25,425061,100.0,0.59486,0,1.9,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,25,425061,0.01,0.5553,349,399.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,25,425061,0.1,0.5677,520,622.7,hiha-learning-8737294.log,0.5676977803798837,True,True,True
+learning,AIFI_L3,scGPT_CP,512,4,25,425061,1.0,0.5677,0,1.9,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,25,425061,10.0,0.5677,0,2.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,25,425061,100.0,0.5677,0,2.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,5,25,429571,0.01,0.64974,102,97.4,hiha-learning-8734535.log,0.6497397540309219,True,True,True
+learning,AIFI_L3,PCA,512,5,25,429571,0.1,0.64801,70,66.9,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,5,25,429571,1.0,0.64522,75,74.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,5,25,429571,10.0,0.64522,0,1.6,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,5,25,429571,100.0,0.64522,0,1.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,25,429571,0.01,0.5832,391,381.2,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,25,429571,0.1,0.59618,717,683.4,hiha-learning-8734535.log,0.596177932182405,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,5,25,429571,1.0,0.59618,0,1.6,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,25,429571,10.0,0.59618,0,1.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,25,429571,100.0,0.59618,0,1.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,25,429571,0.01,0.55689,349,327.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,25,429571,0.1,0.57142,552,526.5,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,25,429571,1.0,0.57282,786,752.1,hiha-learning-8734535.log,0.572823460886602,True,True,True
+learning,AIFI_L3,scGPT_CP,512,5,25,429571,10.0,0.57282,0,1.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,25,429571,100.0,0.57282,0,1.6,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,1,50,866431,0.01,0.65565,125,245.5,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,1,50,866431,0.1,0.65635,77,148.6,hiha-learning-8735242.log,0.6563476887019147,True,True,True
+learning,AIFI_L3,PCA,512,1,50,866431,1.0,0.65635,0,3.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,1,50,866431,10.0,0.65635,0,3.1,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,1,50,866431,100.0,0.65635,0,3.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,50,866431,0.01,0.59453,501,942.4,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,50,866431,0.1,0.60169,711,1359.4,hiha-learning-8735242.log,0.6016914986168864,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,1,50,866431,1.0,0.60169,0,2.9,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,50,866431,10.0,0.60169,0,3.1,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,1,50,866431,100.0,0.60169,0,3.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,50,866431,0.01,0.56839,426,803.2,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,50,866431,0.1,0.57729,626,1179.5,hiha-learning-8735242.log,0.5772881654891112,True,True,True
+learning,AIFI_L3,scGPT_CP,512,1,50,866431,1.0,0.57729,0,3.0,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,50,866431,10.0,0.57729,0,3.1,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,1,50,866431,100.0,0.57729,0,2.9,hiha-learning-8735242.log,,,False,True
+learning,AIFI_L3,PCA,512,2,50,855465,0.01,0.65395,105,201.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,2,50,855465,0.1,0.65425,117,224.9,hiha-learning-8735897.log,0.6542462242027741,True,True,True
+learning,AIFI_L3,PCA,512,2,50,855465,1.0,0.65425,0,2.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,2,50,855465,10.0,0.65425,0,2.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,2,50,855465,100.0,0.65425,0,2.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,50,855465,0.01,0.5923,466,857.6,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,50,855465,0.1,0.59865,749,1381.1,hiha-learning-8735897.log,0.5986480151635662,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,2,50,855465,1.0,0.59865,0,2.9,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,50,855465,10.0,0.59865,0,2.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,2,50,855465,100.0,0.59865,0,3.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,50,855465,0.01,0.56772,404,729.3,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,50,855465,0.1,0.57748,595,1097.4,hiha-learning-8735897.log,0.5774784767452507,True,True,True
+learning,AIFI_L3,scGPT_CP,512,2,50,855465,1.0,0.57748,0,2.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,50,855465,10.0,0.57748,0,3.0,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,2,50,855465,100.0,0.57748,0,2.8,hiha-learning-8735897.log,,,False,True
+learning,AIFI_L3,PCA,512,3,50,853800,0.01,0.65644,116,233.2,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,3,50,853800,0.1,0.65703,95,232.5,hiha-learning-8737212.log,0.6570336337080898,True,True,True
+learning,AIFI_L3,PCA,512,3,50,853800,1.0,0.65703,0,3.8,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,3,50,853800,10.0,0.65703,0,3.4,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,3,50,853800,100.0,0.65703,0,3.6,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,50,853800,0.01,0.59513,462,1054.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,50,853800,0.1,0.60202,758,1741.8,hiha-learning-8737212.log,0.6020198662433321,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,3,50,853800,1.0,0.59874,1147,2638.6,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,50,853800,10.0,0.59874,0,3.3,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,3,50,853800,100.0,0.59874,0,3.6,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,50,853800,0.01,0.56934,377,852.0,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,50,853800,0.1,0.57838,660,1509.8,hiha-learning-8737212.log,0.5783765198718672,True,True,True
+learning,AIFI_L3,scGPT_CP,512,3,50,853800,1.0,0.57838,0,3.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,50,853800,10.0,0.57838,0,3.5,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,3,50,853800,100.0,0.57838,0,3.7,hiha-learning-8737212.log,,,False,True
+learning,AIFI_L3,PCA,512,4,50,852948,0.01,0.65195,109,258.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,4,50,852948,0.1,0.65134,75,171.2,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,4,50,852948,1.0,0.65238,143,353.1,hiha-learning-8737294.log,0.6523777691891272,True,True,True
+learning,AIFI_L3,PCA,512,4,50,852948,10.0,0.65238,0,3.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,4,50,852948,100.0,0.65238,0,3.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,50,852948,0.01,0.59082,473,1093.4,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,50,852948,0.1,0.59748,682,1576.9,hiha-learning-8737294.log,0.5974774363304771,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,4,50,852948,1.0,0.59748,0,3.3,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,50,852948,10.0,0.59748,0,3.4,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,4,50,852948,100.0,0.59748,0,3.1,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,50,852948,0.01,0.56491,415,944.7,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,50,852948,0.1,0.57423,667,1240.7,hiha-learning-8737294.log,0.5742335251140707,True,True,True
+learning,AIFI_L3,scGPT_CP,512,4,50,852948,1.0,0.57423,0,3.0,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,50,852948,10.0,0.57423,0,2.8,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,4,50,852948,100.0,0.57423,0,2.6,hiha-learning-8737294.log,,,False,True
+learning,AIFI_L3,PCA,512,5,50,852206,0.01,0.65324,123,231.4,hiha-learning-8734535.log,0.6532370978598524,True,True,True
+learning,AIFI_L3,PCA,512,5,50,852206,0.1,0.65295,94,181.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,5,50,852206,1.0,0.65263,91,172.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,5,50,852206,10.0,0.65263,0,2.7,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,PCA,512,5,50,852206,100.0,0.65263,0,3.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,50,852206,0.01,0.59282,443,824.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,50,852206,0.1,0.60036,659,1228.2,hiha-learning-8734535.log,0.600364977206251,True,True,True
+learning,AIFI_L3,scGPT whole-human,512,5,50,852206,1.0,0.60036,0,2.8,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,50,852206,10.0,0.60036,0,3.0,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT whole-human,512,5,50,852206,100.0,0.60036,0,3.1,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,50,852206,0.01,0.56767,435,792.9,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,50,852206,0.1,0.57685,636,1183.3,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,50,852206,1.0,0.57694,735,1360.4,hiha-learning-8734535.log,0.5769404259916477,True,True,True
+learning,AIFI_L3,scGPT_CP,512,5,50,852206,10.0,0.57694,0,2.6,hiha-learning-8734535.log,,,False,True
+learning,AIFI_L3,scGPT_CP,512,5,50,852206,100.0,0.57694,0,3.1,hiha-learning-8734535.log,,,False,True
+full,AIFI_L3,PCA,512,0,64,1095584,0.01,0.6557,108,252.2,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,512,0,64,1095584,0.1,0.65576,94,235.4,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,512,0,64,1095584,1.0,0.65576,0,3.3,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,PCA,512,0,64,1095584,10.0,0.65617,127,321.5,hiha-probe-pca-8734464.log,0.6561702552269858,True,True,True
+full,AIFI_L3,PCA,512,0,64,1095584,100.0,0.65617,0,3.4,hiha-probe-pca-8734464.log,,,False,True
+full,AIFI_L3,scGPT whole-human,512,0,64,1095584,0.01,0.59432,513,1214.8,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L3,scGPT whole-human,512,0,64,1095584,0.1,0.60216,815,1941.4,hiha-probe-whole-8734468.log,0.602155629584427,True,True,True
+full,AIFI_L3,scGPT whole-human,512,0,64,1095584,1.0,0.60216,0,3.5,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L3,scGPT whole-human,512,0,64,1095584,10.0,0.60216,0,3.4,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L3,scGPT whole-human,512,0,64,1095584,100.0,0.60216,0,3.3,hiha-probe-whole-8734468.log,,,False,True
+full,AIFI_L3,scGPT_CP,512,0,64,1095584,0.01,0.57061,443,1026.8,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L3,scGPT_CP,512,0,64,1095584,0.1,0.57841,706,1653.7,hiha-probe-cp-8734466.log,0.5784079154980252,True,True,True
+full,AIFI_L3,scGPT_CP,512,0,64,1095584,1.0,0.57841,0,3.3,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L3,scGPT_CP,512,0,64,1095584,10.0,0.57841,0,3.4,hiha-probe-cp-8734466.log,,,False,True
+full,AIFI_L3,scGPT_CP,512,0,64,1095584,100.0,0.57841,0,3.3,hiha-probe-cp-8734466.log,,,False,True

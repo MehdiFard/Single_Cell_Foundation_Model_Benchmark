@@ -87,9 +87,10 @@ def paired_bootstrap(matrices: dict[str, np.ndarray], per_donor: dict[str, np.nd
     return pd.DataFrame(rows)
 
 
-def plot_differences(per_donor: dict[str, np.ndarray], intervals: pd.DataFrame) -> plt.Figure:
+def plot_differences(per_donor: dict[str, np.ndarray], intervals: pd.DataFrame, study: str = "OneK1K") -> plt.Figure:
     figure, axes = plt.subplots(1, 2, figsize=(11.7, 4.0), sharey=True, layout="constrained")
-    figure.suptitle("OneK1K · Paired differences on 245 held-out donors", fontsize=15, weight="bold", color=INK)
+    figure.suptitle(f"{study} · Paired differences on {len(per_donor['pca'])} held-out donors",
+                    fontsize=15, weight="bold", color=INK)
     jitter = np.random.default_rng(SEED).uniform(-0.17, 0.17, len(per_donor["pca"]))
     means = intervals.loc[intervals.estimand.eq("donor_mean")]
     for index, (axis, measure, title) in enumerate(zip(axes, MEASURES, ("Macro-F1", "Accuracy"))):

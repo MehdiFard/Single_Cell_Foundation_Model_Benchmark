@@ -1,0 +1,7 @@
+C,split,macro_f1,balanced_accuracy,accuracy,converged,selected,level,representation,dimensions,n_pcs
+0.01,validation,0.8335344579177922,0.8321263989466754,0.99625,True,True,AIFI_L1,scGPT whole-human,512,
+0.1,validation,0.8200901388857155,0.8117182356813694,0.995,True,False,AIFI_L1,scGPT whole-human,512,
+1.0,validation,0.8200901388857155,0.8117182356813694,0.995,True,False,AIFI_L1,scGPT whole-human,512,
+10.0,validation,0.8200901388857155,0.8117182356813694,0.995,True,False,AIFI_L1,scGPT whole-human,512,
+100.0,validation,0.8200901388857155,0.8117182356813694,0.995,True,False,AIFI_L1,scGPT whole-human,512,
+0.01,test,0.9582552094867366,0.9689624023490641,0.995,True,True,AIFI_L1,scGPT whole-human,512,

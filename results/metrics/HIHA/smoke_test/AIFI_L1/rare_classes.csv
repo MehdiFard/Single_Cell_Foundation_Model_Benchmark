@@ -1,0 +1,16 @@
+level,representation,cell_type,train_cells,validation_cells,test_cells,test_donors,train_supported,precision,recall,f1
+AIFI_L1,PCA,B cell,334,67,88,2,True,1.0,1.0,1.0
+AIFI_L1,PCA,DC,52,7,5,1,True,0.7142857142857143,1.0,0.8333333333333334
+AIFI_L1,PCA,NK cell,194,31,71,2,True,1.0,1.0,1.0
+AIFI_L1,PCA,Platelet,10,7,3,2,True,1.0,1.0,1.0
+AIFI_L1,PCA,Progenitor cell,4,0,1,1,True,1.0,1.0,1.0
+AIFI_L1,scGPT whole-human,B cell,334,67,88,2,True,1.0,1.0,1.0
+AIFI_L1,scGPT whole-human,DC,52,7,5,1,True,0.6666666666666666,0.8,0.7272727272727273
+AIFI_L1,scGPT whole-human,NK cell,194,31,71,2,True,0.9861111111111112,1.0,0.993006993006993
+AIFI_L1,scGPT whole-human,Platelet,10,7,3,2,True,1.0,1.0,1.0
+AIFI_L1,scGPT whole-human,Progenitor cell,4,0,1,1,True,1.0,1.0,1.0
+AIFI_L1,scGPT_CP,B cell,334,67,88,2,True,1.0,1.0,1.0
+AIFI_L1,scGPT_CP,DC,52,7,5,1,True,0.5714285714285714,0.8,0.6666666666666666
+AIFI_L1,scGPT_CP,NK cell,194,31,71,2,True,0.9594594594594594,1.0,0.9793103448275862
+AIFI_L1,scGPT_CP,Platelet,10,7,3,2,True,1.0,1.0,1.0
+AIFI_L1,scGPT_CP,Progenitor cell,4,0,1,1,True,1.0,1.0,1.0

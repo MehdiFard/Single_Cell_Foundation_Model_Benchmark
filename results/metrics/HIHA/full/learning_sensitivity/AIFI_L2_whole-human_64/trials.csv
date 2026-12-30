@@ -1,0 +1,57 @@
+level,representation,training_donors,training_cells,weight,run,effective_l2,eligible_grids,selected_grids,C,initial_C,iterations,max_iter,tolerance,convergence_warning,converged,seconds,validation_macro_f1,validation_balanced_accuracy,validation_accuracy
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,9.12755206355697e-05,fixed_original|fixed_extended,,0.01,,420,2000,0.0001,,True,602.9845700506121,0.7998620435198888,0.9086285390793457,0.8767341438765198
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,9.127552063556969e-06,fixed_original|fixed_extended,fixed_original|fixed_extended,0.1,0.01,570,2000,0.0001,,True,740.7514673750848,0.8086295226711132,0.9113247896237462,0.882115801694401
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,9.127552063556971e-07,fixed_original|fixed_extended,,1.0,0.1,0,2000,0.0001,,True,2.109142892062664,0.8086295226711132,0.9113247896237462,0.882115801694401
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,9.127552063556971e-08,fixed_original|fixed_extended,,10.0,1.0,0,2000,0.0001,,True,2.0982437506318092,0.8086295226711132,0.9113247896237462,0.882115801694401
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,9.12755206355697e-09,fixed_original|fixed_extended,,100.0,10.0,0,2000,0.0001,,True,2.1011719405651093,0.8086295226711132,0.9113247896237462,0.882115801694401
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,0.05742473053445196,adjusted_extended,,1.5894810438998745e-05,,239,2000,0.0001,,True,311.09056180901825,0.7471683656937028,0.8587727259956803,0.8154534039751324
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,0.00912755206355697,fixed_extended,,0.0001,1.5894810438998745e-05,177,2000,0.0001,,True,234.77443637512624,0.7683012055093378,0.8823082711390225,0.8404016893895312
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,0.005742473053445197,adjusted_extended,,0.00015894810438998744,0.0001,73,2000,0.0001,,True,98.30950828827918,0.7725029897537786,0.8864327726242545,0.8456914720351464
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,0.000912755206355697,fixed_extended,,0.001,0.00015894810438998744,145,2000,0.0001,,True,194.30050734616816,0.7866922408312426,0.8999695672227885,0.8635236077431282
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,0.0005742473053445197,adjusted_original|adjusted_extended,,0.0015894810438998744,0.001,115,2000,0.0001,,True,152.8849426023662,0.7900421431345654,0.9027253830568625,0.8670816825963367
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,5.742473053445196e-05,adjusted_original|adjusted_extended,,0.015894810438998746,0.01,0,2000,0.0001,,True,2.0248311068862677,0.7998620435198888,0.9086285390793457,0.8767341438765198
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,5.742473053445196e-06,adjusted_original|adjusted_extended,adjusted_original|adjusted_extended,0.15894810438998744,0.1,0,2000,0.0001,,True,2.0048525482416153,0.8086295226711132,0.9113247896237462,0.882115801694401
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,5.742473053445197e-07,adjusted_original|adjusted_extended,,1.5894810438998743,1.0,0,2000,0.0001,,True,2.0217692498117685,0.8086295226711132,0.9113247896237462,0.882115801694401
+AIFI_L2,scGPT whole-human,64,1095584,balanced,warm_grid,5.742473053445197e-08,adjusted_original|adjusted_extended,,15.894810438998745,10.0,0,2000,0.0001,,True,2.008842846378684,0.8086295226711132,0.9113247896237462,0.882115801694401
+AIFI_L2,scGPT whole-human,64,1095584,balanced,cold_tight,9.127552063556969e-06,,fixed_original|fixed_extended,0.1,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,5173.430651254952,0.810120269262164,0.9103750817835257,0.8829120531873724
+AIFI_L2,scGPT whole-human,64,1095584,balanced,cold_tight,5.742473053445196e-06,,adjusted_original|adjusted_extended,0.15894810438998744,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,5167.577814683318,0.8112327642242492,0.9100863990208612,0.8832405765306265
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,9.12755206355697e-05,fixed_original|fixed_extended,,0.01,,334,2000,0.0001,,True,420.10677099600434,0.8633232493144324,0.8404805026217139,0.9117413686059752
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,9.127552063556969e-06,fixed_original|fixed_extended,fixed_original|fixed_extended,0.1,0.01,342,2000,0.0001,,True,430.4542496353388,0.8715587289635438,0.8534742944437212,0.9150405225191616
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,9.127552063556971e-07,fixed_original|fixed_extended,,1.0,0.1,0,2000,0.0001,,True,1.8522211648523808,0.8715587289635438,0.8534742944437212,0.9150405225191616
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,9.127552063556971e-08,fixed_original|fixed_extended,,10.0,1.0,0,2000,0.0001,,True,1.8431619107723236,0.8715587289635438,0.8534742944437212,0.9150405225191616
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,9.12755206355697e-09,fixed_original|fixed_extended,,100.0,10.0,0,2000,0.0001,,True,1.8455004524439573,0.8715587289635438,0.8534742944437212,0.9150405225191616
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,0.05742473053445196,adjusted_extended,,1.5894810438998745e-05,,259,2000,0.0001,,True,316.1562847215682,0.6356031015415639,0.6050416316369113,0.8551295579133756
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,0.00912755206355697,fixed_extended,,0.0001,1.5894810438998745e-05,133,2000,0.0001,,True,165.91940392553806,0.7574306022895102,0.7158407044081245,0.8817566532937249
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,0.005742473053445197,adjusted_extended,,0.00015894810438998744,0.0001,48,2000,0.0001,,True,62.700696958228946,0.7776286764689646,0.7378961988881297,0.8866677988657592
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,0.000912755206355697,fixed_extended,,0.001,0.00015894810438998744,130,2000,0.0001,,True,159.39583703503013,0.8343784393267808,0.8013439981927301,0.9016907815793064
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,0.0005742473053445197,adjusted_original|adjusted_extended,,0.0015894810438998744,0.001,85,2000,0.0001,,True,108.53137418441474,0.8433207412990202,0.8122519193167694,0.9045834574576191
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,5.742473053445196e-05,adjusted_original|adjusted_extended,,0.015894810438998746,0.01,6,2000,0.0001,,True,10.150821268558502,0.8636737193912994,0.8409083903579413,0.9117246640291996
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,5.742473053445196e-06,adjusted_original|adjusted_extended,adjusted_original|adjusted_extended,0.15894810438998744,0.1,0,2000,0.0001,,True,1.939690951257944,0.8715587289635438,0.8534742944437212,0.9150405225191616
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,5.742473053445197e-07,adjusted_original|adjusted_extended,,1.5894810438998743,1.0,0,2000,0.0001,,True,1.9400849267840385,0.8715587289635438,0.8534742944437212,0.9150405225191616
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,warm_grid,5.742473053445197e-08,adjusted_original|adjusted_extended,,15.894810438998745,10.0,0,2000,0.0001,,True,1.9379772916436195,0.8715587289635438,0.8534742944437212,0.9150405225191616
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,cold_tight,9.127552063556969e-06,,fixed_original|fixed_extended,0.1,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,4941.871145032346,0.8732525702027562,0.8559661271981887,0.9160093879721479
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,cold_tight,5.742473053445196e-06,,adjusted_original|adjusted_extended,0.15894810438998744,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,4955.621153265238,0.873667241033419,0.8573906522231163,0.9161820019321627

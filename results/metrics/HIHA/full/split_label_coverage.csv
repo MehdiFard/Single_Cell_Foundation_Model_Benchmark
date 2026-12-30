@@ -1,0 +1,328 @@
+split,cell_type,cells,donors,level
+test,B cell,30640,22,AIFI_L1
+test,DC,4148,22,AIFI_L1
+test,Erythrocyte,733,17,AIFI_L1
+test,ILC,198,22,AIFI_L1
+test,Monocyte,56084,22,AIFI_L1
+test,NK cell,32607,22,AIFI_L1
+test,Platelet,1957,22,AIFI_L1
+test,Progenitor cell,317,22,AIFI_L1
+test,T cell,240274,22,AIFI_L1
+train,B cell,100104,64,AIFI_L1
+train,DC,14734,64,AIFI_L1
+train,Erythrocyte,385,51,AIFI_L1
+train,ILC,482,63,AIFI_L1
+train,Monocyte,212996,64,AIFI_L1
+train,NK cell,84364,64,AIFI_L1
+train,Platelet,4822,64,AIFI_L1
+train,Progenitor cell,949,64,AIFI_L1
+train,T cell,676748,64,AIFI_L1
+validation,B cell,29888,22,AIFI_L1
+validation,DC,4405,22,AIFI_L1
+validation,Erythrocyte,390,19,AIFI_L1
+validation,ILC,164,22,AIFI_L1
+validation,Monocyte,58839,22,AIFI_L1
+validation,NK cell,30790,22,AIFI_L1
+validation,Platelet,1124,22,AIFI_L1
+validation,Progenitor cell,260,21,AIFI_L1
+validation,T cell,233323,22,AIFI_L1
+test,ASDC,108,22,AIFI_L2
+test,CD8aa,1679,22,AIFI_L2
+test,CD14 monocyte,46656,22,AIFI_L2
+test,CD16 monocyte,7184,22,AIFI_L2
+test,CD56bright NK cell,2644,22,AIFI_L2
+test,CD56dim NK cell,29264,22,AIFI_L2
+test,DN T cell,542,22,AIFI_L2
+test,Effector B cell,1981,22,AIFI_L2
+test,Erythrocyte,733,17,AIFI_L2
+test,ILC,198,22,AIFI_L2
+test,Intermediate monocyte,2244,22,AIFI_L2
+test,MAIT,9689,22,AIFI_L2
+test,Memory B cell,8923,22,AIFI_L2
+test,Memory CD4 T cell,55350,22,AIFI_L2
+test,Memory CD8 T cell,31029,22,AIFI_L2
+test,Naive B cell,16937,22,AIFI_L2
+test,Naive CD4 T cell,88676,22,AIFI_L2
+test,Naive CD8 T cell,31605,22,AIFI_L2
+test,Plasma cell,270,22,AIFI_L2
+test,Platelet,1957,22,AIFI_L2
+test,Progenitor cell,317,22,AIFI_L2
+test,Proliferating NK cell,699,22,AIFI_L2
+test,Proliferating T cell,429,22,AIFI_L2
+test,Transitional B cell,2529,22,AIFI_L2
+test,Treg,7862,22,AIFI_L2
+test,cDC1,149,22,AIFI_L2
+test,cDC2,2515,22,AIFI_L2
+test,gdT,13413,22,AIFI_L2
+test,pDC,1376,22,AIFI_L2
+train,ASDC,296,63,AIFI_L2
+train,CD8aa,2557,63,AIFI_L2
+train,CD14 monocyte,173424,64,AIFI_L2
+train,CD16 monocyte,30879,64,AIFI_L2
+train,CD56bright NK cell,6043,64,AIFI_L2
+train,CD56dim NK cell,76695,64,AIFI_L2
+train,DN T cell,1404,64,AIFI_L2
+train,Effector B cell,7253,64,AIFI_L2
+train,Erythrocyte,385,51,AIFI_L2
+train,ILC,482,63,AIFI_L2
+train,Intermediate monocyte,8693,64,AIFI_L2
+train,MAIT,26816,64,AIFI_L2
+train,Memory B cell,30755,64,AIFI_L2
+train,Memory CD4 T cell,206241,64,AIFI_L2
+train,Memory CD8 T cell,115833,64,AIFI_L2
+train,Naive B cell,52933,64,AIFI_L2
+train,Naive CD4 T cell,206456,64,AIFI_L2
+train,Naive CD8 T cell,65330,64,AIFI_L2
+train,Plasma cell,1537,63,AIFI_L2
+train,Platelet,4822,64,AIFI_L2
+train,Progenitor cell,949,64,AIFI_L2
+train,Proliferating NK cell,1626,64,AIFI_L2
+train,Proliferating T cell,1496,64,AIFI_L2
+train,Transitional B cell,7626,64,AIFI_L2
+train,Treg,23688,64,AIFI_L2
+train,cDC1,575,64,AIFI_L2
+train,cDC2,9240,64,AIFI_L2
+train,gdT,26927,64,AIFI_L2
+train,pDC,4623,64,AIFI_L2
+validation,ASDC,118,22,AIFI_L2
+validation,CD8aa,1501,22,AIFI_L2
+validation,CD14 monocyte,49248,22,AIFI_L2
+validation,CD16 monocyte,7857,22,AIFI_L2
+validation,CD56bright NK cell,2368,22,AIFI_L2
+validation,CD56dim NK cell,27922,22,AIFI_L2
+validation,DN T cell,403,22,AIFI_L2
+validation,Effector B cell,2095,22,AIFI_L2
+validation,Erythrocyte,390,19,AIFI_L2
+validation,ILC,164,22,AIFI_L2
+validation,Intermediate monocyte,1734,22,AIFI_L2
+validation,MAIT,9638,22,AIFI_L2
+validation,Memory B cell,8208,22,AIFI_L2
+validation,Memory CD4 T cell,60197,22,AIFI_L2
+validation,Memory CD8 T cell,36234,22,AIFI_L2
+validation,Naive B cell,16841,22,AIFI_L2
+validation,Naive CD4 T cell,82939,22,AIFI_L2
+validation,Naive CD8 T cell,24232,22,AIFI_L2
+validation,Plasma cell,344,21,AIFI_L2
+validation,Platelet,1124,22,AIFI_L2
+validation,Progenitor cell,260,21,AIFI_L2
+validation,Proliferating NK cell,500,22,AIFI_L2
+validation,Proliferating T cell,395,22,AIFI_L2
+validation,Transitional B cell,2400,22,AIFI_L2
+validation,Treg,7537,22,AIFI_L2
+validation,cDC1,219,22,AIFI_L2
+validation,cDC2,2480,22,AIFI_L2
+validation,gdT,10247,22,AIFI_L2
+validation,pDC,1588,22,AIFI_L2
+test,ASDC,108,22,AIFI_L3
+test,Activated memory B cell,72,18,AIFI_L3
+test,Adaptive NK cell,3575,22,AIFI_L3
+test,BaEoMaP cell,19,13,AIFI_L3
+test,C1Q+ CD16 monocyte,718,22,AIFI_L3
+test,CD4 MAIT,414,21,AIFI_L3
+test,CD8 MAIT,8804,22,AIFI_L3
+test,CD8aa,1679,22,AIFI_L3
+test,CD14+ cDC2,918,22,AIFI_L3
+test,CD27+ effector B cell,1141,22,AIFI_L3
+test,CD27- effector B cell,840,22,AIFI_L3
+test,CD56bright NK cell,2644,22,AIFI_L3
+test,CD95 memory B cell,324,22,AIFI_L3
+test,CLP cell,76,20,AIFI_L3
+test,CM CD4 T cell,28896,22,AIFI_L3
+test,CM CD8 T cell,6075,22,AIFI_L3
+test,CMP cell,222,21,AIFI_L3
+test,Core CD14 monocyte,35580,22,AIFI_L3
+test,Core CD16 monocyte,5298,22,AIFI_L3
+test,Core memory B cell,7514,22,AIFI_L3
+test,Core naive B cell,15834,22,AIFI_L3
+test,Core naive CD4 T cell,78633,22,AIFI_L3
+test,Core naive CD8 T cell,29710,22,AIFI_L3
+test,DN T cell,542,22,AIFI_L3
+test,Early memory B cell,506,22,AIFI_L3
+test,Erythrocyte,733,17,AIFI_L3
+test,GZMB+ Vd2 gdT,5288,22,AIFI_L3
+test,GZMB- CD27+ EM CD4 T cell,11514,22,AIFI_L3
+test,GZMB- CD27- EM CD4 T cell,11413,22,AIFI_L3
+test,GZMK+ CD27+ EM CD8 T cell,9560,22,AIFI_L3
+test,GZMK+ CD56dim NK cell,3057,22,AIFI_L3
+test,GZMK+ Vd2 gdT,5158,22,AIFI_L3
+test,GZMK+ memory CD4 Treg,99,21,AIFI_L3
+test,GZMK- CD27+ EM CD8 T cell,831,21,AIFI_L3
+test,GZMK- CD56dim NK cell,21260,22,AIFI_L3
+test,HLA-DRhi cDC2,1243,22,AIFI_L3
+test,IL1B+ CD14 monocyte,1637,22,AIFI_L3
+test,ILC,198,22,AIFI_L3
+test,ISG+ CD14 monocyte,9439,22,AIFI_L3
+test,ISG+ CD16 monocyte,1168,22,AIFI_L3
+test,ISG+ CD56dim NK cell,1372,22,AIFI_L3
+test,ISG+ MAIT,471,19,AIFI_L3
+test,ISG+ cDC2,354,22,AIFI_L3
+test,ISG+ memory CD4 T cell,1425,22,AIFI_L3
+test,ISG+ memory CD8 T cell,298,21,AIFI_L3
+test,ISG+ naive B cell,1103,22,AIFI_L3
+test,ISG+ naive CD4 T cell,2054,22,AIFI_L3
+test,ISG+ naive CD8 T cell,272,19,AIFI_L3
+test,Intermediate monocyte,2244,22,AIFI_L3
+test,KLRB1+ memory CD4 Treg,555,22,AIFI_L3
+test,KLRB1+ memory CD8 Treg,122,20,AIFI_L3
+test,KLRF1+ GZMB+ CD27- EM CD8 T cell,2331,22,AIFI_L3
+test,KLRF1+ effector Vd1 gdT,994,20,AIFI_L3
+test,KLRF1- GZMB+ CD27- EM CD8 T cell,11934,22,AIFI_L3
+test,KLRF1- GZMB+ CD27- memory CD4 T cell,2102,21,AIFI_L3
+test,KLRF1- effector Vd1 gdT,344,12,AIFI_L3
+test,Memory CD4 Treg,3488,22,AIFI_L3
+test,Memory CD8 Treg,135,21,AIFI_L3
+test,Naive CD4 Treg,3463,22,AIFI_L3
+test,Naive Vd1 gdT,1192,21,AIFI_L3
+test,Plasma cell,270,22,AIFI_L3
+test,Platelet,1957,22,AIFI_L3
+test,Proliferating NK cell,699,22,AIFI_L3
+test,Proliferating T cell,429,22,AIFI_L3
+test,SOX4+ Vd1 gdT,437,20,AIFI_L3
+test,SOX4+ naive CD4 T cell,7989,22,AIFI_L3
+test,SOX4+ naive CD8 T cell,1623,22,AIFI_L3
+test,Transitional B cell,2529,22,AIFI_L3
+test,Type 2 polarized memory B cell,507,22,AIFI_L3
+test,cDC1,149,22,AIFI_L3
+test,pDC,1376,22,AIFI_L3
+train,ASDC,296,63,AIFI_L3
+train,Activated memory B cell,278,56,AIFI_L3
+train,Adaptive NK cell,6917,64,AIFI_L3
+train,BaEoMaP cell,47,32,AIFI_L3
+train,C1Q+ CD16 monocyte,2492,64,AIFI_L3
+train,CD4 MAIT,1614,64,AIFI_L3
+train,CD8 MAIT,24746,64,AIFI_L3
+train,CD8aa,2557,63,AIFI_L3
+train,CD14+ cDC2,3781,64,AIFI_L3
+train,CD27+ effector B cell,4626,64,AIFI_L3
+train,CD27- effector B cell,2627,64,AIFI_L3
+train,CD56bright NK cell,6043,64,AIFI_L3
+train,CD95 memory B cell,1243,64,AIFI_L3
+train,CLP cell,225,60,AIFI_L3
+train,CM CD4 T cell,102305,64,AIFI_L3
+train,CM CD8 T cell,16469,64,AIFI_L3
+train,CMP cell,677,64,AIFI_L3
+train,Core CD14 monocyte,143165,64,AIFI_L3
+train,Core CD16 monocyte,24633,64,AIFI_L3
+train,Core memory B cell,25502,64,AIFI_L3
+train,Core naive B cell,50671,64,AIFI_L3
+train,Core naive CD4 T cell,187546,64,AIFI_L3
+train,Core naive CD8 T cell,62255,64,AIFI_L3
+train,DN T cell,1404,64,AIFI_L3
+train,Early memory B cell,2031,64,AIFI_L3
+train,Erythrocyte,385,51,AIFI_L3
+train,GZMB+ Vd2 gdT,7635,64,AIFI_L3
+train,GZMB- CD27+ EM CD4 T cell,45159,64,AIFI_L3
+train,GZMB- CD27- EM CD4 T cell,43917,64,AIFI_L3
+train,GZMK+ CD27+ EM CD8 T cell,40775,64,AIFI_L3
+train,GZMK+ CD56dim NK cell,7085,64,AIFI_L3
+train,GZMK+ Vd2 gdT,10243,64,AIFI_L3
+train,GZMK+ memory CD4 Treg,291,59,AIFI_L3
+train,GZMK- CD27+ EM CD8 T cell,3071,64,AIFI_L3
+train,GZMK- CD56dim NK cell,61030,64,AIFI_L3
+train,HLA-DRhi cDC2,4740,64,AIFI_L3
+train,IL1B+ CD14 monocyte,3411,64,AIFI_L3
+train,ILC,482,63,AIFI_L3
+train,ISG+ CD14 monocyte,26848,64,AIFI_L3
+train,ISG+ CD16 monocyte,3754,64,AIFI_L3
+train,ISG+ CD56dim NK cell,1663,64,AIFI_L3
+train,ISG+ MAIT,456,60,AIFI_L3
+train,ISG+ cDC2,719,63,AIFI_L3
+train,ISG+ memory CD4 T cell,2800,64,AIFI_L3
+train,ISG+ memory CD8 T cell,788,64,AIFI_L3
+train,ISG+ naive B cell,2262,64,AIFI_L3
+train,ISG+ naive CD4 T cell,3764,64,AIFI_L3
+train,ISG+ naive CD8 T cell,362,49,AIFI_L3
+train,Intermediate monocyte,8693,64,AIFI_L3
+train,KLRB1+ memory CD4 Treg,1634,64,AIFI_L3
+train,KLRB1+ memory CD8 Treg,332,62,AIFI_L3
+train,KLRF1+ GZMB+ CD27- EM CD8 T cell,14535,64,AIFI_L3
+train,KLRF1+ effector Vd1 gdT,3196,59,AIFI_L3
+train,KLRF1- GZMB+ CD27- EM CD8 T cell,40195,64,AIFI_L3
+train,KLRF1- GZMB+ CD27- memory CD4 T cell,12060,61,AIFI_L3
+train,KLRF1- effector Vd1 gdT,2973,44,AIFI_L3
+train,Memory CD4 Treg,10918,64,AIFI_L3
+train,Memory CD8 Treg,443,64,AIFI_L3
+train,Naive CD4 Treg,10070,64,AIFI_L3
+train,Naive Vd1 gdT,2106,63,AIFI_L3
+train,Plasma cell,1537,63,AIFI_L3
+train,Platelet,4822,64,AIFI_L3
+train,Proliferating NK cell,1626,64,AIFI_L3
+train,Proliferating T cell,1496,64,AIFI_L3
+train,SOX4+ Vd1 gdT,774,51,AIFI_L3
+train,SOX4+ naive CD4 T cell,15146,64,AIFI_L3
+train,SOX4+ naive CD8 T cell,2713,60,AIFI_L3
+train,Transitional B cell,7626,64,AIFI_L3
+train,Type 2 polarized memory B cell,1701,64,AIFI_L3
+train,cDC1,575,64,AIFI_L3
+train,pDC,4623,64,AIFI_L3
+validation,ASDC,118,22,AIFI_L3
+validation,Activated memory B cell,83,19,AIFI_L3
+validation,Adaptive NK cell,4243,22,AIFI_L3
+validation,BaEoMaP cell,12,9,AIFI_L3
+validation,C1Q+ CD16 monocyte,681,22,AIFI_L3
+validation,CD4 MAIT,499,22,AIFI_L3
+validation,CD8 MAIT,8986,22,AIFI_L3
+validation,CD8aa,1501,22,AIFI_L3
+validation,CD14+ cDC2,947,22,AIFI_L3
+validation,CD27+ effector B cell,1247,22,AIFI_L3
+validation,CD27- effector B cell,848,22,AIFI_L3
+validation,CD56bright NK cell,2368,22,AIFI_L3
+validation,CD95 memory B cell,325,22,AIFI_L3
+validation,CLP cell,72,19,AIFI_L3
+validation,CM CD4 T cell,30568,22,AIFI_L3
+validation,CM CD8 T cell,5909,22,AIFI_L3
+validation,CMP cell,176,21,AIFI_L3
+validation,Core CD14 monocyte,38831,22,AIFI_L3
+validation,Core CD16 monocyte,6433,22,AIFI_L3
+validation,Core memory B cell,6702,22,AIFI_L3
+validation,Core naive B cell,16297,22,AIFI_L3
+validation,Core naive CD4 T cell,75342,22,AIFI_L3
+validation,Core naive CD8 T cell,23161,22,AIFI_L3
+validation,DN T cell,403,22,AIFI_L3
+validation,Early memory B cell,665,22,AIFI_L3
+validation,Erythrocyte,390,19,AIFI_L3
+validation,GZMB+ Vd2 gdT,2742,22,AIFI_L3
+validation,GZMB- CD27+ EM CD4 T cell,13914,22,AIFI_L3
+validation,GZMB- CD27- EM CD4 T cell,12002,22,AIFI_L3
+validation,GZMK+ CD27+ EM CD8 T cell,11764,22,AIFI_L3
+validation,GZMK+ CD56dim NK cell,2610,22,AIFI_L3
+validation,GZMK+ Vd2 gdT,4648,22,AIFI_L3
+validation,GZMK+ memory CD4 Treg,77,22,AIFI_L3
+validation,GZMK- CD27+ EM CD8 T cell,732,22,AIFI_L3
+validation,GZMK- CD56dim NK cell,20618,22,AIFI_L3
+validation,HLA-DRhi cDC2,1370,22,AIFI_L3
+validation,IL1B+ CD14 monocyte,3998,22,AIFI_L3
+validation,ILC,164,22,AIFI_L3
+validation,ISG+ CD14 monocyte,6419,22,AIFI_L3
+validation,ISG+ CD16 monocyte,743,22,AIFI_L3
+validation,ISG+ CD56dim NK cell,451,22,AIFI_L3
+validation,ISG+ MAIT,153,19,AIFI_L3
+validation,ISG+ cDC2,163,22,AIFI_L3
+validation,ISG+ memory CD4 T cell,713,22,AIFI_L3
+validation,ISG+ memory CD8 T cell,197,22,AIFI_L3
+validation,ISG+ naive B cell,544,22,AIFI_L3
+validation,ISG+ naive CD4 T cell,1321,22,AIFI_L3
+validation,ISG+ naive CD8 T cell,146,18,AIFI_L3
+validation,Intermediate monocyte,1734,22,AIFI_L3
+validation,KLRB1+ memory CD4 Treg,504,22,AIFI_L3
+validation,KLRB1+ memory CD8 Treg,153,22,AIFI_L3
+validation,KLRF1+ GZMB+ CD27- EM CD8 T cell,4605,22,AIFI_L3
+validation,KLRF1+ effector Vd1 gdT,765,21,AIFI_L3
+validation,KLRF1- GZMB+ CD27- EM CD8 T cell,13027,22,AIFI_L3
+validation,KLRF1- GZMB+ CD27- memory CD4 T cell,3000,22,AIFI_L3
+validation,KLRF1- effector Vd1 gdT,864,17,AIFI_L3
+validation,Memory CD4 Treg,3259,22,AIFI_L3
+validation,Memory CD8 Treg,129,20,AIFI_L3
+validation,Naive CD4 Treg,3415,22,AIFI_L3
+validation,Naive Vd1 gdT,862,22,AIFI_L3
+validation,Plasma cell,344,21,AIFI_L3
+validation,Platelet,1124,22,AIFI_L3
+validation,Proliferating NK cell,500,22,AIFI_L3
+validation,Proliferating T cell,395,22,AIFI_L3
+validation,SOX4+ Vd1 gdT,366,17,AIFI_L3
+validation,SOX4+ naive CD4 T cell,6276,22,AIFI_L3
+validation,SOX4+ naive CD8 T cell,925,21,AIFI_L3
+validation,Transitional B cell,2400,22,AIFI_L3
+validation,Type 2 polarized memory B cell,433,22,AIFI_L3
+validation,cDC1,219,22,AIFI_L3
+validation,pDC,1588,22,AIFI_L3

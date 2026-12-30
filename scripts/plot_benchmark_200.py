@@ -35,7 +35,7 @@ def save(figure: plt.Figure, path: Path) -> None:
 def plot_class_f1(f1: pd.DataFrame, cell_labels: list[str], display_names: dict[str, str],
                   study: str = STUDY) -> plt.Figure:
     # Each row compares the three classifiers on the same held-out cells of one true class.
-    figure, axis = plt.subplots(figsize=(9, 7.2), layout="constrained")
+    figure, axis = plt.subplots(figsize=(9, max(7.2, 0.26 * len(f1))), layout="constrained")
     figure.suptitle(f"{study} · F1 on held-out donors", fontsize=15, color=INK, weight="bold")
     positions = np.arange(len(f1))
     axis.hlines(positions, f1.min(axis=1), f1.max(axis=1), color="#A4B2BD", lw=1.3)

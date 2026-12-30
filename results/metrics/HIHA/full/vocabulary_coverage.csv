@@ -1,0 +1,3 @@
+checkpoint,raw_genes,matched_genes,detected_genes,matched_detected_genes,fraction_raw_umis_matched
+cp,33538,23325,29783,21428,0.9836543055296512
+whole-human,33538,23325,29783,21428,0.9836543055296512

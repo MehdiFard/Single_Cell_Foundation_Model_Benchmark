@@ -1,0 +1,19 @@
+{
+  "raw": "data/raw/HIHA/human_immune_health_atlas_full.h5ad",
+  "processed": "data/processed/HIHA",
+  "metrics": "results/metrics/HIHA",
+  "figures": "results/figures/HIHA",
+  "donor_column": "subject.subjectGuid",
+  "batch_column": "batch_id",
+  "levels": ["AIFI_L1", "AIFI_L2", "AIFI_L3"],
+  "donor_counts": [64, 22, 22],
+  "seed": 2026,
+  "pca_chunk_rows": 10000,
+  "gpu_shard_rows": 25000,
+  "pca_dimensions": [25, 50, 100, 256, 512],
+  "scgpt_batch_size": 16,
+  "scgpt_max_length": 1200,
+  "learning_donor_sizes": [10, 25, 50],
+  "learning_draws": 5,
+  "bootstrap_draws": 2000
+}

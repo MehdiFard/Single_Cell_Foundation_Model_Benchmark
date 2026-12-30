@@ -15,6 +15,8 @@ from scgpt import __version__ as scgpt_version
 from scgpt.tasks import embed_data
 from scgpt.utils import set_seed
 
+from onek1k_csr import CSRRows
+
 
 def main() -> None:
     # Set the inputs and inference settings. The sequence budget includes the cell-summary token.
@@ -66,7 +68,9 @@ def main() -> None:
             if row_stop > source.n_obs:
                 raise ValueError(f"Requested row {row_stop} from an input with {source.n_obs} rows.")
             rows = slice(row_start, row_stop)
-            counts = ad.AnnData(X=source.X[rows], obs=source.obs.iloc[rows].copy(), var=source.var.copy())
+            x = source.X
+            matrix = CSRRows(x.group)[rows] if getattr(x, "format_str", None) == "csr" else x[rows]
+            counts = ad.AnnData(X=matrix.astype(np.float32, copy=False), obs=source.obs.iloc[rows].copy(), var=source.var.copy())
         finally:
             source.file.close()
     else:

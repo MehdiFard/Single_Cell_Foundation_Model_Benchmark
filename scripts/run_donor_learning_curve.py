@@ -74,7 +74,8 @@ def run_repeat(data: Path, replicate: int, selected_pcs: int, *, filter_hvgs: bo
 
 
 def summarize(metrics: Path, results: pd.DataFrame, pca_label: str, figure_path: Path,
-              *, training_sizes: tuple[int, ...] = TRAINING_SIZES, endpoint: int = 100) -> None:
+              *, training_sizes: tuple[int, ...] = TRAINING_SIZES, endpoint: int = 100,
+              n_draws: int = len(REPLICATES), study: str = "OneK1K") -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -90,13 +91,13 @@ def summarize(metrics: Path, results: pd.DataFrame, pca_label: str, figure_path:
         accuracy_mean=("accuracy", "mean"),
     ).reset_index()
     if len(summary) != len(REPRESENTATIONS) * (len(training_sizes) + 1) or not summary.draws.eq(
-        np.where(summary.training_donors.eq(endpoint), 1, len(REPLICATES))
+        np.where(summary.training_donors.eq(endpoint), 1, n_draws)
     ).all():
         raise ValueError("Missing learning-curve scores.")
 
     # The shaded spread describes variation across training draws on this same fixed test set.
     fig, axis = plt.subplots(figsize=(8.4, 5.0), layout="constrained")
-    fig.suptitle("OneK1K · Cell-type classification by training donor count", weight="bold", fontsize=14)
+    fig.suptitle(f"{study} · Cell-type classification by training donor count", weight="bold", fontsize=14)
     colors = {PCA_NAME: PCA_COLOR, **{name: CHECKPOINT_STYLES[name][0] for name in (WHOLE, CP)}}
     for name, marker in zip(REPRESENTATIONS, ("o", "D", "s")):
         frame = summary.loc[summary.representation.eq(name)]

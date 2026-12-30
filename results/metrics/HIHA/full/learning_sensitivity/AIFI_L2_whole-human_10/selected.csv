@@ -1,0 +1,65 @@
+level,representation,training_donors,training_cells,weight,grid,optimization,effective_l2,C,initial_C,iterations,max_iter,tolerance,convergence_warning,converged,seconds,validation_macro_f1,validation_balanced_accuracy,validation_accuracy,test_macro_f1,test_balanced_accuracy,test_accuracy
+AIFI_L2,scGPT whole-human,10,174141,balanced,fixed_original,warm_grid,5.742473053445196e-06,1.0,0.1,545,2000,0.0001,,True,175.90877438522875,0.8128126345832678,0.881155028957366,0.8798801725025962,0.8282272991603475,0.8882381621242806,0.8877391963112945
+AIFI_L2,scGPT whole-human,10,174141,balanced,fixed_extended,warm_grid,5.742473053445196e-06,1.0,0.1,545,2000,0.0001,,True,175.90877438522875,0.8128126345832678,0.881155028957366,0.8798801725025962,0.8282272991603475,0.8882381621242806,0.8877391963112945
+AIFI_L2,scGPT whole-human,10,174141,balanced,adjusted_original,warm_grid,5.742473053445196e-06,1.0,0.1,545,2000,0.0001,,True,175.90877438522875,0.8128126345832678,0.881155028957366,0.8798801725025962,0.8282272991603475,0.8882381621242806,0.8877391963112945
+AIFI_L2,scGPT whole-human,10,174141,balanced,adjusted_extended,warm_grid,5.742473053445196e-06,1.0,0.1,545,2000,0.0001,,True,175.90877438522875,0.8128126345832678,0.881155028957366,0.8798801725025962,0.8282272991603475,0.8882381621242806,0.8877391963112945
+AIFI_L2,scGPT whole-human,10,174141,balanced,fixed_original,cold_tight,5.742473053445196e-06,1.0,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,1237.3007789999247,0.8151615412708402,0.8805127412547267,0.8809854586659168,0.8305966741415354,0.8887268034695935,0.8892979578044354
+AIFI_L2,scGPT whole-human,10,174141,balanced,fixed_extended,cold_tight,5.742473053445196e-06,1.0,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,1237.3007789999247,0.8151615412708402,0.8805127412547267,0.8809854586659168,0.8305966741415354,0.8887268034695935,0.8892979578044354
+AIFI_L2,scGPT whole-human,10,174141,balanced,adjusted_original,cold_tight,5.742473053445196e-06,1.0,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,1237.3007789999247,0.8151615412708402,0.8805127412547267,0.8809854586659168,0.8305966741415354,0.8887268034695935,0.8892979578044354
+AIFI_L2,scGPT whole-human,10,174141,balanced,adjusted_extended,cold_tight,5.742473053445196e-06,1.0,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,1237.3007789999247,0.8151615412708402,0.8805127412547267,0.8809854586659168,0.8305966741415354,0.8887268034695935,0.8892979578044354
+AIFI_L2,scGPT whole-human,10,174141,unweighted,fixed_original,warm_grid,5.742473053445196e-06,1.0,0.1,491,2000,0.0001,,True,122.86165091954172,0.8482986670911581,0.8321880795453985,0.9072784625107536,0.8586970962649897,0.8435401901308187,0.9092293940995972
+AIFI_L2,scGPT whole-human,10,174141,unweighted,fixed_extended,warm_grid,5.742473053445196e-06,1.0,0.1,491,2000,0.0001,,True,122.86165091954172,0.8482986670911581,0.8321880795453985,0.9072784625107536,0.8586970962649897,0.8435401901308187,0.9092293940995972
+AIFI_L2,scGPT whole-human,10,174141,unweighted,adjusted_original,warm_grid,5.742473053445196e-06,1.0,0.1,491,2000,0.0001,,True,122.86165091954172,0.8482986670911581,0.8321880795453985,0.9072784625107536,0.8586970962649897,0.8435401901308187,0.9092293940995972
+AIFI_L2,scGPT whole-human,10,174141,unweighted,adjusted_extended,warm_grid,5.742473053445196e-06,1.0,0.1,491,2000,0.0001,,True,122.86165091954172,0.8482986670911581,0.8321880795453985,0.9072784625107536,0.8586970962649897,0.8435401901308187,0.9092293940995972
+AIFI_L2,scGPT whole-human,10,174141,unweighted,fixed_original,cold_tight,5.742473053445196e-06,1.0,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,956.9155080318451,0.8502830221889954,0.8324445803488247,0.9078241453520908,0.8588727329879384,0.8431940932274458,0.9097744156006955
+AIFI_L2,scGPT whole-human,10,174141,unweighted,fixed_extended,cold_tight,5.742473053445196e-06,1.0,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,956.9155080318451,0.8502830221889954,0.8324445803488247,0.9078241453520908,0.8588727329879384,0.8431940932274458,0.9097744156006955
+AIFI_L2,scGPT whole-human,10,174141,unweighted,adjusted_original,cold_tight,5.742473053445196e-06,1.0,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,956.9155080318451,0.8502830221889954,0.8324445803488247,0.9078241453520908,0.8588727329879384,0.8431940932274458,0.9097744156006955
+AIFI_L2,scGPT whole-human,10,174141,unweighted,adjusted_extended,cold_tight,5.742473053445196e-06,1.0,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,956.9155080318451,0.8502830221889954,0.8324445803488247,0.9078241453520908,0.8588727329879384,0.8431940932274458,0.9097744156006955

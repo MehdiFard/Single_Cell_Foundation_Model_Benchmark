@@ -1,0 +1,15 @@
+level,representation,training_donors,training_cells,weight,C,grids,warm_grid_initial_C,warm_grid_iterations,warm_grid_max_iter,warm_grid_tolerance,warm_grid_convergence_warning,warm_grid_converged,warm_grid_seconds,warm_grid_validation_macro_f1,warm_grid_validation_balanced_accuracy,warm_grid_validation_accuracy,warm_grid_test_macro_f1,warm_grid_test_balanced_accuracy,warm_grid_test_accuracy,cold_tight_initial_C,cold_tight_iterations,cold_tight_max_iter,cold_tight_tolerance,cold_tight_convergence_warning,cold_tight_converged,cold_tight_seconds,cold_tight_validation_macro_f1,cold_tight_validation_balanced_accuracy,cold_tight_validation_accuracy,cold_tight_test_macro_f1,cold_tight_test_balanced_accuracy,cold_tight_test_accuracy,coefficient_l2_delta,relative_coefficient_l2_delta,coefficient_max_abs_delta,intercept_l2_delta,validation_predictions_changed,test_predictions_changed
+AIFI_L2,scGPT whole-human,10,174141,balanced,1.0,fixed_original|fixed_extended|adjusted_original|adjusted_extended,0.1,545,2000,0.0001,,True,175.90877438522875,0.8128126345832678,0.881155028957366,0.8798801725025962,0.8282272991603475,0.8882381621242806,0.8877391963112945,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,1237.3007789999247,0.8151615412708402,0.8805127412547267,0.8809854586659168,0.8305966741415354,0.8887268034695935,0.8892979578044354,14.942762310734832,0.23497547078454795,0.7404307867469813,23.650038579347417,4157,3848
+AIFI_L2,scGPT whole-human,10,174141,unweighted,1.0,fixed_original|fixed_extended|adjusted_original|adjusted_extended,0.1,491,2000,0.0001,,True,122.86165091954172,0.8482986670911581,0.8321880795453985,0.9072784625107536,0.8586970962649897,0.8435401901308187,0.9092293940995972,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,956.9155080318451,0.8502830221889954,0.8324445803488247,0.9078241453520908,0.8588727329879384,0.8431940932274458,0.9097744156006955,12.88666067759024,0.26808878469745046,0.7511364294159543,16.8356653399508,2531,2445

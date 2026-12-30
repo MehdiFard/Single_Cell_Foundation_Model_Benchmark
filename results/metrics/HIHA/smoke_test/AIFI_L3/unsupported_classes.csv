@@ -1,0 +1,4 @@
+level,representation,cell_type,train_cells,validation_cells,test_cells,test_donors,train_supported,precision,recall,f1
+AIFI_L3,PCA,CD95 memory B cell,0,1,1,1,False,0.0,0.0,0.0
+AIFI_L3,scGPT whole-human,CD95 memory B cell,0,1,1,1,False,0.0,0.0,0.0
+AIFI_L3,scGPT_CP,CD95 memory B cell,0,1,1,1,False,0.0,0.0,0.0

@@ -93,28 +93,37 @@ def plot_confusion(
     *,
     study: str = "OneK1K smoke test",
     colors: dict[str, str] | None = None,
+    compact_counts: bool = False,
 ) -> plt.Figure:
     # Divide each row by its true class size, so common and rare classes use the same scale.
+    panel_width, figure_height = (8.4, 11.2) if compact_counts else (6.65, 7.0)
     figure, axes = plt.subplots(
-        1, len(matrices), figsize=(6.65 * len(matrices), 7.0), sharey=True, layout="constrained"
+        1, len(matrices), figsize=(panel_width * len(matrices), figure_height), sharey=True, layout="constrained"
     )
+    count_note = "Numbers show cell counts. k denotes rounded thousands." if compact_counts else "Numbers show cell counts."
     figure.suptitle(
         f"{study} · held-out confusion matrices\n"
-        "Color shows percentage within the true class. Numbers show cell counts.",
+        f"Color shows percentage within the true class. {count_note}",
         fontsize=13,
     )
     for axis, (name, counts) in zip(axes, matrices.items()):
-        fractions = counts / counts.sum(axis=1, keepdims=True)
+        support = counts.sum(axis=1, keepdims=True)
+        fractions = np.divide(counts, support, out=np.zeros(counts.shape, dtype=float), where=support > 0)
         image = axis.imshow(fractions, cmap="Blues", vmin=0, vmax=1, interpolation="nearest")
         axis.set_title(name, color=(colors or MODELS)[name], weight="bold")
-        axis.set_xticks(range(len(classes)), classes, rotation=55, ha="right", fontsize=8)
+        axis.set_xticks(range(len(classes)), classes, rotation=70 if compact_counts else 55, ha="right", fontsize=8)
         axis.set_yticks(range(len(classes)), class_labels, fontsize=8)
         axis.set_xlabel("Predicted cell type")
         axis.tick_params(length=0)
         for row, col in zip(*np.nonzero(counts)):
+            count = counts[row, col]
+            label = str(count)
+            if compact_counts and count >= 1_000:
+                thousands = f"{count / 1_000:.1f}" if count < 10_000 else f"{count / 1_000:.0f}"
+                label = f"{thousands.removesuffix('.0')}k"
             axis.text(
-                col, row, f"{counts[row, col]}",
-                ha="center", va="center", fontsize=7.5,
+                col, row, label,
+                ha="center", va="center", fontsize=6.5 if compact_counts else 7.5,
                 color="white" if fractions[row, col] >= 0.55 else "#1C2F43",
             )
     axes[0].set_ylabel("True cell type")

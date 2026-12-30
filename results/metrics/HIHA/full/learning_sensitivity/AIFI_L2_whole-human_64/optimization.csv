@@ -1,0 +1,29 @@
+level,representation,training_donors,training_cells,weight,C,grids,warm_grid_initial_C,warm_grid_iterations,warm_grid_max_iter,warm_grid_tolerance,warm_grid_convergence_warning,warm_grid_converged,warm_grid_seconds,warm_grid_validation_macro_f1,warm_grid_validation_balanced_accuracy,warm_grid_validation_accuracy,warm_grid_test_macro_f1,warm_grid_test_balanced_accuracy,warm_grid_test_accuracy,cold_tight_initial_C,cold_tight_iterations,cold_tight_max_iter,cold_tight_tolerance,cold_tight_convergence_warning,cold_tight_converged,cold_tight_seconds,cold_tight_validation_macro_f1,cold_tight_validation_balanced_accuracy,cold_tight_validation_accuracy,cold_tight_test_macro_f1,cold_tight_test_balanced_accuracy,cold_tight_test_accuracy,coefficient_l2_delta,relative_coefficient_l2_delta,coefficient_max_abs_delta,intercept_l2_delta,validation_predictions_changed,test_predictions_changed
+AIFI_L2,scGPT whole-human,64,1095584,balanced,0.1,fixed_original|fixed_extended,0.01,570,2000,0.0001,,True,740.7514673750848,0.8086295226711132,0.9113247896237462,0.882115801694401,0.8217316421789264,0.9150239529853117,0.8881234364695687,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,5173.430651254952,0.810120269262164,0.9103750817835257,0.8829120531873724,0.823305196625958,0.9151195276768825,0.8887011592607328,9.234650800260095,0.19952239970590605,0.4024853895862069,15.760287561744105,2798,2652
+AIFI_L2,scGPT whole-human,64,1095584,balanced,0.15894810438998744,adjusted_original|adjusted_extended,0.1,0,2000,0.0001,,True,2.0048525482416153,0.8086295226711132,0.9113247896237462,0.882115801694401,0.8217316421789264,0.9150239529853117,0.8881234364695687,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,5167.577814683318,0.8112327642242492,0.9100863990208612,0.8832405765306265,0.824011605417921,0.9148644190887936,0.889112650494062,17.493828815973224,0.3779688892306571,0.8325993477291074,16.93964706605731,3749,3494
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,0.1,fixed_original|fixed_extended,0.01,342,2000,0.0001,,True,430.4542496353388,0.8715587289635438,0.8534742944437212,0.9150405225191616,0.8798043709470579,0.8660481185772028,0.9166362362995221,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,4941.871145032346,0.8732525702027562,0.8559661271981887,0.9160093879721479,0.881294549659584,0.8680969363935891,0.9173256884984112,10.613540230730665,0.32695848109702197,0.659134323210351,15.046911178133923,2131,2025
+AIFI_L2,scGPT whole-human,64,1095584,unweighted,0.15894810438998744,adjusted_original|adjusted_extended,0.1,0,2000,0.0001,,True,1.939690951257944,0.8715587289635438,0.8534742944437212,0.9150405225191616,0.8798043709470579,0.8660481185772028,0.9166362362995221,,4000,4000,1e-06,"lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",False,4955.621153265238,0.873667241033419,0.8573906522231163,0.9161820019321627,0.8823351269195379,0.869558614405863,0.9177726061293118,16.68821207229624,0.5140935402105065,1.0960275067250211,16.833626612888743,2681,2660

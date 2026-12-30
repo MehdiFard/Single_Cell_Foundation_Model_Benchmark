@@ -2,6 +2,7 @@
 
 import argparse
 from collections.abc import Callable
+from contextlib import contextmanager
 from pathlib import Path
 from resource import RUSAGE_SELF, getrusage
 from tempfile import TemporaryDirectory
@@ -37,11 +38,11 @@ def split_masks(obs: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return tuple(obs["split"].eq(split).to_numpy() for split in SPLITS)
 
 
-def fit_probe(get_features: Callable[[slice], np.ndarray], dimensions: int, labels: np.ndarray,
-              train: np.ndarray, validation: np.ndarray, test: np.ndarray) -> tuple[list[dict], np.ndarray]:
+@contextmanager
+def cached_probe_features(get_features: Callable[[slice], np.ndarray], dimensions: int,
+                          train: np.ndarray, validation: np.ndarray):
     # Cache only the current model's training and validation arrays on local scratch.
     # The feature scaler learns moments from training blocks and applies them in place.
-    classes = np.unique(labels)
     with TemporaryDirectory(prefix="onek1k-probe-") as directory:
         scratch = Path(directory)
         matrices = [np.lib.format.open_memmap(scratch / f"{name}.npy", mode="w+", dtype=np.float64,
@@ -49,7 +50,7 @@ def fit_probe(get_features: Callable[[slice], np.ndarray], dimensions: int, labe
                     for name, mask in (("train", train), ("validation", validation))]
         offsets = [0, 0]
         scaler = StandardScaler(copy=False)
-        for rows in blocks(len(labels)):
+        for rows in blocks(len(train)):
             train_rows, val_rows = train[rows], validation[rows]
             if not (train_rows.any() or val_rows.any()):
                 continue
@@ -69,18 +70,32 @@ def fit_probe(get_features: Callable[[slice], np.ndarray], dimensions: int, labe
             for rows in blocks(len(matrix)):
                 scaler.transform(matrix[rows])
             matrix.flush()
-        train_x, val_x = matrices
+        yield matrices[0], matrices[1], scaler
+
+
+def fit_probe(get_features: Callable[[slice], np.ndarray], dimensions: int, labels: np.ndarray,
+              train: np.ndarray, validation: np.ndarray, test: np.ndarray, *,
+              warm_start: bool = False, split_labels: bool = False) -> tuple[list[dict], np.ndarray]:
+    classes = np.unique(labels)
+    with cached_probe_features(get_features, dimensions, train, validation) as (train_x, val_x, scaler):
         train_y, val_y = labels[train], labels[validation]
 
         # Fit the same class-balanced L-BFGS probe and choose C using only validation macro-F1.
         best = None
+        previous = None
         valid_scores = []
         for c_value in C_VALUES:
             start = perf_counter()
             model = make_classifier(c_value)
+            if warm_start and previous is not None:
+                # Initialize the same multinomial objective from the adjacent regularization fit.
+                model.set_params(warm_start=True)
+                model.coef_, model.intercept_ = previous.coef_.copy(), previous.intercept_.copy()
             model.fit(train_x, train_y)
+            previous = model
             predicted = np.concatenate([model.predict(val_x[rows]) for rows in blocks(len(val_x))])
-            metrics = score(val_y, predicted, classes)
+            metrics = score(val_y, predicted, np.unique(val_y) if split_labels else classes)
+            metrics["converged"] = bool(model.n_iter_.max() < model.max_iter)
             valid_scores.append(dict(C=c_value, split="validation", **metrics))
             if best is None or metrics["macro_f1"] > best[0]:
                 best = (metrics["macro_f1"], model)
@@ -96,7 +111,10 @@ def fit_probe(get_features: Callable[[slice], np.ndarray], dimensions: int, labe
                 features = get_features(rows)[test[rows]].astype(np.float64, copy=False)
                 all_test.append(model.predict(scaler.transform(features)))
         predicted = np.concatenate(all_test)
-        valid_scores.append(dict(C=model.C, split="test", selected=True, **score(labels[test], predicted, classes)))
+        test_classes = np.unique(labels[test]) if split_labels else classes
+        valid_scores.append(dict(C=model.C, split="test", selected=True,
+                                 converged=bool(model.n_iter_.max() < model.max_iter),
+                                 **score(labels[test], predicted, test_classes)))
     return valid_scores, predicted
 
 
