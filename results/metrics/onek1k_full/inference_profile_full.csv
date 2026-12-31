@@ -1,3 +1,0 @@
-checkpoint,slurm_job_id,cells,shards,maximum_chunk_rows,job_elapsed_seconds,inference_seconds,read_seconds,write_seconds,max_python_rss_kib,max_torch_gpu_allocated_mib
-scGPT_CP,8730688,1213834,49,25000,2941,2442.869,98.408,88.099,5460188,509.8
-scGPT whole-human,8730689,1213834,49,25000,2943,2445.608,100.607,87.875,5473504,509.8

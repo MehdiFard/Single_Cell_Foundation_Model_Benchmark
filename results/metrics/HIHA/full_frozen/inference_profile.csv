@@ -1,0 +1,3 @@
+checkpoint,cells,shards,max_chunk_rows,job_elapsed_seconds,inference_seconds,read_seconds,write_seconds,max_python_rss_kib,max_torch_gpu_allocated_mib
+scGPT_CP,1821725,73,25000,4405,3673.27,138.989,131.021,4625872,509.6
+scGPT whole-human,1821725,73,25000,4405,3675.698,139.357,131.133,4621844,509.6

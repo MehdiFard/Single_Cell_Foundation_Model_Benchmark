@@ -51,6 +51,8 @@ def assemble(source: ad.AnnData, paths: list[Path], output: Path) -> None:
                elapsed_seconds=sum(entry[4] for entry in entries),
                shard_row_starts=[entry[0] for entry in entries],
                shard_row_stops=[entry[1] for entry in entries], shard_seeds=[entry[3] for entry in entries])
+    if len(entries) == 1:
+        run["seed"] = entries[0][3]
     metadata = ad.AnnData(obs=source.obs.copy(), var=dimensions, uns={"scgpt_inference": run})
     metadata.strings_to_categoricals()
     with h5py.File(output, "x") as stream:

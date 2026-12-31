@@ -1,0 +1,7 @@
+stage,mode,cells,chunk_rows,step_count,allocated_cpus,sum_step_elapsed_s,fit_or_inference_s,max_rss_slurm_kib,max_rss_python_kib,max_gpumem_slurm_mib,max_gpu_allocated_torch_mib
+scgpt_cp,historical_eager,50000,50000,1,4,110,97.7,9232628,,1164,
+filtered_pca,pilot_full_svd,50000,50000,1,4,17,7.428,2410372,2535324,,
+filtered_pca,pilot_backed,50000,10000,1,4,21,7.142,1404792,1521656,,
+filtered_pca,pilot_backed,50000,25000,1,4,20,6.944,1564272,1680100,,
+scgpt_cp,pilot_backed,50000,10000,5,4,150,110.508,3113380,2852008,1426,509.6
+scgpt_cp,pilot_backed,50000,25000,2,4,119,100.534,5430560,5160060,1164,509.6

@@ -1,7 +1,14 @@
 /.vscode/
+/.aws/
+/.codex/
+/.agents/
+/.local/
 /data/
 /models/
 /develop.sh
+/config/*_lab.yaml
+/config/*_lab.yml
+/inspection.ipynb
 
 
 # Keep the directory layout while excluding dataset and checkpoint contents.
@@ -15,7 +22,18 @@
 !/models/**/.gitkeep
 
 # Keep the log directory available for SLURM output.
-/logs/*
-!/logs/.gitkeep
+/logs/**
+!/logs/**/
+!/logs/**/.gitkeep
 
 __pycache__/
+
+# Generated Snakemake state and isolated analysis runs.
+/.snakemake/
+/workflow_runs/
+
+# Raw scheduler records carry site-specific identifiers.
+/results/**/submitted_jobs.csv
+/results/**/job_retries.csv
+/results/**/resource_steps*.csv
+/results/**/slurm_accounting.csv

@@ -26,6 +26,6 @@ Token cache,data/processed/HIHA/fine_tuning/full/tokens/validation/lengths.npy,7
 Token cache,data/processed/HIHA/fine_tuning/full/tokens/validation/rows.npy,2873592,0.002676241099834442,2883584,False
 Token cache,data/processed/HIHA/fine_tuning/full/tokens/validation/values.npy,431019728,0.40141840279102325,431030272,False
 Original pretrained checkpoint,models/scGPT_whole_human/best_model.pt,205385258,0.1912799272686243,205389824,False
-Reused 10-donor PCA,data/processed/HIHA/full/learning_sensitivity/pca_10.npy,3730892928,3.474664807319641,2069954560,False
-Reused 10-donor PCA,data/processed/HIHA/full/learning_sensitivity/pca_10_fit.npz,8305970,0.007735537365078926,8306688,False
-Reused frozen embeddings (full HIHA),data/processed/HIHA/full/whole-human.h5ad,3604478258,3.356931971386075,3604480000,False
+Reused 10-donor PCA,data/processed/HIHA/full_frozen/learning_sensitivity/pca_10.npy,3730892928,3.474664807319641,2069954560,False
+Reused 10-donor PCA,data/processed/HIHA/full_frozen/learning_sensitivity/pca_10_fit.npz,8305970,0.007735537365078926,8306688,False
+Reused frozen embeddings (full HIHA),data/processed/HIHA/full_frozen/whole-human.h5ad,3604478258,3.356931971386075,3604480000,False

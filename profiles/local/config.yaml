@@ -1,0 +1,7 @@
+executor: local
+cores: 4
+rerun-incomplete: true
+latency-wait: 30
+printshellcmds: true
+resources:
+  gpu: 1

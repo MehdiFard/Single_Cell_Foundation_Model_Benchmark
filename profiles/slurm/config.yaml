@@ -1,0 +1,9 @@
+executor: slurm
+jobs: 6
+rerun-incomplete: true
+latency-wait: 60
+printshellcmds: true
+slurm-keep-successful-logs: true
+slurm-delete-logfiles-older-than: 0
+resources:
+  gpu: 1

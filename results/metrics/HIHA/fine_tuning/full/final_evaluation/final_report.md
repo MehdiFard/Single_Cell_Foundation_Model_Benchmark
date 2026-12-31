@@ -27,7 +27,7 @@ The three extraction tasks used one A100 each and finished in 9.22 wall minutes 
 
 The selected checkpoint takes 0.57 GiB including optimizer state. All five checkpoints occupy 2.84 GiB. The three fine-tuned embedding files occupy 1.72 GiB. The resource table keeps the reused 10-donor PCA build and the original full-cohort frozen embedding build separate from the three CPU probes.
 
-[Measured stages](resource_stages.csv) · [Per-epoch timing](epoch_resources.csv) · [File sizes](storage.csv) · [SLURM accounting](slurm_accounting.csv)
+[Measured stages](resource_stages.csv) · [Per-epoch timing](epoch_resources.csv) · [File sizes](storage.csv)
 
 ## Cell-type performance
 

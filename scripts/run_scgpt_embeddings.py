@@ -15,14 +15,14 @@ from scgpt import __version__ as scgpt_version
 from scgpt.tasks import embed_data
 from scgpt.utils import set_seed
 
-from onek1k_csr import CSRRows
+from scripts.onek1k_csr import CSRRows
 
 
 def main() -> None:
     # Set the inputs and inference settings. The sequence budget includes the cell-summary token.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--h5ad", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_counts.h5ad")
+        "--h5ad", type=Path, default=Path("data/processed/onek1k/smoke_test/onek1k_smoke_counts.h5ad")
     )
     parser.add_argument("--model-dir", type=Path, default=Path("models/scGPT_CP"))
     parser.add_argument("--output", type=Path)
@@ -46,7 +46,7 @@ def main() -> None:
         or args.row_stop <= args.row_start or args.limit is not None or args.output is None
     ):
         parser.error("Supply --row-start, --row-stop and --output together, with 0 <= start < stop.")
-    output = args.output or Path("data/processed/smoke_test/onek1k_smoke_scgpt.h5ad")
+    output = args.output or Path("data/processed/onek1k/smoke_test/onek1k_smoke_scgpt.h5ad")
     if output.exists() or output.is_symlink():
         raise FileExistsError(f"{output} already exists. Choose a new --output path.")
 

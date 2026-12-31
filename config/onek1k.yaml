@@ -1,0 +1,16 @@
+onek1k:
+  raw: data/raw/onek1k/eQTLAutoimmune.h5ad
+  metadata: data/raw/onek1k/metadata.csv
+  label: cell_type_2
+  # Fixed design input. Only donor IDs are read from the historical manifest.
+  prior_donor_manifest: data/splits/onek1k/onek1k_smoke_test.csv
+  prior_donor_count: 9
+  benchmark_donors: [100, 50, 50]
+  benchmark_cells_per_donor: 250
+  full_donors: {train: 491, validation: 245, test: 245}
+  full_cells: {train: 608137, validation: 295571, test: 310126}
+  full_learning_budgets: [10, 25, 50, 100]
+  benchmark_learning_budgets: [10, 25, 50]
+  learning_draws: 5
+  sensitivity_minimums: [0, 25, 250]
+  pca_chunk_rows: 10000

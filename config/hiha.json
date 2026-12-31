@@ -3,6 +3,7 @@
   "processed": "data/processed/HIHA",
   "metrics": "results/metrics/HIHA",
   "figures": "results/figures/HIHA",
+  "full_run": "full_frozen",
   "donor_column": "subject.subjectGuid",
   "batch_column": "batch_id",
   "levels": ["AIFI_L1", "AIFI_L2", "AIFI_L3"],

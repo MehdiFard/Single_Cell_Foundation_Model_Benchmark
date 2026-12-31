@@ -72,10 +72,10 @@ def main() -> None:
     # Read the count H5AD and set the baseline dimensions. Defaults are 2,000 genes and 50 PCs.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--h5ad", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_counts.h5ad")
+        "--h5ad", type=Path, default=Path("data/processed/onek1k/smoke_test/onek1k_smoke_counts.h5ad")
     )
     parser.add_argument(
-        "--output", type=Path, default=Path("data/processed/smoke_test/onek1k_smoke_pca.h5ad")
+        "--output", type=Path, default=Path("data/processed/onek1k/smoke_test/onek1k_smoke_pca.h5ad")
     )
     parser.add_argument("--n-hvg", type=int, default=2000)
     parser.add_argument("--n-components", type=int, default=50)

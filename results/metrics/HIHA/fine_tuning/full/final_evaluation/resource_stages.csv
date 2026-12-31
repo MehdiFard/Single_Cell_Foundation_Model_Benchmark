@@ -1,12 +1,12 @@
-stage,job_id,cells,gpus,gpu_model,allocated_cpus,job_wall_seconds,application_seconds,application_timing_scope,python_peak_rss_gib,slurm_step_peak_rss_gib,torch_peak_allocated_mib,torch_peak_reserved_mib,slurm_peak_gpu_mib
-token cache,8742620,900282,0,,4,301,294.162223091349,"Backed reads, tokenization and cache writes",4.070014953613281,3.985210418701172,,,
-supervised fine-tuning,8742621,174141,1,NVIDIA A100-SXM4-80GB,8,7964,7955.242424763739,Five training and validation passes with checkpoint writes,1.5305900573730469,3.477191925048828,7987.26416015625,8662.0,9180.0
-Fine-tuned extraction · train,8742628_0,174141,1,NVIDIA A100-SXM4-80GB,6,269,259.5070080123842,"Forward with CLS and head, normalization, transfer, and output writes",1.45623779296875,1.8880882263183594,1142.09814453125,1644.0,2154.0
-Fine-tuned extraction · validation,8742628_1,359183,1,NVIDIA A100-SXM4-80GB,6,542,532.2341749370098,"Forward with CLS and head, normalization, transfer, and output writes",1.8104324340820312,2.251689910888672,1142.09814453125,1644.0,2154.0
-Fine-tuned extraction · test,8742628_2,366958,1,NVIDIA A100-SXM4-80GB,6,553,543.7159667909145,"Forward with CLS and head, normalization, transfer, and output writes",1.8274383544921875,3.542388916015625,1142.09814453125,1644.0,2154.0
-Reused 10-donor PCA build,8741921,900282,0,,8,140,,SLURM wall covers PCA fitting and selective projection. No separate application timing.,,2.7910919189453125,,,
-Reused full-cohort frozen scGPT,8734463,1821725,1,NVIDIA A100-SXM4-80GB,4,4405,3675.698,Sum of original embed_data calls across shards,4.407733917236328,4.649501800537109,509.6,,1164.0
-Reused frozen embedding assembly,8734467,1821725,0,,4,292,,SLURM wall for assembling frozen shards. No separate application timing.,,1.0453338623046875,,,
-pca linear probe,8742623_0,900282,0,,8,148,142.46312040276825,"Read, scale, select C, and score test predictions",4.920997619628906,3.2395362854003906,,,
-frozen linear probe,8742623_1,900282,0,,8,1082,1076.567254371941,"Read, scale, select C, and score test predictions",3.5806617736816406,3.49560546875,,,
-tuned linear probe,8742624_2,900282,0,,8,292,286.8403682168573,"Read, scale, select C, and score test predictions",4.921348571777344,4.842220306396484,,,
+stage,cells,gpus,gpu_model,allocated_cpus,job_wall_seconds,application_seconds,application_timing_scope,python_peak_rss_gib,slurm_step_peak_rss_gib,torch_peak_allocated_mib,torch_peak_reserved_mib,slurm_peak_gpu_mib
+token cache,900282,0,,4,301,294.162223091349,"Backed reads, tokenization and cache writes",4.070014953613281,3.985210418701172,,,
+supervised fine-tuning,174141,1,NVIDIA A100-SXM4-80GB,8,7964,7955.242424763739,Five training and validation passes with checkpoint writes,1.5305900573730469,3.477191925048828,7987.26416015625,8662.0,9180.0
+Fine-tuned extraction · train,174141,1,NVIDIA A100-SXM4-80GB,6,269,259.5070080123842,"Forward with CLS and head, normalization, transfer, and output writes",1.45623779296875,1.8880882263183594,1142.09814453125,1644.0,2154.0
+Fine-tuned extraction · validation,359183,1,NVIDIA A100-SXM4-80GB,6,542,532.2341749370098,"Forward with CLS and head, normalization, transfer, and output writes",1.8104324340820312,2.251689910888672,1142.09814453125,1644.0,2154.0
+Fine-tuned extraction · test,366958,1,NVIDIA A100-SXM4-80GB,6,553,543.7159667909145,"Forward with CLS and head, normalization, transfer, and output writes",1.8274383544921875,3.542388916015625,1142.09814453125,1644.0,2154.0
+Reused 10-donor PCA build,900282,0,,8,140,,SLURM wall covers PCA fitting and selective projection. No separate application timing.,,2.7910919189453125,,,
+Reused full-cohort frozen scGPT,1821725,1,NVIDIA A100-SXM4-80GB,4,4405,3675.698,Sum of original embed_data calls across shards,4.407733917236328,4.649501800537109,509.6,,1164.0
+Reused frozen embedding assembly,1821725,0,,4,292,,SLURM wall for assembling frozen shards. No separate application timing.,,1.0453338623046875,,,
+pca linear probe,900282,0,,8,148,142.46312040276825,"Read, scale, select C, and score test predictions",4.920997619628906,3.2395362854003906,,,
+frozen linear probe,900282,0,,8,1082,1076.567254371941,"Read, scale, select C, and score test predictions",3.5806617736816406,3.49560546875,,,
+tuned linear probe,900282,0,,8,292,286.8403682168573,"Read, scale, select C, and score test predictions",4.921348571777344,4.842220306396484,,,

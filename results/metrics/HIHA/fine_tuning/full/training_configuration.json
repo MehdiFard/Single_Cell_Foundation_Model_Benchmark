@@ -23,8 +23,6 @@
     "smoke_validation_cells": 2048
   },
   "checkpoint_args": {
-    "data_source": "/scratch/ssd004/datasets/cellxgene/scb_strict/human",
-    "save_dir": "/scratch/ssd004/datasets/cellxgene/save/cellxgene_census_human-May23-08-36-2023",
     "load_model": null,
     "n_hvg": null,
     "valid_size_or_ratio": 0.003,
@@ -43,7 +41,6 @@
       0.75
     ],
     "trunc_by_sample": true,
-    "vocab_path": "/scratch/ssd004/datasets/cellxgene/scFormer/scformer/tokenizer/default_census_vocab.json",
     "rank": 0,
     "batch_size": 32,
     "eval_batch_size": 64,

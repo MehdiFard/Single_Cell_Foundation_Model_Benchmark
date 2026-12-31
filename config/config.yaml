@@ -1,0 +1,38 @@
+# Run names are separate from the archived benchmark directories under data/ and results/.
+dataset: HIHA
+mode: full
+run_name: default
+work_root: workflow_runs
+analysis_env: scfm-benchmark
+seed: 2026
+bootstrap_draws: 2000
+hvg_flavor: seurat
+pca_dimensions: [25, 50, 100, 256, 512]
+n_hvg: 2000
+detection_fraction: 0.01
+probe_class_weight: balanced
+probe_c: [0.01, 0.1, 1, 10, 100]
+checkpoints:
+  cp: models/scGPT_CP
+  whole-human: models/scGPT_whole_human
+frozen:
+  device: cuda
+  shard_rows: 25000
+  batch_size: 16
+  max_length: 1200
+partitions:
+  cpu: null
+  gpu: null
+slurm_account: null
+gpu_model: null
+resources:
+  small: {threads: 2, mem_mb: 8192, runtime: 30}
+  prepare: {threads: 4, mem_mb: 16384, runtime: 90}
+  pca: {threads: 4, mem_mb: 32768, runtime: 120}
+  frozen: {threads: 4, mem_mb: 16384, runtime: 30, gpu: 1}
+  probe: {threads: 8, mem_mb: 49152, runtime: 240}
+  learning: {threads: 8, mem_mb: 49152, runtime: 1440}
+  sensitivity: {threads: 8, mem_mb: 49152, runtime: 720}
+  train: {threads: 8, mem_mb: 40960, runtime: 300, gpu: 1}
+  extract: {threads: 6, mem_mb: 24576, runtime: 60, gpu: 1}
+  plots: {threads: 4, mem_mb: 12288, runtime: 90}

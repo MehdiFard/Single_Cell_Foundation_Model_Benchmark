@@ -1,0 +1,13 @@
+stage,steps,allocated_cpus,job_elapsed_seconds,step_elapsed_seconds,peak_host_rss_kib,peak_gpu_memory_mib
+counts,1,4,85,84,955076,
+pca,2,4,299,298,11073176,
+scgpt_cp,49,4,2941,2940,5708864,1388
+scgpt_whole,49,4,2943,2941,5727500,1388
+assemble_cp,1,4,195,195,1143768,
+assemble_whole,1,4,195,195,1143988,
+probe_pca,1,8,880,879,6990588,
+probe_cp,1,8,2050,2049,4748404,
+probe_whole,1,8,2193,2193,4745968,
+summarize,1,8,75,75,1306040,
+plots,1,4,10,10,779540,
+umap,1,4,207,207,2123984,

@@ -1,6 +1,20 @@
-# HIHA and scGPT pretraining provenance
+# OneK1K, HIHA and scGPT pretraining provenance
+
+## scGPT pretraining sources
 
 The scGPT paper identifies the May 15, 2023 CELLxGENE Census release as the source for whole-human pretraining. The project repository records the continual-pretraining tutorial on December 26, 2023. Its documentation describes scGPT_CP as starting from whole-human and continuing training with Tabula Sapiens cell labels. [scGPT paper](https://www.nature.com/articles/s41592-024-02201-0) · [Repository history](https://github.com/bowang-lab/scGPT/commits) · [scGPT_CP documentation](https://github.com/bowang-lab/scGPT/tree/main/tutorials/zero-shot)
+
+**Census release date.** The sources disagree on the exact release. The paper's data availability statement cites May 15, 2023, while the repository's download configuration and README specify `2023-05-08`. In issue #233, an scGPT author stated that the repository version may be more accurate, that a May 8 release existed at training time but was later withdrawn, and that the May 15 long-term release was assumed to contain likely the same data. The May 8 release is no longer in the public Census bucket (checked December 31, 2026), so this could not be verified. [Repository configuration](https://github.com/bowang-lab/scGPT/blob/main/data/cellxgene/data_config.py) · [Issue #233](https://github.com/bowang-lab/scGPT/issues/233)
+
+**Cell counts.** Issue #239 reports that the approximately 33 million normal cells described in the paper do not match the May 15 release: users counted about 22 million normal cells after removing duplicates and about 37 million without that filter. An author confirmed that duplicates were not filtered. The issue was still open when checked, and the remaining difference is unexplained. The exact pretraining cells therefore cannot be reconstructed from these public sources. [Issue #239](https://github.com/bowang-lab/scGPT/issues/239)
+
+## OneK1K
+
+**Availability in CELLxGENE is established.** OneK1K was published there on April 8, 2022, before both candidate Census releases, as dataset `3faad104-2ab8-4434-816d-474d8d2641db`. The current entry lists 1,248,980 cells from 981 donors, and the dataset's source file is present in the May 15, 2023 release. Its current metadata (human blood, disease `normal`, suspension type `cell`) also match the blood query in scGPT's download configuration. [CELLxGENE collection](https://cellxgene.cziscience.com/collections/dde06e0f-ab3b-46be-96a2-a8082383c4a1) · [May 15, 2023 file listing](https://cellxgene-census-public-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&prefix=cell-census/2023-05-15/h5ads/3faad104)
+
+**Inclusion in scGPT pretraining is not confirmed.** This review did not locate a published list of pretraining datasets or cells, the May 8 release could not be inspected, and the metadata check used the current entry rather than the 2023 version. We describe OneK1K as having **potential overlap** with the whole-human pretraining data. The same caveat extends to scGPT_CP, which was initialized from whole-human.
+
+## HIHA
 
 The September 14, 2024 public preprint already described the 108-donor atlas and linked the HISE atlas resource. The Allen Institute announced the atlas release on September 19, 2024. The atlas has its own HISE DOI and a later October 17, 2025 Zenodo version. The preprint is the earliest public documentation of this atlas located in this review. [September 2024 preprint](https://www.biorxiv.org/content/10.1101/2024.09.10.612119v1.full) · [Allen release announcement](https://alleninstitute.org/news/allen-institute-for-immunology-unveils-landmark-human-immune-health-atlas) · [HISE atlas](https://doi.org/10.57785/e9e1-wh09) · [Zenodo release](https://zenodo.org/records/17378817)
 

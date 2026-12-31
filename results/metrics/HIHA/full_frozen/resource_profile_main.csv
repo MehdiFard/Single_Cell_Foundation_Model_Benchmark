@@ -1,0 +1,12 @@
+stage,job_elapsed_seconds,alloc_cpus,steps,step_elapsed_seconds,max_rss_kib,max_gpu_mib
+pca,535,4,2,534,1787648,
+cp,4405,4,73,4401,4879176,1164
+whole,4405,4,73,4399,4875356,1164
+probe_pca,4598,8,1,4597,29312932,
+assemble_cp,296,4,1,296,1096004,
+probe_cp,4330,8,1,4330,17150720,
+assemble_whole,292,4,1,292,1096112,
+probe_whole,4845,8,1,4845,17150232,
+summary,133,4,1,132,1791872,
+plots,15,4,1,15,1003816,
+umap,189,4,1,189,2349312,

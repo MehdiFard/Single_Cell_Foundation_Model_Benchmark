@@ -1,168 +1,191 @@
-# Single Cell Foundation Model Benchmark
+# Benchmarking and Fine-Tuning Single-Cell Foundation Models
 
-This project compares PCA with frozen embeddings from **scGPT whole-human** and **scGPT_CP** for cell-type classification on human PBMCs from OneK1K. Identical classifiers are fitted on training donors and tuned on validation donors. [OneK1K study](https://onek1k.org/publications) · [scGPT zero-shot tutorial](https://github.com/bowang-lab/scGPT/tree/main/tutorials/zero-shot)
+This project evaluates whether a pretrained single-cell foundation model improves immune cell-type classification over a conventional PCA baseline. It compares [scGPT](https://www.nature.com/articles/s41592-024-02201-0) (single-cell Generative Pretrained Transformer) with PCA on about 3 million human blood cells from two cohorts, OneK1K and the Human Immune Health Atlas (HIHA). Test donors were excluded from all downstream model fitting, fine-tuning and model selection. This does not guarantee their absence from scGPT's original pretraining corpus (see [Limitations](#limitations)).
 
-## 200-donor benchmark
+**Although optimized PCA generally outperformed frozen scGPT representations across the two cohorts, supervised fine-tuning on only 10 donors substantially improved scGPT's predictive performance, enabling it to surpass PCA in classifying 71 immune cell types.**
 
-The 200-donor benchmark contains 50,000 labeled cells, with 250 cells per donor. The train, validation, and test splits contain 100, 50, and 50 donors, respectively. Donors from the smoke test are excluded. The five candidate PCA sizes are 25, 50, 100, 256, and 512, all from one full-SVD fit on training donors. Validation macro-F1 selects the PCA size and regularization. Both checkpoints produce 512-dimensional embeddings. The UMAP figures project all test cells into layouts fitted on the same seeded sample of 8,000 training cells.
+## Main findings
 
-- [Benchmark scores](results/metrics/benchmark_200_donors/classifier_scores.csv), [per-class scores](results/metrics/benchmark_200_donors/per_class_scores.csv), and [paired test-donor bootstrap intervals](results/metrics/benchmark_200_donors/paired_macro_f1.csv)
-- [PCA sweep and checkpoint comparison](results/figures/benchmark_200_donors/pca_checkpoint_comparison.png), [per-class F1](results/figures/benchmark_200_donors/per_class_f1.png), [confusion matrices](results/figures/benchmark_200_donors/confusion_matrices.png), and [UMAPs](results/figures/benchmark_200_donors/representation_umaps.png)
+1. **Optimized PCA generally outperformed frozen scGPT in both cohorts.** Pooled macro-F1 was 0.842 vs 0.818 for the better checkpoint on OneK1K. PCA also led at HIHA levels L2 and L3, while the L1 comparison was inconclusive.
+2. **The gap widened with annotation detail.** On HIHA, PCA's lead in pooled macro-F1 increased from 1.5 percentage points (pp) with 9 cell types to 5.5 pp with 71.
+3. **Preprocessing and class weighting substantially influenced performance.** A 1% gene detection threshold raised PCA macro-F1 from 0.803 to 0.820 in a 200-donor analysis. On HIHA L2, removing class weights changed the effect of adding training donors from −1.30 to +2.32 pp for PCA.
+4. **Supervised fine-tuning enabled scGPT to outperform PCA.** With 71 cell types and 10 training donors, pooled macro-F1 was 0.712 for fine-tuned scGPT embeddings, 0.660 for PCA and 0.609 for frozen scGPT.
+5. **PCA required substantially less compute.** Building the HIHA representation took about 9 minutes on CPU, compared with 78 minutes per frozen scGPT checkpoint, mostly on an A100 GPU.
 
-### PCA variance audit
+## Study design
 
-PCA centers the log-normalized values for 2,000 training-selected genes. Gene variances retain their original scales. The 512 retained components explain 98.64% of the total variance across those 2,000 input columns. The 100 genes with the largest variances account for 65.7% of that total, and the median selected gene is detected in 9 of 25,000 training cells. Scaling the same genes to unit variance lowers the 512-PC share to 43.08%. The original benchmark classifications use the centered-only PCA. [Audit script](scripts/audit_pca_variance.py) · [Revised scree plots](results/figures/benchmark_200_donors/pca_variance_audit.png) · [Variance by PC](results/metrics/benchmark_200_donors/pca_variance_audit.csv)
+| | OneK1K | HIHA |
+|---|---:|---:|
+| Labeled cells | 1,213,834 | 1,821,725 |
+| Donors | 981 | 108 |
+| Train / validation / test donors | 491 / 245 / 245 | 64 / 22 / 22 |
+| Cell types | 14 | 9, 29 or 71 (levels L1, L2, L3) |
 
-### HVG detection and scaling sensitivity
+Three 512-dimensional representations were compared:
 
-The original benchmark ranks genes with Scanpy's Seurat dispersion method on library-normalized, log-transformed training counts. The ranking applies no minimum detection count. In the original set, 1,296 of the 2,000 genes are detected in fewer than 25 training cells and 282 are detected in one cell. The 1,296 genes contribute 0.73% of the centered input variance. [Top 100 variance contributors](results/metrics/benchmark_200_donors/hvg_top_100_by_variance.csv) · [All 2,000 selected genes](results/metrics/benchmark_200_donors/hvg_variance_ranking.csv)
+- **PCA:** fitted on training donors only, using 2,000 highly variable genes selected from those detected in at least 1% of training cells
+- **scGPT whole-human:** embeddings from the general human checkpoint, with frozen weights
+- **scGPT_CP:** embeddings from the continually pretrained checkpoint, with frozen weights
 
-The sensitivity comparison holds the donor split and 512-PC dimension fixed. A is the original PCA. B adds training-gene scaling to the original gene set. C and D rerank eligible training genes after applying a 0.1% or 1% detection cutoff, then fit centered or centered-and-scaled PCA, respectively. Every new classifier uses the original regularization grid and selects its regularization by validation macro-F1. [Configuration scores](results/metrics/benchmark_200_donors/pca_hvg_sensitivity/configuration_scores.csv) · [Per-class scores](results/metrics/benchmark_200_donors/pca_hvg_sensitivity/per_class_scores.csv)
+**Classification.** A class-balanced logistic regression was trained on each representation. Regularization was selected by macro-F1 on the validation donors.
 
-Validation macro-F1 selected centered PCA with the 1% cutoff. It reached 0.8196 test macro-F1, compared with 0.8026 for A. The centered 0.1% cutoff reached 0.8195 on the same test donors. Gene scaling lowered both validation and test macro-F1 in each matched comparison.
+**Evaluation.** The primary metric is macro-F1, which weights all cell types equally regardless of abundance. It is reported in two forms:
 
-### Training-donor learning curve
+- **Pooled-cell macro-F1** is computed once from all test cells combined. It is the default in this README.
+- **Donor-averaged macro-F1** is computed within each test donor, over the cell types present in that donor, and then averaged with equal weight per donor.
 
-Five seeded donor orders define nested training subsets of 10, 25, and 50 donors. Each draw refits the variable gene set, the 512-PC decomposition, and the three classifiers. The curve uses the original PCA configuration A. All fits reuse the original validation and test donors and the existing scGPT embeddings. The 100-donor endpoint comes from the full benchmark. The shading shows one standard deviation across the five training draws. [Learning curve](results/figures/benchmark_200_donors/donor_learning_curve.png) · [Summary scores](results/metrics/benchmark_200_donors/learning_curve/summary.csv)
+**Uncertainty.** The 95% confidence intervals (CIs) come from 2,000 paired bootstrap resamples of the test donors. They quantify test-donor variability conditional on the fitted models, not variability between independent training runs.
 
-The filtered learning curve uses the same five donor orders. It applies the 1% detection threshold within each training subset, then refits HVG selection, centered PCA, and the classifier. The minimum detection counts are 25, 63, and 125 for the 10-, 25-, and 50-donor subsets. The 100-donor PCA result comes from the 1% sensitivity fit. Both scGPT curves reuse their original scores. [Filtered learning curve](results/figures/benchmark_200_donors/donor_learning_curve_hvg_1pct.png) · [Filtered curve scores](results/metrics/benchmark_200_donors/learning_curve_hvg_1pct/summary.csv)
+**Learning curves.** Classifiers were retrained on five random draws of donors at each training size. Gene selection and PCA were refitted for every draw, and the validation and test donors were held fixed.
 
-### Reproduce the benchmark
+## Results
 
-From the project root, place or symlink the OneK1K count matrix and its aligned `cell_type_2` annotations at `data/raw/eQTLAutoimmune.h5ad` and `data/raw/metadata.csv`. [Public OneK1K expression data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE196735)
+### Frozen scGPT vs PCA
+
+| Dataset | Cell types | PCA | scGPT whole-human | scGPT_CP |
+|---|---:|---:|---:|---:|
+| OneK1K | 14 | **0.842** | 0.818 | 0.810 |
+| HIHA L1 | 9 | **0.945** | 0.929 | 0.929 |
+| HIHA L2 | 29 | **0.853** | 0.822 | 0.807 |
+| HIHA L3 | 71 | **0.674** | 0.618 | 0.601 |
+
+*Pooled-cell test macro-F1. Higher is better.*
+
+PCA's lead over scGPT whole-human, in percentage points with 95% CIs, was:
+
+| Dataset | Pooled-cell macro-F1 | Donor-averaged macro-F1 |
+|---|---:|---:|
+| OneK1K | +2.3 (2.1 to 2.5) | +2.6 (2.3 to 2.8) |
+| HIHA L1 | +1.5 (−0.1 to 2.3) | −0.8 (−2.3 to 0.5) |
+| HIHA L2 | +3.1 (2.7 to 3.5) | +3.2 (2.7 to 3.7) |
+| HIHA L3 | +5.5 (4.9 to 6.2) | +5.6 (4.9 to 6.3) |
+
+At HIHA L1, both intervals include zero and the direction depends on the aggregation method, so neither method was clearly better.
+
+![Macro-F1 on HIHA at three levels of label detail](results/figures/HIHA/full_frozen/annotation_resolution_comparison.png)
+
+Frozen scGPT showed no advantage at the smaller donor budgets evaluated. On OneK1K, PCA had the higher mean pooled macro-F1 at every budget, from 10 donors (0.814 vs 0.802 for whole-human) to all 491 (0.842 vs 0.818). Budgets below 10 donors were not tested. See the [OneK1K learning curve](results/figures/onek1k/full/donor_learning_curve.png).
+
+### Effect of the number of principal components
+
+PCA was evaluated with 25, 50, 100, 256 and 512 components, all taken from the same fit. Test macro-F1 increased at every step in both cohorts and at all three HIHA levels, and 512 components were selected on the validation donors in every case.
+
+With 71 cell types, macro-F1 rose from 0.557 with 25 components to 0.674 with 512. PCA exceeded both frozen scGPT checkpoints from 100 components onward on OneK1K and HIHA L3, and from 256 onward on HIHA L1 and L2. The comparison is therefore sensitive to PCA dimensionality: a baseline limited to 50 components would have favored frozen scGPT whole-human on every task. See the comparisons for [OneK1K](results/figures/onek1k/full/pca_checkpoint_comparison.png) and [HIHA L3](results/figures/HIHA/full_frozen/AIFI_L3/pca_checkpoint_comparison.png).
+
+### Sensitivity to preprocessing and class weighting
+
+**Gene filtering and standardization.** In the OneK1K 200-donor analysis, restricting gene selection to genes detected in at least 1% of training cells raised PCA macro-F1 from 0.803 to 0.820. Without the filter, scGPT whole-human scored slightly higher than PCA (0.812), although the 95% CI for the difference included zero. Standardizing genes to unit variance lowered macro-F1 in every matched comparison, by 2.8 to 2.9 pp. See the [configuration scores](results/metrics/onek1k/benchmark_200_donors/pca_hvg_sensitivity/configuration_scores.csv).
+
+**Class weighting.** On HIHA L1 and L2, macro-F1 unexpectedly declined as training donors were added, even though balanced accuracy generally improved. For PCA at L2, mean macro-F1 fell from 0.868 with 10 donors to 0.853 with 64, while balanced accuracy rose from 91.9% to 93.5%. A follow-up analysis refitted the classifiers with and without class weights:
+
+| HIHA L2 representation | Balanced weights | Unweighted |
+|---|---:|---:|
+| PCA | −1.30 pp | +2.32 pp |
+| Frozen scGPT | −0.65 pp | +2.11 pp |
+
+*Change in pooled test macro-F1 from 10 to 64 training donors, in one predetermined 10-donor draw. Frozen scGPT is the whole-human checkpoint.*
+
+Among the factors tested in this draw, class weighting was the strongest explanation. Extending the regularization grid or scaling regularization with sample size did not remove the decline.
+
+![Effect of class weighting on HIHA L2 macro-F1 and on precision and recall for proliferating NK cells](results/figures/HIHA/full_frozen/learning_sensitivity/class_weighting_effect.png)
+
+*Class-weighting sensitivity at HIHA L2, comparing one predetermined 10-donor training draw with the full 64-donor training set, using fixed validation and test donors. (A, B) Pooled test macro-F1 for PCA and frozen scGPT whole-human. Changes are calculated from unrounded values. (C) Precision and recall for proliferating NK cells, with arrows pointing from 10 to 64 donors.*
+
+The decline reflects a precision-recall trade-off in rare populations. With balanced weights, PCA recall for proliferating NK cells rose from 76.1% to 86.7% between 10 and 64 donors, but precision fell from 52.3% to 26.8%. Balanced accuracy rewards the added recall, whereas F1 also penalizes the false positives. At L2, removing class weights also increased PCA macro-F1 from 0.853 to 0.903 with 64 training donors, although balanced accuracy decreased from 93.5% to 89.4%. PCA remained ahead of frozen scGPT under both weighting schemes. This is an exploratory result and does not show that unweighted classification is universally preferable, so balanced weighting remains the primary benchmark protocol. See the [sensitivity report](results/metrics/HIHA/full_frozen/learning_sensitivity/run_report.md).
+
+### Supervised fine-tuning
+
+The whole-human checkpoint was fine-tuned end to end on 10 HIHA donors (174,141 cells) with the 71 L3 labels. All 50.8 million model parameters were trainable, using a class-weighted loss for up to five epochs. The final checkpoint was selected by validation macro-F1. PCA and frozen scGPT were evaluated using the same 10 training donors.
+
+The fine-tuned model was assessed in two ways: with a logistic regression probe on its embeddings, matching the protocol for PCA and frozen scGPT, and with its own end-to-end classification head.
+
+| Method | Pooled macro-F1 | Accuracy | Balanced accuracy |
+|---|---:|---:|---:|
+| PCA | 0.660 | 75.5% | 73.7% |
+| Frozen scGPT | 0.609 | 71.0% | 69.4% |
+| Fine-tuned scGPT, embedding probe | **0.712** | **79.9%** | 76.6% |
+| Fine-tuned scGPT, end-to-end head | 0.692 | 75.4% | **78.6%** |
+
+The probe had the higher macro-F1 and accuracy, and the head had the higher balanced accuracy. The results below refer to the embedding probe.
+
+**The improvement was consistent across donors.** Fine-tuned embeddings outperformed PCA in 21 of 22 test donors and frozen scGPT in all 22.
+
+| Fine-tuned embedding probe vs | Pooled-cell gain, pp (95% CI) | Donor-averaged gain, pp (95% CI) |
+|---|---:|---:|
+| PCA | +5.2 (4.4 to 6.0) | +5.2 (4.1 to 6.1) |
+| Frozen scGPT | +10.3 (9.7 to 11.0) | +10.1 (9.2 to 10.9) |
+
+The pooled macro-F1 (0.712) also exceeded that of PCA trained on all 64 donors (0.674).
+
+Of the 366,958 test cells, the fine-tuned embeddings correctly classified 293,108, compared with 260,700 for frozen scGPT and 276,936 for PCA. This corresponds to 32,408 more correct classifications than frozen scGPT and 16,172 more than PCA.
+
+![Per-donor gains from fine-tuning](results/figures/HIHA/fine_tuning/full/final_evaluation/donor_differences.png)
+
+*Each point is one test donor. Diamonds and bars show donor-averaged differences with 95% CIs.*
+
+**Gains varied by cell type.** Compared with PCA, pooled F1 improved for 60 of 71 cell types. The largest gain was in C1Q+ CD16 monocytes (+32.1 points), and the largest decline was in ASDCs (−10.9 points), a rare population with 108 test cells.
+
+![Largest changes in F1 by cell type after fine-tuning](results/figures/HIHA/fine_tuning/full/final_evaluation/largest_f1_changes.png)
+
+*Numbers in parentheses are test cells per type.*
+
+Proliferating NK cells (699 test cells) illustrate the improvement. Compared with PCA, precision increased from 53.9% to 74.9% and recall from 74.8% to 83.8%, indicating fewer false positives and fewer missed cells.
+
+### Computational cost
+
+| Dataset | Representation | Build time | Hardware |
+|---|---|---:|---|
+| OneK1K | PCA | 5 min | CPU |
+| OneK1K | Frozen scGPT, per checkpoint | 52 min | A100 GPU, then CPU assembly |
+| HIHA | PCA | 9 min | CPU |
+| HIHA | Frozen scGPT, per checkpoint | 78 min | A100 GPU, then CPU assembly |
+
+Times cover building the representation and exclude classifier training. Fine-tuning on the 10 HIHA donors took a further 2 h 13 min on one A100, with peak allocated GPU memory of 7.8 GiB.
+
+Detailed results are available in the reports for [OneK1K](results/metrics/onek1k/full/run_report.md), [HIHA](results/metrics/HIHA/full_frozen/main_report.md) and [fine-tuning](results/metrics/HIHA/fine_tuning/full/final_evaluation/final_report.md).
+
+## Limitations
+
+- **Fine-tuning was evaluated in a single run**, using one set of 10 donors, one checkpoint and one annotation level. Variability between training runs was not measured.
+- **The contribution of pretraining was not isolated.** Without a randomly initialized Transformer control, the fine-tuning advantage cannot be attributed to pretraining itself.
+- **Potential overlap between OneK1K and scGPT's pretraining data.** OneK1K is available in the CELLxGENE Census release cited by the scGPT paper, but its inclusion in the pretraining corpus is not confirmed. The OneK1K results should therefore not be read as performance on data known to be unseen by scGPT. See the [provenance notes](results/metrics/HIHA/pretraining_provenance.md).
+- **HIHA independence is unverified.** The atlas was released publicly after scGPT was trained, but overlap at the donor or source-sample level cannot be excluded. See the [provenance notes](results/metrics/HIHA/pretraining_provenance.md).
+- **Class weighting was examined in one donor draw** at L1 and L2 only. The main benchmark uses balanced weights throughout.
+- **The scope is limited** to blood immune cells, one model family and one task. The findings may not generalize to other tissues or applications.
+
+## Reproducing the analysis
+
+The analysis requires Linux, conda and, for the scGPT steps, an NVIDIA GPU. The Snakemake workflow can submit its jobs to SLURM.
 
 ```bash
-conda env create --file env/environment.yaml
-conda activate scfm-benchmark
-mkdir -p data/processed/benchmark_200_donors
-python scripts/stage_scgpt_checkpoint.py --checkpoint cp
+# Create the analysis and workflow environments
+conda env create --file envs/environment.yaml
+conda env create --file workflow/envs/snakemake.yaml
+
+# Download and verify the scGPT checkpoints
 python scripts/stage_scgpt_checkpoint.py --checkpoint whole-human
+python scripts/stage_scgpt_checkpoint.py --checkpoint cp
 
-python scripts/smoke_test/make_onek1k_smoke_split.py
-python scripts/make_onek1k_smoke_split.py --split-donors 100 50 50 \
-    --cells-per-donor 250 --exclude-manifest data/splits/onek1k_smoke_test.csv \
-    --output data/splits/onek1k_benchmark_200_donors.csv
+# Preview the HIHA run; remove --dry-run to submit it
+conda activate scfm-snakemake
+snakemake all --profile profiles/slurm --dry-run \
+  --config dataset=HIHA mode=full run_name=hiha_v1
 ```
 
-Submit the full benchmark from the project root. The CPU and GPU job scripts can also run each stage separately.
+Data is not included in the repository. Download [OneK1K](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE196735) and [HIHA](https://support.allenimmunology.org/aifi/resources/imm-health-atlas/downloads/scrna/), then set the file paths in [config/onek1k.yaml](config/onek1k.yaml) and [config/hiha.yaml](config/hiha.yaml).
 
-```bash
-counts=$(sbatch --parsable --cpus-per-task=2 scripts/run_benchmark_200_cpu.slurm counts)
-pca=$(sbatch --parsable --dependency=afterok:"$counts" scripts/run_benchmark_200_cpu.slurm pca)
-cp=$(sbatch --parsable --mem=40G --dependency=afterok:"$counts" scripts/run_scgpt_smoke.slurm \
-    --h5ad data/processed/benchmark_200_donors/counts.h5ad --model-dir models/scGPT_CP \
-    --output data/processed/benchmark_200_donors/cp.h5ad)
-whole=$(sbatch --parsable --mem=40G --dependency=afterok:"$counts" scripts/run_scgpt_smoke.slurm \
-    --h5ad data/processed/benchmark_200_donors/counts.h5ad --model-dir models/scGPT_whole_human \
-    --output data/processed/benchmark_200_donors/whole-human.h5ad)
-evaluation=$(sbatch --parsable --dependency=afterok:"$pca:$cp:$whole" scripts/run_benchmark_200_cpu.slurm evaluate)
-sbatch --dependency=afterok:"$evaluation" scripts/run_benchmark_200_cpu.slurm plots
-sbatch --dependency=afterok:"$evaluation" scripts/run_benchmark_200_cpu.slurm umap
-```
+The [workflow guide](docs/workflow/commands.md) covers cluster settings, the OneK1K split file and running individual stages. The reported benchmark results came from the original scripts. The Snakemake version has completed small test runs, but the full-size runs have only been checked with dry runs.
 
-Run the variance audit from the project root after PCA finishes.
+## References
 
-```bash
-python scripts/audit_pca_variance.py \
-    --counts data/processed/benchmark_200_donors/counts.h5ad \
-    --pca data/processed/benchmark_200_donors/pca.h5ad \
-    --study 'OneK1K 200-donor benchmark' \
-    --figure results/figures/benchmark_200_donors/pca_variance_audit.png \
-    --metrics results/metrics/benchmark_200_donors/pca_variance_audit.csv
-```
+1. Cui H, Wang C, Maan H, et al. scGPT: toward building a foundation model for single-cell multi-omics using generative AI. *Nature Methods* 21, 1470–1480 (2024). [doi:10.1038/s41592-024-02201-0](https://doi.org/10.1038/s41592-024-02201-0)
+2. Yazar S, Alquicira-Hernandez J, Wing K, et al. Single-cell eQTL mapping identifies cell type–specific genetic control of autoimmune disease. *Science* 376, eabf3041 (2022). [doi:10.1126/science.abf3041](https://doi.org/10.1126/science.abf3041)
+3. Gong Q, Sharma M, Glass MC, et al. Multi-omic profiling reveals age-related immune dynamics in healthy adults. *Nature* 648, 696–706 (2025). [doi:10.1038/s41586-025-09686-5](https://doi.org/10.1038/s41586-025-09686-5)
 
-After the full benchmark evaluation finishes, submit the five learning-curve draws. Run the summary command once all five finish.
+## Author
 
-```bash
-sbatch --array=0-4%3 --job-name=onek1k-learning-curve \
-    --output=logs/onek1k-learning-curve-%A_%a.log \
-    scripts/run_benchmark_200_cpu.slurm learning-curve
-python scripts/run_donor_learning_curve.py --summarize
-```
+Mehdi Esmaeili-Fard (mehdi.esmaeilifard@gmail.com).
 
-Run the HVG audit and submit the PCA sensitivity fits after the full benchmark evaluation. Summarize once all three array tasks finish.
+## License
 
-```bash
-python scripts/audit_hvg_selection.py
-sbatch --array=0-2 --job-name=onek1k-hvg-sensitivity \
-    --output=logs/onek1k-hvg-sensitivity-%A_%a.log \
-    scripts/run_benchmark_200_cpu.slurm hvg-sensitivity
-python scripts/run_pca_hvg_sensitivity.py --summarize
-```
-
-After the original learning curve and the PCA sensitivity summary are available, run the filtered PCA fits. Summarize once all five tasks finish.
-
-```bash
-sbatch --array=0-4%3 --job-name=onek1k-curve-hvg1 \
-    --output=logs/onek1k-curve-hvg1-%A_%a.log \
-    scripts/run_benchmark_200_cpu.slurm learning-curve --filter-hvgs
-python scripts/run_donor_learning_curve.py --summarize --filter-hvgs
-```
-
-## Backed processing pilot
-
-The pilot processes the same 50,000 benchmark cells at 10,000 and 25,000 rows per chunk. The backed PCA fit aggregates training-gene detections, dispersion moments, and one covariance matrix before projecting cells in chunks. The scGPT_CP pilot passes each backed row slice to the existing scGPT pipeline. Each slice has a recorded row range and seed. The assembler checks complete, disjoint barcode coverage and writes a single H5AD in input order.
-
-The CPU pilot compares both backed runs with full SVD on the pilot dataset. The GPU pilot starts after the CPU pilot and runs its shards on one GPU. [Historical measurements](results/metrics/onek1k_full/resource_baseline_50k.csv) · [Pilot measurements](results/metrics/onek1k_full/resource_profile_50k_pilot.csv)
-
-The 10,000-row PCA run took 21 seconds and peaked at 1.34 GiB host RSS, compared with 17 seconds and 2.30 GiB for the full-SVD reference. Both backed fits selected the same genes and explained 71.27% of training variance. For scGPT_CP, the 25,000-row run took 119 seconds across two serial steps and peaked at 5.18 GiB host RSS. The historical eager run took 110 seconds and peaked at 8.80 GiB. Both pilot shard layouts assembled into one 50,000 × 512 H5AD with complete, ordered barcode coverage. The reported GPU processing times exclude assembly.
-
-```bash
-pca_pilot=$(sbatch --parsable scripts/run_onek1k_backed_pilot.slurm pca)
-sbatch --dependency=afterok:"$pca_pilot" --partition=gpu-gdml --gres=gpu:1 \
-    scripts/run_onek1k_backed_pilot.slurm scgpt
-```
-
-## Full OneK1K cohort
-
-The full run uses all **1,213,834 labeled cells from 981 donors**. The fixed split has 491 training donors (608,137 cells), 245 validation donors (295,571 cells), and 245 test donors (310,126 cells). All donors from the exploratory runs were assigned to training. Each split contains all 14 cell types. [Cell-type coverage by split](results/metrics/onek1k_full/split_coverage.csv)
-
-The count stage reads the source CSR matrix in contiguous blocks and writes a split-annotated backed H5AD. PCA applies the 1% training-cell detection cutoff before selecting 2,000 Seurat-style HVGs. A global centered training covariance defines the 512 axes. Fitting and projection run in separate processes and use 10,000 row blocks. A single GPU processes 25,000-cell scGPT shards serially. The assemble stage checks complete barcode coverage and writes one aligned H5AD per checkpoint.
-
-The full benchmark compares the two frozen checkpoints and filtered 512-PC PCA using class-balanced logistic regression. The secondary PCA sweep uses prefixes of the same fit. Validation macro-F1 selects classifier regularization. The test set supports per-class F1, confusion matrices, and paired donor-bootstrap intervals. UMAP layouts use the same sample of 8,000 training cells and display the same 12,500 test cells for each representation. The learning curve uses five draws at 10, 25, 50, and 100 training donors, with the full 491-donor benchmark as its endpoint.
-
-On the 245 test donors, filtered 512-PC PCA reached **0.8415 macro-F1**, scGPT whole-human reached **0.8183**, and scGPT_CP reached **0.8102**. The paired 95% donor-bootstrap interval for PCA's macro-F1 lead over whole-human was 0.0212 to 0.0251. [Full test scores](results/metrics/onek1k_full/classifier_scores.csv) · [Per-class F1](results/metrics/onek1k_full/per_class_scores.csv) · [Paired intervals](results/metrics/onek1k_full/paired_macro_f1.csv)
-
-Filtered PCA led whole-human in all five draws at each of the four smaller budgets. At 10 donors, average macro-F1 was 0.8136 for PCA, 0.8015 for whole-human, and 0.7957 for scGPT_CP. [Full learning curve](results/figures/onek1k_full/donor_learning_curve.png) · [Learning-curve scores](results/metrics/onek1k_full/learning_curve/summary.csv)
-
-The [SLURM stage runner](scripts/run_onek1k_full.slurm) provides count preparation, PCA, frozen embeddings, shard assembly, classification, plots, the serial learning-curve array, and reporting. The GPU stages use `gpu-gdml` with one GPU and a serial dependency. The CP assembly and probe can run during whole-human inference, with CPU analysis stages scheduled serially. [Jobs](results/metrics/onek1k_full/submitted_jobs.csv) · [Retries](results/metrics/onek1k_full/job_retries.csv) · [Inference runtime and memory](results/metrics/onek1k_full/inference_profile_full.csv) · [PCA variance](results/metrics/onek1k_full/pca_variance.csv) · [Full report](results/metrics/onek1k_full/run_report.md)
-
-### Donor-level performance and efficiency
-
-Each donor's macro-F1 averages over the cell types observed in that donor. Accuracy is the fraction of the donor's cells classified correctly. There are 245 paired donor differences per metric and checkpoint. The 2,000 bootstrap draws use the same sampled donor multiplicities for all three methods. The bootstrap table reports both the mean across equally weighted donors and the score computed from their pooled confusion counts. Positive differences favor PCA. [Paired differences figure](results/figures/onek1k_full/donor_paired_differences.png) · [Bootstrap estimates and intervals](results/metrics/onek1k_full/paired_donor_bootstrap.csv)
-
-The efficiency table includes PCA fit and projection time or scGPT embedding and shard assembly time. It gives 512-dimensional probe timing separately. Storage includes the final H5AD, any retained shards, and the separate fitted PCA parameters or staged checkpoint files. The shared count H5AD is 4.61 GiB. A 512-dimensional probe also uses about 3.45 GiB of temporary feature-cache disk space. [Efficiency measurements](results/metrics/onek1k_full/efficiency_by_representation.csv)
-
-Run `python scripts/analyze_onek1k_donors.py` after the full benchmark. It reads the saved predictions, donor split, and local SLURM logs. The donor-level scores and paired differences are written under `data/processed/onek1k_full/donor_analysis/`.
-
-## Smoke test archive
-
-The nine-donor smoke test contains 4,500 cells. Its original scripts are preserved in [scripts/smoke_test](scripts/smoke_test). Its [figures](results/figures/smoke_test) and [metrics](results/metrics/smoke_test) are separate from the final benchmark. Its local processed files are in `data/processed/smoke_test/`. Pass explicit input and output paths to the archived scripts when using the new folder layout.
-
-The smoke-test variance audit uses the saved 512-PC randomized fit and its 2,500 training cells. [Revised smoke-test scree plots](results/figures/smoke_test/pca_variance_audit.png) · [Smoke-test variance by PC](results/metrics/smoke_test/pca_variance_audit.csv)
-
-Datasets and checkpoint files are stored locally and ignored by Git. Project code is available under the [MIT License](LICENSE).
-
-## Human Immune Health Atlas extension
-
-The HIHA input is `data/raw/HIHA/human_immune_health_atlas_full.h5ad`. It contains 1,821,725 cells, 108 donors, 36 batches, and 33,538 raw gene symbols. The full run reads unsigned integer counts from `raw/X` through a backed H5AD link and uses `raw/var` for feature names. The donor manifest uses `subject.subjectGuid`. OneK1K remains accessible at its original paths and through `data/raw/onek1k/` links. HIHA writes under `data/processed/HIHA/` and `results/{metrics,figures}/HIHA/`, with separate `smoke_test` and `full` runs. [HIHA download documentation](https://support.allenimmunology.org/aifi/resources/imm-health-atlas/downloads/scrna/) · [Pretraining provenance](results/metrics/HIHA/pretraining_provenance.md)
-
-The full donor split uses 64 training donors with 1,095,584 cells, 22 validation donors with 359,183 cells, and 22 test donors with 366,958 cells. The seeded split requires at least five donors supporting each class in each fold, and all 9, 29, and 71 labels are present at their respective levels. The 4,800-cell technical smoke test uses donors drawn from the full training fold. Both checkpoint vocabularies match 23,325 raw genes and 98.37% of raw UMI counts, based on the source gene totals. The conventional PCA baseline ranks genes across the full input vocabulary after the 1% training detection cutoff. [Label coverage](results/metrics/HIHA/full/split_label_coverage.csv) · [Batch coverage](results/metrics/HIHA/full/batch_coverage.csv) · [Vocabulary audit](results/metrics/HIHA/full/vocabulary_coverage.csv)
-
-The same three 512-dimensional representations are reused across annotation levels. The PCA sweep uses prefixes of a single centered, training-only 2,000-HVG fit. Validation macro-F1 selects the PCA width and the probe regularization separately at each level. The balanced multinomial logistic probes warm-start adjacent values in the original C grid and record convergence. Held-out scores include classes present in the evaluation fold, even when they have zero training examples. Per-class tables flag test labels with at most 100 cells, and there is a separate table for test labels absent from training. Uncertainty uses 2,000 paired donor-bootstrap draws. The learning curves use the fixed holdouts and refit HVG selection and centered PCA for five draws at 10, 25, and 50 training donors, with a 64-donor endpoint. The UMAP panels share sampled cells and use rare-label sampling for visual coverage. Classifier metrics use the full held-out split.
-
-[Configuration](config/hiha.json) · [SLURM stage runner](scripts/run_atlas.slurm) · [Submitted jobs](results/metrics/HIHA/full/submitted_jobs.csv)
-
-On 22 held-out donors, test macro-F1 for filtered PCA was 0.9447, 0.8525, and 0.6737 at L1, L2, and L3. Whole-human scored 0.9295, 0.8217, and 0.6184. scGPT_CP scored 0.9295, 0.8072, and 0.6010. The paired pooled-cell bootstrap intervals for PCA's lead over whole-human exclude zero at L2 and L3. [Main report](results/metrics/HIHA/full/main_report.md) · [Main scores](results/metrics/HIHA/full/annotation_resolution_scores.csv) · [Resolution comparison](results/figures/HIHA/full/annotation_resolution_comparison.png) · [Main SLURM measurements](results/metrics/HIHA/full/resource_profile_main.csv)
-
-## HIHA supervised scGPT fine-tuning
-
-The AIFI_L3 experiment uses the first existing 10-donor draw (174,141 cells) and the established 22 validation and 22 test donors. It updates the whole-human gene encoder, value encoder, and 12 transformer layers together with a new 71-class head. The smoke dataset has 4,096 training cells and 2,048 validation cells. It verifies complete encoder loading, gradient flow, parameter updates, and checkpoint round-trip consistency. [scGPT annotation tutorial](https://scgpt.readthedocs.io/en/latest/tutorial_annotation.html) · [Smoke checks](results/metrics/HIHA/fine_tuning/smoke_test/smoke_verification.json)
-
-Tokenization streams the original sparse counts into compact per-split memory maps. It uses 51 per-cell bins, a 1,200-token cap including CLS, and fixed seeded gene sampling. Training uses AdamW, class weights estimated from the 10 training donors, gradient clipping, and mixed precision. The encoder and head learning rates are `1e-5` and `1e-4`. Training starts with three epochs and can extend to five when the most recent validation macro-F1 improves by at least 0.002. The checkpoint with the highest validation macro-F1 is selected. [Fine-tuning configuration](config/hiha_finetune.json)
-
-The `tokenize`, `train`, `extract`, `probe`, and `report` stages run through the existing SLURM environment. Training uses one GPU. The three extraction tasks use one GPU per split. The three `probe` tasks use CPU and share the existing balanced logistic regression protocol with training-only scaling. The four reported evaluations are the existing 10-donor PCA and frozen scGPT probes, a probe on unit-normalized fine-tuned CLS embeddings, and the fine-tuned classification head. The frozen embeddings retain their original token draws. This comparison uses a single training draw, checkpoint, and annotation level. [SLURM stage runner](scripts/run_hiha_finetuning.slurm) · [Job manifest](results/metrics/HIHA/fine_tuning/full/submitted_jobs.csv)
-
-Epoch 5 was selected by validation macro-F1 (0.6763). On the fixed 22 test donors, the fine-tuned embedding probe reached 0.7123 macro-F1, the end-to-end head reached 0.6921, the PCA probe reached 0.6598, and the frozen scGPT probe reached 0.6089. The end-to-end head had the highest balanced accuracy at 78.63%. Training took 2 hours and 13 minutes on one A100, with about 7.8 GiB of peak GPU allocation. [Fine-tuning report](results/metrics/HIHA/fine_tuning/full/run_report.md) · [Test comparison](results/figures/HIHA/fine_tuning/full/test_performance.png) · [Training curves](results/figures/HIHA/fine_tuning/full/training_curves.png)
-
-The final evaluation uses the saved predictions to measure per-donor and per-cell-type performance, paired donor-bootstrap uncertainty, and measured resource use. The finalizer accepts the archived accounting CSV and an unused `--output-subdir` to reproduce the report and figures. [Final evaluation](results/metrics/HIHA/fine_tuning/full/final_evaluation/final_report.md) · [Finalizer](scripts/finalize_hiha_finetuning.py) · [Accounting snapshot](results/metrics/HIHA/fine_tuning/full/final_evaluation/slurm_accounting.csv)
+Code is released under the [MIT License](LICENSE). The datasets and scGPT checkpoints have their own terms.

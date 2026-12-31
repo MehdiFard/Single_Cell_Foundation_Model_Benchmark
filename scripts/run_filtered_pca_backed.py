@@ -1,7 +1,6 @@
 """Fit 1%-filtered, centered PCA with bounded reads from a split-annotated count H5AD."""
 
 import argparse
-from math import ceil
 from pathlib import Path
 from resource import RUSAGE_SELF, getrusage
 from time import perf_counter
@@ -16,11 +15,12 @@ from scanpy.preprocessing._highly_variable_genes import _get_disp_stats, _get_me
 from scanpy.preprocessing._normalization import _normalize_data
 from scipy.linalg import eigh
 
-from onek1k_csr import CSRRows
-from run_pca_baseline import HVG_FLAVOR, TARGET_SUM, fit_pca
+from scripts.onek1k_csr import CSRRows
+from scripts.protocol import minimum_detection, setting
+from scripts.run_pca_baseline import HVG_FLAVOR, TARGET_SUM, fit_pca
 
 
-N_HVG = 2000
+N_HVG = setting("n_hvg", 2000)
 N_COMPONENTS = 512
 
 
@@ -154,11 +154,11 @@ def main() -> None:
         n_train = int(train.sum())
         if n_train < N_COMPONENTS:
             raise ValueError("Too few training cells for 512 PCs.")
-        minimum = ceil(n_train / 100)
+        minimum = minimum_detection(n_train)
         reference_scores = None
         if args.from_fit:
             with np.load(args.from_fit, allow_pickle=False) as saved:
-                if saved["input"].item() != str(args.input.resolve()) or saved["n_train"].item() != n_train:
+                if Path(saved["input"].item()).resolve() != args.input.resolve() or saved["n_train"].item() != n_train:
                     raise ValueError("The saved PCA fit describes a different training input.")
                 selected = saved["selected"]
                 fit = tuple(saved[name] for name in ("mean", "axes", "variance", "variance_ratio"))
@@ -168,7 +168,7 @@ def main() -> None:
             eager = ad.read_h5ad(args.input)
             eager.X = normalize(eager.X)
             pca, selected_mask, reference_scores = fit_pca(
-                eager, train, N_HVG, N_COMPONENTS, "full", 2026, min_detected_cells=minimum,
+                eager, train, N_HVG, N_COMPONENTS, "full", setting("seed", 2026), min_detected_cells=minimum,
             )
             selected = np.flatnonzero(selected_mask)
             fit = (pca.mean_, pca.components_, pca.explained_variance_, pca.explained_variance_ratio_)
