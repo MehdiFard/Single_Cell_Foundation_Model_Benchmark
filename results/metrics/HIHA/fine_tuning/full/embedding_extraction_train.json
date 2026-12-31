@@ -1,0 +1,9 @@
+{
+  "split": "train",
+  "cells": 174141,
+  "seconds": 259.5070080123842,
+  "device": "NVIDIA A100-SXM4-80GB",
+  "gpu_peak_allocated_mib": 1142.09814453125,
+  "gpu_peak_reserved_mib": 1644.0,
+  "peak_host_rss_kib": 1526976
+}

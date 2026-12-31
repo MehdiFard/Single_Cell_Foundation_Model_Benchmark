@@ -1,0 +1,5 @@
+key,representation,evaluation,macro_f1,balanced_accuracy,accuracy,C,probe_reported_converged
+pca,PCA,512D linear probe,0.6598375348010197,0.7372464001066908,0.754680372140681,0.01,True
+frozen,Frozen scGPT,512D linear probe,0.6088792251185063,0.6940525934879418,0.7104355266815275,1.0,True
+tuned,Fine-tuned scGPT,512D linear probe,0.7123351547991639,0.7658618189990867,0.7987508107194828,1.0,True
+head,Fine-tuned head,End-to-end head,0.6921073998250487,0.7862856062958986,0.7536829827936712,,

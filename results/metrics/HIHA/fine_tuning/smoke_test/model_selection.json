@@ -1,0 +1,8 @@
+{
+  "best_epoch": 1,
+  "best_validation_macro_f1": 0.22446611417117115,
+  "checkpoint": "models/HIHA/fine_tuning/smoke_test/epoch_1.pt",
+  "epochs_run": 1,
+  "elapsed_seconds": 32.1158381998539,
+  "peak_host_rss_kib": 2264196
+}

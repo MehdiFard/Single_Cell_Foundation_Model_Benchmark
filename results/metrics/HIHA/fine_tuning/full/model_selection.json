@@ -1,0 +1,8 @@
+{
+  "best_epoch": 5,
+  "best_validation_macro_f1": 0.676271594538164,
+  "checkpoint": "models/HIHA/fine_tuning/full/epoch_5.pt",
+  "epochs_run": 5,
+  "elapsed_seconds": 7955.242424763739,
+  "peak_host_rss_kib": 1604940
+}

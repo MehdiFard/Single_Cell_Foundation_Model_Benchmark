@@ -1,0 +1,6 @@
+{
+  "full_train_seconds_per_epoch": 1169.3976612812098,
+  "full_validation_seconds_per_epoch": 559.0417512119657,
+  "full_seconds_for_initial_three_epochs": 5185.318237479527,
+  "method": "Linear scaling by cells from the one-A100 smoke test"
+}

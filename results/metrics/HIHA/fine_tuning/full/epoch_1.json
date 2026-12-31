@@ -1,0 +1,23 @@
+{
+  "epoch": 1,
+  "train_loss": 1.2483329772949219,
+  "train_macro_f1": 0.5387479778164151,
+  "train_balanced_accuracy": 0.6164340369590359,
+  "train_accuracy": 0.6872878874015884,
+  "train_seconds": 1060.6825084760785,
+  "train_gpu_peak_allocated_mib": 7987.26416015625,
+  "train_gpu_peak_reserved_mib": 8314.0,
+  "train_cells": 174141,
+  "train_batches": 5442,
+  "train_steady_seconds_per_batch": 0.19473040911389752,
+  "validation_loss": 0.8175878524780273,
+  "validation_macro_f1": 0.5973715468342744,
+  "validation_balanced_accuracy": 0.7291506187682288,
+  "validation_accuracy": 0.6315972637903241,
+  "validation_seconds": 530.584218159318,
+  "validation_gpu_peak_allocated_mib": 1740.18017578125,
+  "validation_gpu_peak_reserved_mib": 8662.0,
+  "validation_cells": 359183,
+  "validation_batches": 7483,
+  "validation_steady_seconds_per_batch": 0.07090836209146638
+}
