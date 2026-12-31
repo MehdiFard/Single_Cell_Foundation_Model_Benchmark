@@ -1,0 +1,14 @@
+{
+  "total_model_parameters": 50842183,
+  "trainable_parameters": 50842183,
+  "encoder_parameters": 50278400,
+  "classification_head_parameters": 563783,
+  "model_tensor_bytes": 203368732,
+  "selected_epoch": 5,
+  "training_gpus": 1,
+  "extraction_gpus_per_task": 1,
+  "extraction_array_elapsed_seconds": 553.0,
+  "extraction_gpu_job_seconds": 1364,
+  "isolated_forward_seconds": null,
+  "isolated_head_inference_seconds": null
+}

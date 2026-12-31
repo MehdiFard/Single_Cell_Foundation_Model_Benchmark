@@ -1,0 +1,31 @@
+artifact,path,bytes,gib,allocated_bytes,selected_checkpoint
+Fine-tuning checkpoint including optimizer,models/HIHA/fine_tuning/full/epoch_1.pt,610310042,0.5683955196291208,610320384,False
+Fine-tuning checkpoint including optimizer,models/HIHA/fine_tuning/full/epoch_2.pt,610310042,0.5683955196291208,610320384,False
+Fine-tuning checkpoint including optimizer,models/HIHA/fine_tuning/full/epoch_3.pt,610310042,0.5683955196291208,610320384,False
+Fine-tuning checkpoint including optimizer,models/HIHA/fine_tuning/full/epoch_4.pt,610310042,0.5683955196291208,610320384,False
+Fine-tuning checkpoint including optimizer,models/HIHA/fine_tuning/full/epoch_5.pt,610310042,0.5683955196291208,610320384,True
+Fine-tuned CLS embeddings,data/processed/HIHA/fine_tuning/full/embeddings/test.npy,751530112,0.6999169588088989,751534080,False
+Fine-tuned CLS embeddings,data/processed/HIHA/fine_tuning/full/embeddings/train.npy,356640896,0.3321477174758911,356646912,False
+Fine-tuned CLS embeddings,data/processed/HIHA/fine_tuning/full/embeddings/validation.npy,735606912,0.6850873231887817,735608832,False
+Fine-tuned direct-head predictions,data/processed/HIHA/fine_tuning/full/embeddings/test_head.npy,734044,0.0006836317479610443,737280,False
+Fine-tuned direct-head predictions,data/processed/HIHA/fine_tuning/full/embeddings/train_head.npy,348410,0.00032448209822177887,360448,False
+Fine-tuned direct-head predictions,data/processed/HIHA/fine_tuning/full/embeddings/validation_head.npy,718494,0.0006691496819257736,720896,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/test/genes.npy,880699328,0.8202151656150818,880705536,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/test/labels.npy,734044,0.0006836317479610443,737280,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/test/lengths.npy,734044,0.0006836317479610443,737280,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/test/rows.npy,2935792,0.002734169363975525,2949120,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/test/values.npy,440349728,0.41010764241218567,440352768,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/train/genes.npy,417938528,0.38923558592796326,417939456,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/train/labels.npy,348410,0.00032448209822177887,360448,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/train/lengths.npy,348410,0.00032448209822177887,360448,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/train/rows.npy,1393256,0.0012975707650184631,1409024,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/train/values.npy,208969328,0.1946178525686264,208977920,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/validation/genes.npy,862039328,0.802836686372757,862044160,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/validation/labels.npy,718494,0.0006691496819257736,720896,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/validation/lengths.npy,718494,0.0006691496819257736,720896,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/validation/rows.npy,2873592,0.002676241099834442,2883584,False
+Token cache,data/processed/HIHA/fine_tuning/full/tokens/validation/values.npy,431019728,0.40141840279102325,431030272,False
+Original pretrained checkpoint,models/scGPT_whole_human/best_model.pt,205385258,0.1912799272686243,205389824,False
+Reused 10-donor PCA,data/processed/HIHA/full/learning_sensitivity/pca_10.npy,3730892928,3.474664807319641,2069954560,False
+Reused 10-donor PCA,data/processed/HIHA/full/learning_sensitivity/pca_10_fit.npz,8305970,0.007735537365078926,8306688,False
+Reused frozen embeddings (full HIHA),data/processed/HIHA/full/whole-human.h5ad,3604478258,3.356931971386075,3604480000,False
