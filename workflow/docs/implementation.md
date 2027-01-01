@@ -1,6 +1,8 @@
 # Workflow implementation and validation
 
-The [Snakefile](../../Snakefile) joins nine [rule modules](../../workflow/rules). It runs the existing Python entry points in the pinned analysis environment. The workflow owns a separate output tree for each run, dataset, and mode. Historical data products, checkpoints, SLURM scripts, and results are available in their existing directories. See the [run commands](commands.md), [OneK1K rule DAG](onek1k_rules.pdf), and [HIHA rule DAG](HIHA_rules.pdf). Detailed job graphs are available as [OneK1K DOT](onek1k_jobs.dot) and [HIHA DOT](HIHA_jobs.dot).
+The [Snakefile](../../Snakefile) joins nine [rule modules](../rules). It runs the existing Python entry points in the pinned analysis environment. The workflow owns a separate output tree for each run, dataset, and mode. Historical data products, checkpoints, SLURM scripts, and results are available in their existing directories. See the [run commands](commands.md), [OneK1K rule DAG](onek1k_rules.pdf), and [HIHA rule DAG](HIHA_rules.pdf). Detailed job graphs are available as [OneK1K DOT](onek1k_jobs.dot) and [HIHA DOT](HIHA_jobs.dot).
+
+Dataset-specific entry points live under [OneK1K](../../scripts/onek1k) and [HIHA](../../scripts/HIHA). Both use [shared scripts](../../scripts/shared) for count access, representation building, and classifier fitting.
 
 ## Analyses represented in the DAG
 

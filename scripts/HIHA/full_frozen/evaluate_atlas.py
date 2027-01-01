@@ -13,7 +13,7 @@ from scripts.onek1k.full.analyze_onek1k_donors import paired_bootstrap, scores a
 from scripts.onek1k.full.evaluate_onek1k_full import METHODS, fit_probe
 from scripts.onek1k.smoke_test.make_onek1k_smoke_split import SPLITS
 from scripts.HIHA.full_frozen.prepare_atlas import CONFIG, load_config, output_dirs, save_table
-from scripts.run_cell_type_classification import score
+from scripts.shared.run_cell_type_classification import score
 
 
 def masks(obs: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:

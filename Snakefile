@@ -63,7 +63,7 @@ else:
                     sensitivity_stronger_c=DS["sensitivity_stronger_c"], sensitivity_weights=DS["sensitivity_weights"])
 
 PY = f'conda run --no-capture-output -n {shlex.quote(config["analysis_env"])} python -u'
-COMMON = ["scripts/protocol.py", "envs/environment.yaml"]
+COMMON = ["scripts/shared/protocol.py", "envs/environment.yaml"]
 O_FULL = "scripts.onek1k.full"
 O_BENCH = "scripts.onek1k.benchmark_200_donors"
 O_SMOKE = "scripts.onek1k.smoke_test"

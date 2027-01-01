@@ -7,8 +7,8 @@ import anndata as ad
 import numpy as np
 import pandas as pd
 
-from scripts.run_cell_type_classification import LABEL, score, tune_classifier
-from scripts.protocol import setting
+from scripts.shared.run_cell_type_classification import LABEL, score, tune_classifier
+from scripts.shared.protocol import setting
 
 
 PCA_DIMENSIONS = tuple(setting("pca_dimensions", (25, 50, 100, 256, 512)))

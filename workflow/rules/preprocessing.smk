@@ -74,7 +74,7 @@ else:
                 metadata=DS["metadata"],
                 manifests=[DS["prior_donor_manifest"], BENCH_SPLIT],
                 settings=SETTINGS,
-                code=source(f"{O_FULL}.prepare_onek1k_full", SPLIT_MODULE, "scripts.onek1k_csr") + COMMON,
+                code=source(f"{O_FULL}.prepare_onek1k_full", SPLIT_MODULE, "scripts.shared.onek1k_csr") + COMMON,
             output:
                 counts=COUNTS,
                 donors=f"{D}/donor_split.csv",
@@ -91,7 +91,7 @@ else:
             input:
                 raw=RAW,
                 manifest=BENCH_SPLIT,
-                code=source(f"{O_SMOKE}.prepare_onek1k_smoke_counts", SPLIT_MODULE, "scripts.onek1k_csr"),
+                code=source(f"{O_SMOKE}.prepare_onek1k_smoke_counts", SPLIT_MODULE, "scripts.shared.onek1k_csr"),
             output: COUNTS
             threads: threads_for("prepare")
             resources: **request("prepare")
@@ -106,7 +106,7 @@ rule verify_split:
     input:
         counts=COUNTS,
         raw=RAW,
-        code="workflow/check_counts.py",
+        code="scripts/shared/check_counts.py",
     output: f"{M}/verified_split.json"
     params:
         cells=N_CELLS,

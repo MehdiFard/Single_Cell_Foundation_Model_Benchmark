@@ -9,8 +9,8 @@ import pandas as pd
 from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 
 from scripts.onek1k.smoke_test.evaluate_pca_dimensions import PCA_DIMENSIONS
-from scripts.run_cell_type_classification import LABEL, SPLITS, score, tune_classifier
-from scripts.protocol import setting
+from scripts.shared.run_cell_type_classification import LABEL, SPLITS, score, tune_classifier
+from scripts.shared.protocol import setting
 
 
 CP = "scGPT_CP"

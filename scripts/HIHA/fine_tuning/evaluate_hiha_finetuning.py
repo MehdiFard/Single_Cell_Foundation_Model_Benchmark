@@ -26,7 +26,7 @@ from scripts.onek1k.benchmark_200_donors.plot_benchmark_200 import save
 from scripts.onek1k.smoke_test.plot_smoke_representations import GRID, INK
 from scripts.HIHA.full_frozen.prepare_atlas import atlas_paths, load_config, save_table
 from scripts.HIHA.fine_tuning.prepare_hiha_finetuning import CONFIG, locations, save_array, save_json, split_rows
-from scripts.run_cell_type_classification import score
+from scripts.shared.run_cell_type_classification import score
 
 
 REPRESENTATIONS = {"pca": "PCA", "frozen": "Frozen scGPT", "tuned": "Fine-tuned scGPT", "head": "Fine-tuned head"}

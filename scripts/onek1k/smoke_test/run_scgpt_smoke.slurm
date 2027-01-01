@@ -21,4 +21,4 @@ export OPENBLAS_NUM_THREADS=1
 
 # Launch Python inside the allocation and Conda environment. Forward any extra script options.
 srun --cpu-bind=cores conda run --no-capture-output -n scfm-benchmark \
-    python -u -m scripts.run_scgpt_embeddings --device cuda "$@"
+    python -u -m scripts.shared.run_scgpt_embeddings --device cuda "$@"

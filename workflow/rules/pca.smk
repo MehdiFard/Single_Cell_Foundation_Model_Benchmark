@@ -1,5 +1,5 @@
-PCA_MODULE = "scripts.run_filtered_pca_backed"
-PCA_CODE = source(PCA_MODULE, "scripts.run_pca_baseline", "scripts.onek1k_csr") + COMMON
+PCA_MODULE = "scripts.shared.run_filtered_pca_backed"
+PCA_CODE = source(PCA_MODULE, "scripts.shared.run_pca_baseline", "scripts.shared.onek1k_csr") + COMMON
 
 if USE_BACKED:
     rule fit_pca:
@@ -40,7 +40,7 @@ else:
         input:
             counts=COUNTS,
             verified=rules.verify_split.output,
-            code=source("scripts.run_pca_baseline"),
+            code=source("scripts.shared.run_pca_baseline"),
         output: PCA
         params:
             hvg=config["n_hvg"],
@@ -50,5 +50,5 @@ else:
         log: f"{L}/project_pca.log"
         benchmark: f"{B}/project_pca.tsv"
         shell:
-            "{PY} -m scripts.run_pca_baseline --h5ad {input.counts:q} --output {output:q} "
+            "{PY} -m scripts.shared.run_pca_baseline --h5ad {input.counts:q} --output {output:q} "
             "--n-hvg {params.hvg} --n-components 512 --svd-solver full --seed {params.seed} > {log:q} 2>&1"

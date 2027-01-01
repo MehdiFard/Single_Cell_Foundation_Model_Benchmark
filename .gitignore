@@ -27,6 +27,7 @@
 !/logs/**/.gitkeep
 
 __pycache__/
+/scripts/onek1k/smoke_test/archive/
 
 # Generated Snakemake state and isolated analysis runs.
 /.snakemake/

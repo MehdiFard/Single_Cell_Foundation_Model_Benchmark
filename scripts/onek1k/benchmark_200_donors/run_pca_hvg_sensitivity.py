@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import precision_recall_fscore_support
 
-from scripts.run_cell_type_classification import LABEL, SPLITS, score, tune_classifier
-from scripts.protocol import setting
+from scripts.shared.run_cell_type_classification import LABEL, SPLITS, score, tune_classifier
+from scripts.shared.protocol import setting
 
 
 
@@ -19,7 +19,7 @@ MINIMUMS = tuple(setting("sensitivity_minimums", (0, 25, 250)))
 def run(data: Path, minimum: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     import scanpy as sc
 
-    from scripts.run_pca_baseline import project_pca, select_hvgs
+    from scripts.shared.run_pca_baseline import project_pca, select_hvgs
 
     counts = ad.read_h5ad(data / "counts.h5ad")
     baseline = ad.read_h5ad(data / "pca.h5ad")

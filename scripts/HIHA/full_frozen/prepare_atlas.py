@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from scripts.onek1k.smoke_test.make_onek1k_smoke_split import SPLITS
-from scripts.protocol import minimum_detection
+from scripts.shared.protocol import minimum_detection
 
 
 CONFIG = Path("config/hiha.json")

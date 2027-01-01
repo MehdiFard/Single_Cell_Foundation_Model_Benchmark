@@ -1,6 +1,6 @@
 # Running the benchmark workflow
 
-Run from the repository root. The workflow uses the installed `scfm-benchmark` environment for analysis and a separate environment for scheduling. The environment definitions are [analysis](../../envs/environment.yaml) and [scheduler](../../workflow/envs/snakemake.yaml).
+Run from the repository root. The workflow uses the installed `scfm-benchmark` environment for analysis and a separate environment for scheduling. The environment definitions are [analysis](../../envs/environment.yaml) and [scheduler](../envs/snakemake.yaml).
 
 ```bash
 conda activate scfm-snakemake
@@ -90,7 +90,7 @@ Results are written under `workflow_runs/<run_name>/<dataset>/<mode>/` in `data/
 
 ## Historical analyses
 
-The earlier smoke outputs are under `workflow_runs/validation/` and the archived dataset-specific results directories. The original [OneK1K smoke scripts](../../scripts/onek1k/smoke_test_archive), [backed pilot script](../../scripts/onek1k/full/run_onek1k_backed_pilot.slurm), and [HIHA learning-curve diagnostic script](../../scripts/HIHA/full_frozen/plot_atlas_learning_diagnostics.py) are available for reference.
+The earlier smoke outputs are under `workflow_runs/validation/` and the archived dataset-specific results directories. The [backed pilot script](../../scripts/onek1k/full/run_onek1k_backed_pilot.slurm) and [HIHA learning-curve diagnostic script](../../scripts/HIHA/full_frozen/plot_atlas_learning_diagnostics.py) are available for reference.
 
 ## Regenerating the workflow diagrams
 

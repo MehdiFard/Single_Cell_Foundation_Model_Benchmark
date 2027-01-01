@@ -18,7 +18,7 @@ from scripts.onek1k.full.evaluate_onek1k_full import METHODS, save_csv
 from scripts.onek1k.benchmark_200_donors.plot_benchmark_200 import save
 from scripts.onek1k.smoke_test.plot_smoke_representations import CHECKPOINT_STYLES, GRID, INK
 from scripts.onek1k.full.prepare_onek1k_full import CELLS, DONORS, LABEL
-from scripts.protocol import setting
+from scripts.shared.protocol import setting
 
 
 PREDICTIONS = {"pca": "pca_prediction", "whole-human": "whole_human_prediction", "cp": "scgpt_cp_prediction"}

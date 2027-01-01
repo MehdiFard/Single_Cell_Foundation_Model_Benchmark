@@ -25,7 +25,7 @@ case "${1:-}" in
               --output "$data_dir/counts.h5ad")
         ;;
     pca)
-        task=(scripts.run_pca_baseline --h5ad "$data_dir/counts.h5ad"
+        task=(scripts.shared.run_pca_baseline --h5ad "$data_dir/counts.h5ad"
               --svd-solver full --n-components 512 --output "$data_dir/pca.h5ad")
         ;;
     evaluate)

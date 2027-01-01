@@ -15,7 +15,7 @@ import pandas as pd
 
 from scripts.HIHA.full_frozen.evaluate_atlas import encode, masks
 from scripts.onek1k.full.evaluate_onek1k_full import METHODS, blocks, fit_probe
-from scripts.onek1k_csr import CSRRows
+from scripts.shared.onek1k_csr import CSRRows
 from scripts.HIHA.full_frozen.prepare_atlas import CONFIG, load_config, output_dirs, save_table
 from scripts.onek1k.benchmark_200_donors.run_donor_learning_curve import summarize
 
@@ -28,8 +28,8 @@ def fit_draw(cfg: dict, size: str, draw: int, budget: int) -> None:
     if destination.exists():
         return
 
-    from scripts.protocol import minimum_detection
-    from scripts.run_filtered_pca_backed import choose_hvgs, normalize, training_axes
+    from scripts.shared.protocol import minimum_detection
+    from scripts.shared.run_filtered_pca_backed import choose_hvgs, normalize, training_axes
 
     with ExitStack() as stack:
         counts = ad.read_h5ad(data / "counts.h5ad", backed="r")

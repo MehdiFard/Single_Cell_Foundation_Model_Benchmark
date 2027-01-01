@@ -53,7 +53,7 @@ rule resource_summary:
         shards=expand(SHARD, model=FROZEN, start=STARTS),
         fit=[f"{D}/pca_fit.npz"] if USE_BACKED else [],
         checkpoints=[f"{path}/best_model.pt" for path in CHECKPOINTS.values()],
-        code="workflow/resource_summary.py",
+        code="scripts/shared/resource_summary.py",
     output:
         jobs=f"{M}/workflow_resources.csv",
         representation=f"{M}/efficiency_by_representation.csv",

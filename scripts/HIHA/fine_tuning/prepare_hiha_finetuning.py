@@ -10,7 +10,7 @@ import anndata as ad
 import numpy as np
 
 from scripts.HIHA.full_frozen.evaluate_atlas import encode, masks
-from scripts.onek1k_csr import CSRRows
+from scripts.shared.onek1k_csr import CSRRows
 from scripts.HIHA.full_frozen.prepare_atlas import atlas_paths, load_config
 
 

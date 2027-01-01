@@ -11,11 +11,11 @@ import numpy as np
 import pandas as pd
 
 from scripts.onek1k.full.evaluate_onek1k_full import METHODS, fit_probe, save_csv, split_masks
-from scripts.onek1k_csr import CSRRows
+from scripts.shared.onek1k_csr import CSRRows
 from scripts.onek1k.full.prepare_onek1k_full import CELLS, DONORS
-from scripts.run_cell_type_classification import LABEL
+from scripts.shared.run_cell_type_classification import LABEL
 from scripts.onek1k.benchmark_200_donors.run_donor_learning_curve import REPLICATES, SEED, summarize
-from scripts.protocol import minimum_detection, setting
+from scripts.shared.protocol import minimum_detection, setting
 
 
 
@@ -25,7 +25,7 @@ DIMENSIONS = 512
 
 
 def run_draw(data: Path, output: Path, replicate: int, budget: int | None = None) -> None:
-    from scripts.run_filtered_pca_backed import choose_hvgs, normalize, training_axes
+    from scripts.shared.run_filtered_pca_backed import choose_hvgs, normalize, training_axes
 
     with ExitStack() as stack:
         counts = ad.read_h5ad(data / "counts.h5ad", backed="r")

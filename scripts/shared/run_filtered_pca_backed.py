@@ -15,9 +15,9 @@ from scanpy.preprocessing._highly_variable_genes import _get_disp_stats, _get_me
 from scanpy.preprocessing._normalization import _normalize_data
 from scipy.linalg import eigh
 
-from scripts.onek1k_csr import CSRRows
-from scripts.protocol import minimum_detection, setting
-from scripts.run_pca_baseline import HVG_FLAVOR, TARGET_SUM, fit_pca
+from scripts.shared.onek1k_csr import CSRRows
+from scripts.shared.protocol import minimum_detection, setting
+from scripts.shared.run_pca_baseline import HVG_FLAVOR, TARGET_SUM, fit_pca
 
 
 N_HVG = setting("n_hvg", 2000)

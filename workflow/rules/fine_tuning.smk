@@ -16,7 +16,7 @@ if FT_ENABLED:
     FT_PREPARE = f"{H_TUNE}.prepare_hiha_finetuning"
     FT_EVAL = f"{H_TUNE}.evaluate_hiha_finetuning"
     FT_FINAL = f"{H_TUNE}.finalize_hiha_finetuning"
-    FT_CODE = PROBE_CODE + source(FT_PREPARE, f"{H_FULL}.evaluate_atlas", f"{H_FULL}.prepare_atlas", "scripts.onek1k_csr")
+    FT_CODE = PROBE_CODE + source(FT_PREPARE, f"{H_FULL}.evaluate_atlas", f"{H_FULL}.prepare_atlas", "scripts.shared.onek1k_csr")
 
     rule finetune_config:
         output: FT_CONFIG

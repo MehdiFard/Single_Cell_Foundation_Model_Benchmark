@@ -1,5 +1,5 @@
 PROBE_CODE = source(
-    "scripts.run_cell_type_classification", f"{O_FULL}.evaluate_onek1k_full",
+    "scripts.shared.run_cell_type_classification", f"{O_FULL}.evaluate_onek1k_full",
     f"{O_BENCH}.evaluate_benchmark_200", f"{O_SMOKE}.evaluate_pca_dimensions",
 ) + COMMON
 PROBE_DATA = f"{M}/probe_fits"

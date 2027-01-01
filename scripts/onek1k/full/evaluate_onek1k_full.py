@@ -17,7 +17,7 @@ from sklearn.preprocessing import StandardScaler
 from scripts.onek1k.benchmark_200_donors.evaluate_benchmark_200 import CP, WHOLE, paired_intervals
 from scripts.onek1k.smoke_test.evaluate_pca_dimensions import PCA_DIMENSIONS
 from scripts.onek1k.full.prepare_onek1k_full import CELLS, DONORS
-from scripts.run_cell_type_classification import C_VALUES, LABEL, SPLITS, make_classifier, score
+from scripts.shared.run_cell_type_classification import C_VALUES, LABEL, SPLITS, make_classifier, score
 
 
 METHODS = {"pca": "PCA", "whole-human": WHOLE, "cp": CP}

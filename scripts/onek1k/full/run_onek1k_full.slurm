@@ -36,12 +36,12 @@ case "${1:-}" in
         fit="$data_dir/pca_fit.npz"
         if [[ ! -e "$fit" ]]; then
             temporary_fit="$data_dir/.pca_fit.${SLURM_JOB_ID}.npz"
-            run pca_fit scripts.run_filtered_pca_backed --input "$data_dir/counts.h5ad" \
+            run pca_fit scripts.shared.run_filtered_pca_backed --input "$data_dir/counts.h5ad" \
                 --output "$temporary_fit" --chunk-rows 10000 --fit-only
             mv -n -- "$temporary_fit" "$fit"
         fi
         partial="$data_dir/.pca.${SLURM_JOB_ID}.h5ad"
-        run pca_projection scripts.run_filtered_pca_backed --input "$data_dir/counts.h5ad" \
+        run pca_projection scripts.shared.run_filtered_pca_backed --input "$data_dir/counts.h5ad" \
             --output "$partial" --chunk-rows 10000 --from-fit "$fit"
         mv -n -- "$partial" "$output"
         ;;
@@ -61,7 +61,7 @@ case "${1:-}" in
             shards+=("$shard")
             if [[ -e "$shard" ]]; then continue; fi
             partial="$shard_dir/.rows_${start}_${stop}.${SLURM_JOB_ID}.h5ad"
-            run "rows_$start" scripts.run_scgpt_embeddings --h5ad "$data_dir/counts.h5ad" \
+            run "rows_$start" scripts.shared.run_scgpt_embeddings --h5ad "$data_dir/counts.h5ad" \
                 --row-start "$start" --row-stop "$stop" --seed "$((2026 + start))" \
                 --model-dir "$model" --batch-size 16 --max-length 1200 --output "$partial"
             mv -n -- "$partial" "$shard"
@@ -76,7 +76,7 @@ case "${1:-}" in
             final="$data_dir/$checkpoint.h5ad"
             if [[ -e "$final" ]]; then continue; fi
             partial="$data_dir/.$checkpoint.${SLURM_JOB_ID}.h5ad"
-            run "assemble_$checkpoint" scripts.assemble_scgpt_shards --input "$data_dir/counts.h5ad" \
+            run "assemble_$checkpoint" scripts.shared.assemble_scgpt_shards --input "$data_dir/counts.h5ad" \
                 --output "$partial" "$data_dir/shards/$checkpoint"/rows_*.h5ad
             mv -n -- "$partial" "$final"
         done

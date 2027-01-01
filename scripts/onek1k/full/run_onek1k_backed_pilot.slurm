@@ -29,10 +29,10 @@ run_step() {
 case "${1:-}" in
     pca)
         # The reference and both backed fits see the same 50,000 cells and use the same CPU allocation.
-        run_step pca_reference scripts.run_filtered_pca_backed --input "$source_counts" \
+        run_step pca_reference scripts.shared.run_filtered_pca_backed --input "$source_counts" \
             --reference-svd --chunk-rows 50000 --output "$out/pca_reference.h5ad"
         for chunk_rows in 10000 25000; do
-            run_step "pca_$chunk_rows" scripts.run_filtered_pca_backed --input "$source_counts" \
+            run_step "pca_$chunk_rows" scripts.shared.run_filtered_pca_backed --input "$source_counts" \
                 --chunk-rows "$chunk_rows" --output "$out/pca_$chunk_rows.h5ad"
         done
         ;;
@@ -43,7 +43,7 @@ case "${1:-}" in
         for chunk_rows in 10000 25000; do
             for ((start = 0; start < 50000; start += chunk_rows)); do
                 stop=$((start + chunk_rows))
-                run_step "cp_${chunk_rows}_$start" scripts.run_scgpt_embeddings \
+                run_step "cp_${chunk_rows}_$start" scripts.shared.run_scgpt_embeddings \
                     --h5ad "$source_counts" --model-dir models/scGPT_CP --device cuda \
                     --batch-size 16 --max-length 1200 --seed "$((2026 + start))" \
                     --row-start "$start" --row-stop "$stop" \

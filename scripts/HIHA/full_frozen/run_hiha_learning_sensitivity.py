@@ -15,10 +15,10 @@ from sklearn.metrics import confusion_matrix
 
 from scripts.HIHA.full_frozen.evaluate_atlas import encode, masks
 from scripts.onek1k.full.evaluate_onek1k_full import METHODS, blocks, cached_probe_features
-from scripts.onek1k_csr import CSRRows
+from scripts.shared.onek1k_csr import CSRRows
 from scripts.HIHA.full_frozen.prepare_atlas import CONFIG, load_config, output_dirs, save_table
-from scripts.run_cell_type_classification import C_VALUES, make_classifier, score
-from scripts.protocol import minimum_detection, setting
+from scripts.shared.run_cell_type_classification import C_VALUES, make_classifier, score
+from scripts.shared.protocol import minimum_detection, setting
 
 
 
@@ -46,7 +46,7 @@ def training_masks(obs, cfg, budget):
 
 
 def prepare(data, cfg):
-    from scripts.run_filtered_pca_backed import choose_hvgs, normalize, training_axes
+    from scripts.shared.run_filtered_pca_backed import choose_hvgs, normalize, training_axes
 
     destination = data / SUBDIRECTORY / "pca_10.npy"
     if destination.exists():

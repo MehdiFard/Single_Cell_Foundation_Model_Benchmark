@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 
 from scripts.onek1k.benchmark_200_donors.evaluate_benchmark_200 import CP, WHOLE
-from scripts.run_cell_type_classification import LABEL, SPLITS, score, tune_classifier
-from scripts.protocol import minimum_detection, setting
+from scripts.shared.run_cell_type_classification import LABEL, SPLITS, score, tune_classifier
+from scripts.shared.protocol import minimum_detection, setting
 
 
 
@@ -26,7 +26,7 @@ REPRESENTATIONS = (PCA_NAME, WHOLE, CP)
 def run_repeat(data: Path, replicate: int, selected_pcs: int, *, filter_hvgs: bool) -> pd.DataFrame:
     import scanpy as sc
 
-    from scripts.run_pca_baseline import TARGET_SUM, fit_pca
+    from scripts.shared.run_pca_baseline import TARGET_SUM, fit_pca
 
     counts = ad.read_h5ad(data / "counts.h5ad")
     obs = counts.obs

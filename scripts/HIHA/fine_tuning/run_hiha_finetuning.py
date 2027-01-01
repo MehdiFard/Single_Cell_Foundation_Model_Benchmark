@@ -18,7 +18,7 @@ from torch.utils.data import DataLoader, Dataset
 
 from scripts.HIHA.fine_tuning.prepare_hiha_finetuning import CONFIG, locations, save_array, save_json
 from scripts.HIHA.full_frozen.prepare_atlas import save_table
-from scripts.run_cell_type_classification import score
+from scripts.shared.run_cell_type_classification import score
 
 
 class TokenRows(Dataset):

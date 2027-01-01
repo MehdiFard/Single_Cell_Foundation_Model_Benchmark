@@ -25,7 +25,7 @@ from scripts.onek1k.smoke_test.plot_smoke_representations import GRID, INK
 from scripts.HIHA.full_frozen.prepare_atlas import load_config, save_table
 from scripts.HIHA.fine_tuning.prepare_hiha_finetuning import CONFIG, locations
 from scripts.HIHA.fine_tuning.profile_hiha_finetuning import profiling
-from scripts.protocol import setting
+from scripts.shared.protocol import setting
 
 
 MEASURES = {"macro_f1": "Macro-F1", "accuracy": "Accuracy", "balanced_accuracy": "Balanced accuracy"}

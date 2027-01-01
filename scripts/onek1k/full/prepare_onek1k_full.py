@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from scripts.onek1k.smoke_test.make_onek1k_smoke_split import LABEL, OBS_COLUMNS
-from scripts.protocol import setting
+from scripts.shared.protocol import setting
 
 
 SEED = setting("seed", 2026)

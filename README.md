@@ -163,8 +163,8 @@ conda env create --file envs/environment.yaml
 conda env create --file workflow/envs/snakemake.yaml
 
 # Download and verify the scGPT checkpoints
-python scripts/stage_scgpt_checkpoint.py --checkpoint whole-human
-python scripts/stage_scgpt_checkpoint.py --checkpoint cp
+python scripts/shared/stage_scgpt_checkpoint.py --checkpoint whole-human
+python scripts/shared/stage_scgpt_checkpoint.py --checkpoint cp
 
 # Preview the HIHA run; remove --dry-run to submit it
 conda activate scfm-snakemake
@@ -174,7 +174,7 @@ snakemake all --profile profiles/slurm --dry-run \
 
 Data is not included in the repository. Download [OneK1K](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE196735) and [HIHA](https://support.allenimmunology.org/aifi/resources/imm-health-atlas/downloads/scrna/), then set the file paths in [config/onek1k.yaml](config/onek1k.yaml) and [config/hiha.yaml](config/hiha.yaml).
 
-The [workflow guide](docs/workflow/commands.md) covers cluster settings, the OneK1K split file and running individual stages. The reported benchmark results came from the original scripts. The Snakemake version has completed small test runs, but the full-size runs have only been checked with dry runs.
+The [workflow guide](workflow/docs/commands.md) covers cluster settings, the OneK1K split file and running individual stages. The reported benchmark results came from the original scripts. The Snakemake version has completed small test runs, but the full-size runs have only been checked with dry runs.
 
 ## References
 

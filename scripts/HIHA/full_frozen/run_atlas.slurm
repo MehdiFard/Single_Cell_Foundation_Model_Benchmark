@@ -44,7 +44,7 @@ embed() {
         shard="$shard_dir/rows_${start}_${stop}.h5ad"
         if [[ -e "$shard" ]]; then continue; fi
         partial="$shard_dir/.rows_${start}_${stop}.${SLURM_JOB_ID}.h5ad"
-        run "rows_$start" scripts.run_scgpt_embeddings --h5ad "$data/counts.h5ad" \
+        run "rows_$start" scripts.shared.run_scgpt_embeddings --h5ad "$data/counts.h5ad" \
             --row-start "$start" --row-stop "$stop" --seed "$((seed+start))" --model-dir "$model" \
             --batch-size "$batch" --max-length "$max_length" --output "$partial"
         mv -n -- "$partial" "$shard"
@@ -59,12 +59,12 @@ case "$stage" in
         fit="$data/pca_fit.npz"
         if [[ ! -e "$fit" ]]; then
             partial="$data/.pca_fit.${SLURM_JOB_ID}.npz"
-            run pca_fit scripts.run_filtered_pca_backed --input "$data/counts.h5ad" --chunk-rows "$pca_rows" \
+            run pca_fit scripts.shared.run_filtered_pca_backed --input "$data/counts.h5ad" --chunk-rows "$pca_rows" \
                 --fit-only --output "$partial"
             mv -n -- "$partial" "$fit"
         fi
         partial="$data/.pca.${SLURM_JOB_ID}.h5ad"
-        run pca_project scripts.run_filtered_pca_backed --input "$data/counts.h5ad" --chunk-rows "$pca_rows" \
+        run pca_project scripts.shared.run_filtered_pca_backed --input "$data/counts.h5ad" --chunk-rows "$pca_rows" \
             --from-fit "$fit" --output "$partial"
         mv -n -- "$partial" "$data/pca.h5ad"
         ;;
@@ -81,7 +81,7 @@ case "$stage" in
         for key in "${keys[@]}"; do
             if [[ -e "$data/$key.h5ad" ]]; then continue; fi
             partial="$data/.$key.${SLURM_JOB_ID}.h5ad"
-            run "assemble_$key" scripts.assemble_scgpt_shards --input "$data/counts.h5ad" \
+            run "assemble_$key" scripts.shared.assemble_scgpt_shards --input "$data/counts.h5ad" \
                  --output "$partial" "$data/shards/$key"/rows_*.h5ad
             mv -n -- "$partial" "$data/$key.h5ad"
         done
